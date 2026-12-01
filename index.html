@@ -1,1708 +1,422 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="devki-logo.jpg" type="image/jpeg" />
-  <link rel="shortcut icon" href="devki-logo.jpg" type="image/jpeg" />
-  <link rel="apple-touch-icon" href="devki-logo.jpg" />
-  <title>Devki International | Corporate Event Planning & Luxury Weddings in Kolkata</title>
-  <meta name="description" content="Devki International plans corporate events and luxury weddings in Kolkata, delivering tailored event management in Salt Lake, New Town and across the city." />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://devkiinternational.co.in/" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<link rel="icon" href="devki-logo.jpg" type="image/jpeg" />
+<link rel="apple-touch-icon" href="devki-logo.jpg" />
+<title>Devki International | Immersive Events in Kolkata</title>
+<meta name="description" content="Devki International plans corporate events and luxury weddings in Kolkata. Let's create something unforgettable." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://devkiinternational.co.in/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Devki International" />
+<meta property="og:title" content="Devki International | Immersive Events in Kolkata" />
+<meta property="og:description" content="Corporate events and luxury weddings in Kolkata. Let's create something unforgettable." />
+<meta property="og:url" content="https://devkiinternational.co.in/" />
+<meta property="og:image" content="https://devkiinternational.co.in/devki-logo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--bg:#050506;--fg:#f4f2ee;--mut:rgba(244,242,238,.5);--line:rgba(244,242,238,.2);--acc:#ff6b9a;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color-scheme:dark;scroll-behavior:smooth}
+body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden;height:100vh}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:inherit}
+::selection{background:var(--acc);color:#000}
+canvas.bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#wv{z-index:0;opacity:.5}#gl{z-index:1;transition:opacity .8s}
+body.nogl::before{content:"";position:fixed;z-index:1;left:50%;top:50%;width:46vmin;height:46vmin;margin:-23vmin;border-radius:50%;background:conic-gradient(#ff4f8b,#ff8a3d,#ffd23f,#3ddc97,#2bb7d6,#ff4f8b);filter:blur(6px);animation:sp 12s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 
-  <!-- Open Graph / Social Sharing Tags -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Devki International" />
-  <meta property="og:title" content="Devki International | Corporate Event Planning &amp; Luxury Weddings in Kolkata" />
-  <meta property="og:description" content="Devki International plans corporate events and luxury weddings in Kolkata, delivering tailored event management in Salt Lake, New Town and across the city." />
-  <meta property="og:url" content="https://devkiinternational.co.in/" />
-  <meta property="og:image" content="https://devkiinternational.co.in/devki-logo.jpg" />
+/* cursor */
+.cur,.ring{position:fixed;left:0;top:0;z-index:200;pointer-events:none;border-radius:50%;display:none}
+.cur{width:8px;height:8px;margin:-4px;background:#fff;mix-blend-mode:difference}
+.ring{width:44px;height:44px;margin:-22px;border:1px solid #fff;mix-blend-mode:difference;transition:width .35s,height .35s,margin .35s,background .35s}
+.ring.big{width:84px;height:84px;margin:-42px;background:#fff}
+@media (hover:hover) and (pointer:fine){.cur,.ring{display:block}body,a,button,label{cursor:none}}
 
-  <!-- Twitter / X Card Tags -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Devki International | Corporate Event Planning &amp; Luxury Weddings in Kolkata" />
-  <meta name="twitter:description" content="Devki International plans corporate events and luxury weddings in Kolkata, delivering tailored event management in Salt Lake, New Town and across the city." />
-  <meta name="twitter:image" content="https://devkiinternational.co.in/devki-logo.jpg" />
+/* loader */
+#loader{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;padding:24px;transition:transform 1.1s cubic-bezier(.76,0,.24,1)}
+#loader.out{transform:translateY(-100%)}
+#loader img{width:clamp(110px,16vw,170px);border-radius:50%;animation:br 2.4s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.08);filter:hue-rotate(40deg)}}
+.pct{font-size:clamp(28px,5vw,56px);font-weight:700;text-transform:uppercase;letter-spacing:-.02em}
+.pct b{display:inline-block;min-width:2.1ch;text-align:right;font-weight:700}
+.ready{display:none;flex-direction:column;align-items:center;gap:26px}
+#loader.ok .pct{display:none}#loader.ok .ready{display:flex}
+.ready p{color:var(--mut);max-width:340px;line-height:1.5;font-size:15px}
+.tog{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:999px;padding:10px 18px;background:none;cursor:pointer;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.tog i{width:30px;height:16px;border-radius:9px;background:#333;position:relative;transition:.3s}
+.tog i::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:.3s}
+.tog.on i{background:var(--acc)}.tog.on i::after{transform:translateX(14px)}
 
-  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+/* buttons */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:18px;border:1px solid var(--fg);border-radius:999px;background:none;cursor:pointer;padding:clamp(18px,2.2vw,30px) clamp(32px,4.5vw,72px);font-size:clamp(18px,2.6vw,38px);font-weight:700;text-transform:uppercase;transition:color .5s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--fg);transform:translateY(101%);border-radius:50% 50% 0 0/100% 100% 0 0;transition:transform .6s cubic-bezier(.7,0,.2,1),border-radius .6s}
+.btn:hover::before{transform:none;border-radius:0}.btn:hover{color:#000}
+.btn span{position:relative}.btn .ar{transition:transform .4s}.btn:hover .ar{transform:translateX(8px)}
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+/* header + menu */
+header{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:calc(var(--pad)*.5) var(--pad)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:15px}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+nav.top{display:flex;gap:clamp(18px,3vw,44px);text-transform:uppercase;font-size:13px;letter-spacing:.08em}
+.lk{position:relative;display:inline-block;padding:4px 0}
+.lk::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.lk:hover::after{transform:scaleX(1);transform-origin:left}
+.burger{display:none;background:none;border:0;width:44px;height:44px;position:relative}
+.burger i{position:absolute;left:10px;right:10px;height:2px;background:#fff;transition:.35s}
+.burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:26px}
+.burger[aria-expanded=true] i:nth-child(1){top:21px;transform:rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){top:21px;transform:rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:50;background:rgba(5,5,6,.96);padding:120px var(--pad) var(--pad);display:flex;flex-direction:column;justify-content:space-between;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.menu.open{clip-path:inset(0);visibility:visible}
+.menu ul{list-style:none}.menu li a{display:block;font-size:clamp(44px,12vw,120px);font-weight:700;text-transform:uppercase;line-height:1.02;letter-spacing:-.03em;transition:color .3s,letter-spacing .4s}
+.menu li a:hover{color:var(--acc);letter-spacing:0}
+.meta{display:flex;flex-wrap:wrap;gap:12px 32px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}.meta a:hover{color:var(--fg)}
 
-  <!-- Tailwind Custom Palette & Typography -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            royal: '#160B11',
-            royalDark: '#0e060b',
-            maroon: '#4A0E24',
-            maroonLight: '#6B1736',
-            maroonBright: '#851c43',
-            emeraldDeep: '#0D2B26',
-            champagne: '#C8A252',
-            champagneLight: '#E5C985',
-            champagneGlow: '#FFF0C7',
-            ivory: '#FAF7F2',
-            ivoryDark: '#F1EBE1',
-            slateDark: '#1F1A1D',
-            mutedText: '#5C5357',
-            whatsapp: '#25D366',
-            whatsappDark: '#1EBE5D'
-          },
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-          },
-          boxShadow: {
-            'luxury': '0 20px 50px -15px rgba(22, 11, 17, 0.18)',
-            'gold': '0 10px 30px -10px rgba(200, 162, 82, 0.45)',
-            'gold-lg': '0 20px 40px -12px rgba(200, 162, 82, 0.55)',
-            'card-hover': '0 25px 50px -12px rgba(74, 14, 36, 0.15)',
-          },
-          animation: {
-            'float-slow': 'float 6s ease-in-out infinite',
-            'float-reverse': 'floatRev 7s ease-in-out infinite',
-            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
-            'shimmer': 'shimmer 2.5s infinite',
-            'sparkle': 'sparkle 2s ease-in-out infinite alternate',
-          },
-          keyframes: {
-            float: {
-              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
-              '50%': { transform: 'translateY(-12px) rotate(2deg)' },
-            },
-            floatRev: {
-              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
-              '50%': { transform: 'translateY(10px) rotate(-2deg)' },
-            },
-            pulseGlow: {
-              '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
-              '50%': { opacity: '0.8', transform: 'scale(1.05)' },
-            },
-            shimmer: {
-              '100%': { transform: 'translateX(100%)' },
-            },
-            sparkle: {
-              '0%': { opacity: '0.3', transform: 'scale(0.8)' },
-              '100%': { opacity: '1', transform: 'scale(1.2)' },
-            }
-          }
-        }
-      }
-    };
-  </script>
+/* hero */
+main{position:relative;z-index:5}
+.hero{position:relative;min-height:100vh;padding:0 var(--pad);display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:22px}
+h1{font-size:clamp(46px,10.4vw,172px);line-height:.92;font-weight:700;text-transform:uppercase;letter-spacing:-.045em;mix-blend-mode:difference;max-width:1500px}
+h1 .l{display:block;overflow:hidden;padding-bottom:.04em}
+h1 .l>span{display:block;transform:translateY(110%);transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.go .hero h1 .l>span,.rv.in h1 .l>span{transform:none}
+h1 .l:nth-child(2)>span{transition-delay:.1s}h1 .l:nth-child(3)>span{transition-delay:.2s}
+h1 .out{-webkit-text-stroke:2px #fff;color:transparent}
+.say{position:relative;height:3.4em;max-width:460px;margin-top:clamp(24px,4vw,48px);font-size:clamp(15px,1.4vw,19px);line-height:1.5}
+.say p{position:absolute;inset:0;opacity:0;transform:translateY(14px);transition:.7s}
+.say p.on{opacity:1;transform:none}.say b{color:var(--acc)}
+.cta{position:absolute;right:var(--pad);bottom:clamp(40px,8vh,90px);width:clamp(110px,12vw,170px);aspect-ratio:1;border-radius:50%;border:1px solid var(--fg);display:grid;place-items:center;text-align:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;line-height:1.4;backdrop-filter:blur(8px)}
+.cta:hover{background:var(--fg);color:#000}
+.tick{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;background:rgba(5,5,6,.55);backdrop-filter:blur(10px)}
+.tk{display:flex;width:max-content;animation:mq 30s linear infinite;font-size:clamp(28px,4.5vw,64px);font-weight:700;text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap}
+.tick:hover .tk{animation-play-state:paused}.tk span{padding:0 .5em}.tk i{font-style:normal;color:var(--acc)}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-  <style>
-    body {
-      background-color: #FAF7F2;
-      color: #1F1A1D;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
-    }
+/* contact */
+.contact{padding:clamp(100px,16vh,200px) var(--pad) 0;max-width:1500px;margin:0 auto}
+h2{margin:clamp(40px,7vw,100px) 0 clamp(24px,4vw,48px);font-size:clamp(13px,1.3vw,17px);font-weight:500;text-transform:uppercase;letter-spacing:.14em;color:var(--mut);display:flex;align-items:center;gap:18px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+form{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(28px,4vw,52px) 32px}
+.f{grid-column:span 6;position:relative}.f.w{grid-column:span 12}
+label,.lbl{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:6px;transition:color .3s}
+.f:focus-within>label{color:var(--acc)}
+input[type=text],textarea{width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 0 14px;font-size:clamp(20px,2.4vw,32px);outline:none;border-radius:0;transition:border-color .3s}
+textarea{resize:vertical;min-height:56px}
+::placeholder{color:rgba(244,242,238,.22)}
+input:focus,textarea:focus{border-color:var(--acc)}input.err{border-color:#ff5a4d}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.pills input{position:absolute;opacity:0;pointer-events:none}
+.pills label{margin:0;border:1px solid var(--line);border-radius:999px;padding:12px 22px;font-size:14px;letter-spacing:.06em;color:var(--fg);transition:.3s;background:rgba(5,5,6,.35);backdrop-filter:blur(6px)}
+.pills label:hover{border-color:var(--fg)}
+.pills input:checked+label{background:var(--fg);color:#000;border-color:var(--fg)}
+.pills input:focus-visible+label{outline:2px solid var(--acc);outline-offset:3px}
+.send{grid-column:span 12;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.send small{color:var(--mut);font-size:13px;max-width:360px;line-height:1.5}
+.thanks{display:none;min-height:50vh;flex-direction:column;justify-content:center;gap:20px}
+.thanks b{font-size:clamp(48px,11vw,170px);line-height:.95;letter-spacing:-.04em;text-transform:uppercase}
+.thanks svg{width:.7em;height:.7em;fill:var(--acc);animation:bt 1.4s ease-in-out infinite}
+@keyframes bt{50%{transform:scale(1.15)}}
+.thanks p{color:var(--mut);max-width:520px}
+.thanks button{align-self:flex-start;background:none;border:0;border-bottom:1px solid var(--fg);padding:4px 0;cursor:pointer;text-transform:uppercase;letter-spacing:.1em;font-size:13px}
+body.sent form,body.sent .fh{display:none}body.sent .thanks{display:flex}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
 
-    /* Subtle gold shimmer border */
-    .gold-border-gradient {
-      border: 1px solid rgba(200, 162, 82, 0.35);
-      position: relative;
-    }
-    .gold-border-gradient:hover {
-      border-color: rgba(200, 162, 82, 0.7);
-    }
+footer{position:relative;margin-top:clamp(80px,12vw,180px);border-top:1px solid var(--line);padding:clamp(32px,4vw,56px) var(--pad) 28px;background:rgba(5,5,6,.6);backdrop-filter:blur(12px)}
+.fg{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:repeat(12,1fr);gap:40px 32px}
+.fc{grid-column:span 4}.fc h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:500;margin-bottom:18px}
+.fc a,.fc p{display:block;font-size:clamp(17px,1.7vw,22px);line-height:1.4;margin-bottom:6px}.fc a.lk{display:table}
+.fb{max-width:1500px;margin:clamp(40px,6vw,90px) auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
 
-    /* Custom subtle geometric lattice overlay */
-    .royal-lattice {
-      background-image: radial-gradient(rgba(200, 162, 82, 0.18) 1.2px, transparent 1.2px);
-      background-size: 26px 26px;
-    }
-
-    /* Animated Gold Shimmer Button Effect */
-    .btn-shimmer {
-      position: relative;
-      overflow: hidden;
-    }
-    .btn-shimmer::after {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -60%;
-      width: 40%;
-      height: 200%;
-      background: linear-gradient(
-        60deg,
-        rgba(255, 255, 255, 0) 20%,
-        rgba(255, 255, 255, 0.4) 50%,
-        rgba(255, 255, 255, 0) 80%
-      );
-      transform: rotate(25deg);
-      animation: btnShine 4s infinite ease-in-out;
-    }
-    .floating-radar {
-      --radar-color: 37, 211, 102;
-      isolation: isolate;
-    }
-    .floating-radar::before,
-    .floating-radar::after {
-      content: '';
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      border: 2px solid rgba(var(--radar-color), 0.65);
-      border-radius: 9999px;
-      pointer-events: none;
-      animation: radarPulse 2.4s ease-out infinite;
-    }
-    .floating-radar::after {
-      animation-delay: 1.2s;
-    }
-    .floating-radar-telegram {
-      --radar-color: 0, 136, 204;
-    }
-    @keyframes radarPulse {
-      0% { opacity: 0.75; transform: scale(1); }
-      100% { opacity: 0; transform: scale(1.9); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .floating-radar::before,
-      .floating-radar::after {
-        animation: none;
-      }
-    }
-    @keyframes btnShine {
-      0% { left: -70%; }
-      30%, 100% { left: 150%; }
-    }
-
-    /* Glowing ambient gold gradient */
-    .hero-glow {
-      background: radial-gradient(circle at 50% 30%, rgba(200, 162, 82, 0.22) 0%, transparent 65%);
-    }
-
-    /* Interactive live ribbon ticker */
-    @keyframes marquee {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
-    }
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marquee 32s linear infinite;
-    }
-    .marquee-track:hover {
-      animation-play-state: paused;
-    }
-
-    /* Scroll reveal animations */
-    .reveal-on-scroll {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, transform;
-    }
-    .reveal-on-scroll.revealed {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Floating particles background canvas */
-    #ambient-canvas {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    /* Custom luxury gold text gradient */
-    .gold-text-gradient {
-      background: linear-gradient(135deg, #FFF0C7 0%, #E5C985 40%, #C8A252 80%, #9E7D33 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* Live pill pulsation */
-    .live-dot {
-      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
-      animation: livePulse 2s infinite;
-    }
-
-    .hero-enter {
-      animation: heroEnter 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    .hero-enter-delay {
-      animation: heroEnter 0.9s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    .cta-pulse {
-      box-shadow: 0 12px 35px -12px rgba(37, 211, 102, 0.75);
-      animation: ctaPulse 2.8s ease-in-out infinite;
-    }
-
-    .nav-active span {
-      width: 100%;
-    }
-
-    #scroll-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 0;
-      height: 3px;
-      z-index: 9999;
-      background: linear-gradient(90deg, #C8A252, #FFF0C7, #25D366);
-      box-shadow: 0 0 12px rgba(200, 162, 82, 0.65);
-    }
-
-    @keyframes heroEnter {
-      from { opacity: 0; transform: translateY(22px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes ctaPulse {
-      0%, 100% { box-shadow: 0 12px 35px -12px rgba(37, 211, 102, 0.75); }
-      50% { box-shadow: 0 16px 42px -10px rgba(37, 211, 102, 0.95); }
-    }
-
-    @keyframes livePulse {
-      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
-      70% { box-shadow: 0 0 0 8px rgba(37, 211, 102, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-
-    #gallery-lightbox::backdrop {
-      background: rgba(14, 6, 11, 0.88);
-      backdrop-filter: blur(6px);
-    }
-
-    #telegram-chat-popup,
-    #whatsapp-chat-popup {
-      position: fixed;
-      inset: auto 24px 148px auto;
-      width: min(360px, calc(100vw - 32px));
-      max-width: none;
-      max-height: calc(100vh - 180px);
-      margin: 0;
-    }
-
-    #telegram-chat-popup::backdrop,
-    #whatsapp-chat-popup::backdrop {
-      background: transparent;
-    }
-
-    @media (max-width: 480px) {
-      #telegram-chat-popup,
-      #whatsapp-chat-popup {
-        inset-inline: 16px;
-        bottom: 144px;
-        width: auto;
-      }
-    }
-  </style>
+/* customize */
+.cz{position:fixed;left:var(--pad);bottom:22px;z-index:70;opacity:0;pointer-events:none;transition:opacity .8s}
+.go .cz{opacity:1;pointer-events:auto}
+.cz>button{background:rgba(5,5,6,.6);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:12px 20px;cursor:pointer;font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:.3s}
+.cz>button:hover{border-color:var(--fg)}
+.pn{position:absolute;left:0;bottom:56px;width:min(300px,calc(100vw - 40px));background:rgba(12,12,14,.82);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:22px;padding:20px;display:none;flex-direction:column;gap:16px}
+.cz.open .pn{display:flex}
+.pn .row{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.pn input[type=range]{width:100%;accent-color:var(--acc);margin-top:8px}
+.sw{display:flex;gap:10px}.sw button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer}.sw button.on{border-color:#fff}
+.pn .rst{background:none;border:1px solid var(--line);border-radius:999px;padding:9px;cursor:pointer;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+.chat{position:fixed;right:var(--pad);bottom:22px;z-index:70;width:54px;height:54px;border-radius:50%;background:var(--fg);color:#000;display:grid;place-items:center}
+.chat:hover{background:var(--acc)}.chat svg{width:24px;height:24px;fill:currentColor}
+.chat.tg{right:calc(var(--pad) + 66px)}.chat.tg:hover{background:#2aabee;color:#fff}
+.cta,.chat{opacity:0}.go .cta,.go .chat{opacity:1;transition:opacity 1s .8s,background .4s,color .4s}
+@media (max-width:860px){nav.top{display:none}.burger{display:block}.f,.fc{grid-column:span 12}.send{flex-direction:column;align-items:stretch}.btn{justify-content:center}.cta{display:none}}
+</style>
 </head>
-<body class="antialiased selection:bg-maroon selection:text-white">
-  <div id="scroll-progress" aria-hidden="true"></div>
+<body class="lock">
+<canvas class="bg" id="wv"></canvas><canvas class="bg" id="gl"></canvas>
+<div class="cur" id="cur"></div><div class="ring" id="ring"></div>
 
-  <!-- ==================== LIVE ANNOUNCEMENT TOP BANNER ==================== -->
-  <aside aria-label="Seasonal Booking Offer" class="bg-gradient-to-r from-maroon via-royal to-emeraldDeep text-white text-xs py-2 px-4 border-b border-champagne/30 overflow-hidden relative z-50">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-      <div class="flex items-center gap-2 overflow-hidden whitespace-nowrap">
-        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-champagne/20 text-champagneLight font-bold text-[10px] uppercase tracking-wider">
-          <span class="w-2 h-2 rounded-full bg-champagneLight animate-ping"></span>
-          Now Booking
-        </span>
-        <span class="text-white/90 truncate font-medium text-[11px] sm:text-xs">
-          Winter &amp; Spring 2026-2027 Wedding &amp; Corporate Dates Available Across Kolkata
-        </span>
-      </div>
-      <a
-        href="https://wa.me/918910988797?text=Hello%20Devki%20International!%20I%20am%20checking%20date%20availability%20for%20my%20upcoming%20event."
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hidden sm:inline-flex items-center gap-1 text-champagneLight hover:text-white font-semibold text-xs whitespace-nowrap transition-colors"
-      >
-        <span>Check Date Availability</span>
-        <span>→</span>
-      </a>
+<div id="loader">
+  <img src="devki-logo.jpg" alt="Devki International" />
+  <div class="pct">Loading <b id="pc">0</b>%</div>
+  <div class="ready">
+    <p>Sound effects make this experience more immersive.</p>
+    <button class="tog on" id="ldSound" type="button"><i></i><span>Sound on</span></button>
+    <button class="btn mag" id="enter" type="button"><span>Enter</span><span class="ar">→</span></button>
+  </div>
+</div>
+
+<header>
+  <a href="#top" class="brand"><img src="devki-logo.jpg" alt="" /><span>Devki</span></a>
+  <nav class="top"><a class="lk" href="#top">Home</a><a class="lk" href="#contact">Contact</a><a class="lk" href="https://devkiinternational.co.in" target="_blank" rel="noopener noreferrer">Website</a></nav>
+  <button class="burger" id="burger" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+</header>
+<div class="menu" id="menu">
+  <ul><li><a href="#top">Home</a></li><li><a href="#contact">Contact</a></li><li><a href="https://devkiinternational.co.in" target="_blank" rel="noopener noreferrer">Website</a></li></ul>
+  <div class="meta"><a href="https://wa.me/918910988797" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://t.me/devki_international_bot?start=website" target="_blank" rel="noopener noreferrer">Telegram</a><a href="tel:+918910988797">+91 89109 88797</a><a href="mailto:info@devkiinternational.co.in">info@devkiinternational.co.in</a></div>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow">Devki International · Kolkata</p>
+    <h1><span class="l"><span>We craft</span></span><span class="l"><span>events you</span></span><span class="l"><span class="out">can feel</span></span></h1>
+    <div class="say" id="say">
+      <p class="on">Welcome to a <b>creative space</b> where tradition meets spectacle.</p>
+      <p>Follow us into <b>weddings, summits &amp; launches</b> designed to be remembered.</p>
+      <p>Every guest, every detail, <b>every moment</b> is a chance to wow.</p>
     </div>
-  </aside>
-
-  <!-- ==================== 1. STICKY NAVIGATION BAR ==================== -->
-  <header class="sticky top-0 z-40 bg-royal/95 backdrop-blur-md border-b border-champagne/25 text-white transition-all duration-300 shadow-lg">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-20">
-        
-        <!-- Brand Identity -->
-        <a href="#home" class="flex items-center gap-3.5 group focus:outline-none">
-          <img
-            src="devki-logo.jpg"
-            alt=""
-            class="w-11 h-11 rounded-2xl object-cover shadow-gold group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shrink-0"
-          />
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="font-serif text-2xl sm:text-[26px] font-bold tracking-wide text-white leading-none">
-                Devki <span class="text-champagneLight italic">International</span>
-              </span>
-            </div>
-            <div class="flex items-center gap-2 mt-1">
-              <span class="text-[10px] uppercase tracking-widest text-white/70 font-semibold flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Kolkata
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-white/85">
-          <a href="#home" class="hover:text-champagneLight transition-colors py-2 relative group">
-            Home
-            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-champagneLight transition-all group-hover:w-full"></span>
-          </a>
-          <a href="#what-we-offer" class="hover:text-champagneLight transition-colors py-2 relative group">
-            What We Offer
-            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-champagneLight transition-all group-hover:w-full"></span>
-          </a>
-          <a href="#portfolio-gallery" class="hover:text-champagneLight transition-colors py-2 relative group">
-            Gallery Showcase
-            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-champagneLight transition-all group-hover:w-full"></span>
-          </a>
-          <a href="#signature-events" class="hover:text-champagneLight transition-colors py-2 relative group">
-            Inquiry &amp; Why Us
-            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-champagneLight transition-all group-hover:w-full"></span>
-          </a>
-
-          <a href="#location" class="hover:text-champagneLight transition-colors py-2 relative group">
-            Location
-            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-champagneLight transition-all group-hover:w-full"></span>
-          </a>
-        </nav>
-
-        <!-- Desktop Direct WhatsApp CTA & Phone desk -->
-        <div class="hidden md:flex items-center gap-4">
-          <a href="tel:+918910988797" class="text-xs text-champagneLight hover:text-white flex items-center gap-1.5 transition-colors">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-            </svg>
-            <span class="font-semibold">+91 89109 88797</span>
-          </a>
-
-          <a
-            href="https://wa.me/918910988797?text=Hello%20Devki%20International%20(devkiinternational.co.in)!%20I%20would%20like%20to%20inquire%20about%20planning%20an%20event%20in%20Kolkata."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-whatsapp hover:bg-whatsappDark text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5"
-          >
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-            </svg>
-            <span>WhatsApp Us</span>
-          </a>
-        </div>
-
-        <!-- Mobile Menu Toggle -->
-        <button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl text-white hover:bg-white/10 focus:outline-none transition-colors" aria-label="Toggle Menu" aria-controls="mobile-menu" aria-expanded="false">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-royal border-t border-champagne/20 px-4 pt-3 pb-6 space-y-2">
-      <a href="#home" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-white/90 hover:bg-white/10">Home</a>
-      <a href="#what-we-offer" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-white/90 hover:bg-white/10">What We Offer</a>
-      <a href="#portfolio-gallery" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-white/90 hover:bg-white/10">Live Portfolio Gallery</a>
-      <a href="#signature-events" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-white/90 hover:bg-white/10">Instant Inquiry &amp; Why Us</a>
-
-      <a href="#location" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-white/90 hover:bg-white/10">Location &amp; Google Maps</a>
-      <div class="pt-2">
-        <a
-          href="https://wa.me/918910988797?text=Hello%20Devki%20International!%20I%20would%20like%20to%20discuss%20an%20upcoming%20event%20in%20Kolkata."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-whatsapp text-white font-bold text-sm shadow-md"
-        >
-          <span>WhatsApp Us Now</span>
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <!-- ==================== 2. HERO SECTION WITH CANVAS & FLOATING BADGES ==================== -->
-  <section id="home" class="relative bg-royal text-white overflow-hidden min-h-[90vh] flex items-center">
-    <!-- Interactive Background Canvas for subtle golden dust particles -->
-    <canvas id="ambient-canvas"></canvas>
-
-    <!-- Background Image with Royal Maroon & Emerald Overlay -->
-    <div class="absolute inset-0 pointer-events-none">
-      <img
-        src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1800&q=80"
-        alt="Grand Luxury Wedding & Corporate Gala Setup in Kolkata"
-        onerror="this.onerror=null;this.src='https://placehold.co/1600x900/4A0E24/E5C985?text=Devki+International+Kolkata';"
-        class="w-full h-full object-cover object-center opacity-30 scale-105 transition-transform duration-1000"
-      />
-      <div class="absolute inset-0 bg-gradient-to-r from-royal via-maroon/90 to-emeraldDeep/85"></div>
-      <div class="absolute inset-0 royal-lattice opacity-55"></div>
-      <div class="absolute inset-0 hero-glow pointer-events-none"></div>
-    </div>
-
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 w-full">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        
-        <!-- Left Hero Content -->
-        <div class="lg:col-span-7 space-y-6">
-          <!-- Domain & Location Pill with Live Pulse -->
-          <div class="inline-flex flex-wrap items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 border border-champagne/40 backdrop-blur-md text-champagneLight text-xs font-semibold tracking-wider uppercase shadow-inner">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot"></span>
-            <span>Kolkata's Premier Event Curators</span>
-            <span class="text-white/40">|</span>
-            <span class="font-medium text-white/90">Devki International</span>
-          </div>
-
-          <h1 class="hero-enter font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight text-white">
-            Crafting Unforgettable <span class="gold-text-gradient italic">Weddings</span> &amp; Flawless <span class="gold-text-gradient italic">Corporate Summits</span> in Kolkata.
-          </h1>
-
-          <p class="hero-enter-delay text-base sm:text-lg text-white/85 leading-relaxed max-w-2xl font-light">
-            From regal Bengali &amp; Marwari weddings at Taj Bengal &amp; heritage Rajbaris to high-impact corporate conclaves across Salt Lake Sector V and New Town—<strong>Devki International</strong> brings visionary design, turnkey production, and discreet VIP hospitality.
-          </p>
-
-          <!-- Primary & Secondary Hero CTAs -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-3">
-            <a
-              href="https://wa.me/918910988797?text=Hello%20Devki%20International%20(devkiinternational.co.in)!%20I%20would%20like%20a%20consultation%20for%20an%20event%20in%20Kolkata."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="cta-pulse btn-shimmer inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-whatsapp hover:bg-whatsappDark text-white font-bold text-base shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1"
-            >
-              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-              </svg>
-              <span>Instant Consultation on WhatsApp</span>
-            </a>
-
-            <a
-              href="#what-we-offer"
-              class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-champagne/50 font-semibold text-base backdrop-blur-md transition-all hover:border-champagneLight"
-            >
-              <span>Explore What We Offer</span>
-              <span class="animate-bounce">↓</span>
-            </a>
-          </div>
-
-          <!-- Fast Highlights tags -->
-          <div class="flex flex-wrap items-center gap-3 pt-2 text-xs text-white/75">
-            <span class="flex items-center gap-1.5"><span class="text-champagneLight">✦</span> 100% In-House Production</span>
-            <span class="flex items-center gap-1.5"><span class="text-champagneLight">✦</span> Zero Hidden Costs</span>
-            <span class="flex items-center gap-1.5"><span class="text-champagneLight">✦</span> 5-Star Hotel Preferred Partners</span>
-          </div>
-        </div>
-
-        <!-- Right Hero Floating Visual Showcase Card -->
-        <div class="lg:col-span-5 relative hidden sm:block">
-          <!-- Ambient Glow Orb behind cards -->
-          <div class="absolute -top-10 -right-10 w-72 h-72 bg-champagne/20 rounded-full blur-3xl pointer-events-none animate-pulse-glow"></div>
-          <div class="absolute -bottom-10 -left-10 w-72 h-72 bg-maroonLight/30 rounded-full blur-3xl pointer-events-none"></div>
-
-          <!-- Main Feature Stack Card -->
-          <div class="relative z-10 bg-gradient-to-b from-white/15 to-white/5 backdrop-blur-xl p-6 rounded-3xl border border-champagne/40 shadow-luxury animate-float-slow">
-            <div class="relative h-64 rounded-2xl overflow-hidden mb-5">
-              <img
-                src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80"
-                alt="Devki International Gala Stage Kolkata"
-                class="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-royal/80 via-transparent to-transparent"></div>
-              <span class="absolute bottom-3 left-4 px-3 py-1 rounded-full bg-maroon/90 text-champagneLight text-[11px] font-bold tracking-wider uppercase border border-champagne/40 backdrop-blur-xs">
-                Signature Production
-              </span>
-            </div>
-
-            <div class="space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-xs uppercase tracking-widest text-champagneLight font-semibold">Devki Masterclass</span>
-                <span class="text-xs text-white/80">Kolkata, WB</span>
-              </div>
-              <h3 class="font-serif text-2xl font-bold text-white">ITC Royal Bengal &amp; Rajbari Conclaves</h3>
-              <p class="text-xs text-white/75 leading-relaxed">
-                Comprehensive 360° hospitality, artist management, and custom thematic staging designed to leave guests breathless.
-              </p>
-            </div>
-          </div>
-
-          <!-- Floating Micro Badge 1 (Top Left) -->
-          <div class="absolute -top-6 -left-6 z-20 bg-royal/90 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-champagne/50 shadow-gold flex items-center gap-3 animate-float-reverse">
-            <div class="w-8 h-8 rounded-xl bg-champagne text-royal flex items-center justify-center font-bold text-sm">★</div>
-            <div>
-              <p class="text-xs font-bold text-white leading-tight">500+ Milestones</p>
-              <p class="text-[10px] text-champagneLight">Crafted in West Bengal</p>
-            </div>
-          </div>
-
-          <!-- Floating Micro Badge 2 (Bottom Right) -->
-          <div class="absolute -bottom-5 -right-4 z-20 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-champagne/50 shadow-gold flex items-center gap-3">
-            <div class="w-3 h-3 rounded-full bg-whatsapp live-dot"></div>
-            <div>
-              <p class="text-xs font-bold text-royal leading-tight">Live On WhatsApp</p>
-              <p class="text-[10px] text-mutedText">&lt; 15 min typical response</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Trust Stats Bar with Counter Animations -->
-      <div class="mt-14 pt-8 border-t border-champagne/25 grid grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="bg-white/5 hover:bg-white/10 transition-colors backdrop-blur-md rounded-2xl p-5 border border-white/10 text-center sm:text-left group">
-          <p class="font-serif text-3xl sm:text-4xl font-bold text-champagneLight group-hover:scale-105 transition-transform inline-block">
-            <span class="counter" data-target="500">0</span>+
-          </p>
-          <p class="text-xs sm:text-sm text-white/80 mt-1 font-medium">Events Executed Flawlessly</p>
-        </div>
-        <div class="bg-white/5 hover:bg-white/10 transition-colors backdrop-blur-md rounded-2xl p-5 border border-white/10 text-center sm:text-left group">
-          <p class="font-serif text-3xl sm:text-4xl font-bold text-champagneLight group-hover:scale-105 transition-transform inline-block">Dual Focus</p>
-          <p class="text-xs sm:text-sm text-white/80 mt-1 font-medium">Corporate Summits &amp; Weddings</p>
-        </div>
-        <div class="bg-white/5 hover:bg-white/10 transition-colors backdrop-blur-md rounded-2xl p-5 border border-white/10 text-center sm:text-left group">
-          <p class="font-serif text-3xl sm:text-4xl font-bold text-champagneLight group-hover:scale-105 transition-transform inline-block">
-            <span class="counter" data-target="100">0</span>%
-          </p>
-          <p class="text-xs sm:text-sm text-white/80 mt-1 font-medium">Turnkey 360° In-House Execution</p>
-        </div>
-        <div class="bg-white/5 hover:bg-white/10 transition-colors backdrop-blur-md rounded-2xl p-5 border border-white/10 text-center sm:text-left group">
-          <p class="font-serif text-3xl sm:text-4xl font-bold text-champagneLight group-hover:scale-105 transition-transform inline-block">Pan-India</p>
-          <p class="text-xs sm:text-sm text-white/80 mt-1 font-medium">Kolkata Roots &amp; Beyond</p>
-        </div>
-      </div>
-    </div>
+    <a href="#contact" class="cta mag">Send<br>message ↗</a>
   </section>
 
-  <!-- ==================== MARQUEE VENUES & PARTNERS RIBBON ==================== -->
-  <section class="py-5 bg-royalDark text-white border-y border-champagne/25 overflow-hidden select-none">
-    <div class="marquee-track flex items-center gap-10 text-xs sm:text-sm font-semibold tracking-wider text-champagneLight/80 uppercase">
-      <span class="flex items-center gap-2"><span class="text-champagne">✦</span> ITC Royal Bengal</span>
-      <span class="flex items-center gap-2"><span class="text-champagne">✦</span> JW Marriott Kolkata</span>
-      <span class="flex items-center gap-2"><span class="text-champagne">✦</span> Taj Bengal Alipore</span>
-      <span class="flex items-center gap-2"><span class="text-champagne">✦</span> The Oberoi Grand</span>
-      <span class="flex items-center gap-2"><span class="text-champagne">✦</span> Biswa Bangla Convention Centre</span>
-      <span class="flex items-center gap-2"><span class="text-champagne">✦</span> Eco Park &amp; Milan Mela</span>
-      <span class="flex items-center gap-2"><span class="text-champagne">✦</span> Rajbari Bawali &amp; Heritage Estates</span>
-      <span class="flex items-center gap-2"><span class="text-champagne">✦</span> Salt Lake Sector V Tech Summits</span>
-      <span class="flex items-center gap-2"><span class="text-champagne">✦</span> New Town Kolkata Hub</span>
-      <!-- Duplicate for seamless looping -->
-      <span class="flex items-center gap-2"><span class="text-champagne">✦</span> ITC Royal Bengal</span>
-      <span class="flex items-center gap-2"><span class="text-champagne">✦</span> JW Marriott Kolkata</span>
-      <span class="flex items-center gap-2"><span class="text-champagne">✦</span> Taj Bengal Alipore</span>
-      <span class="flex items-center gap-2"><span class="text-champagne">✦</span> The Oberoi Grand</span>
-      <span class="flex items-center gap-2"><span class="text-champagne">✦</span> Biswa Bangla Convention Centre</span>
-      <span class="flex items-center gap-2"><span class="text-champagne">✦</span> Eco Park &amp; Milan Mela</span>
-      <span class="flex items-center gap-2"><span class="text-champagne">✦</span> Rajbari Bawali &amp; Heritage Estates</span>
-      <span class="flex items-center gap-2"><span class="text-champagne">✦</span> Salt Lake Sector V Tech Summits</span>
-      <span class="flex items-center gap-2"><span class="text-champagne">✦</span> New Town Kolkata Hub</span>
-    </div>
+  <div class="tick" aria-hidden="true"><div class="tk" id="tk"></div></div>
+
+  <section class="contact" id="contact">
+    <div class="rv"><h1><span class="l"><span>Let's create</span></span><span class="l"><span>something</span></span><span class="l"><span class="out">amazing together</span></span></h1></div>
+    <h2 class="fh">Just send us a message</h2>
+
+    <form id="inq" novalidate class="rv">
+      <div class="f"><label for="n">Your name / organisation</label><input id="n" type="text" placeholder="Aarav Sharma" autocomplete="name" /></div>
+      <div class="f"><label for="p">Phone / email</label><input id="p" type="text" placeholder="+91 …" autocomplete="tel" /></div>
+      <div class="f w"><span class="lbl">Event type</span><div class="pills">
+        <input type="radio" name="type" id="t1" value="Luxury Wedding Planning & Decor" checked><label for="t1">Luxury Wedding</label>
+        <input type="radio" name="type" id="t2" value="Corporate Conference / Summit"><label for="t2">Corporate</label>
+        <input type="radio" name="type" id="t3" value="Wedding Reception / Sangeet"><label for="t3">Reception / Sangeet</label>
+        <input type="radio" name="type" id="t4" value="Product Launch / Brand Activation"><label for="t4">Product Launch</label>
+        <input type="radio" name="type" id="t5" value="Destination Wedding & Hospitality"><label for="t5">Destination</label>
+        <input type="radio" name="type" id="t6" value="Exhibition Stall / MICE Event"><label for="t6">Exhibition / MICE</label></div></div>
+      <div class="f w"><span class="lbl">Guest count</span><div class="pills">
+        <input type="radio" name="guests" id="g1" value="50 – 150 Guests"><label for="g1">50–150</label>
+        <input type="radio" name="guests" id="g2" value="150 – 300 Guests" checked><label for="g2">150–300</label>
+        <input type="radio" name="guests" id="g3" value="300 – 600 Guests"><label for="g3">300–600</label>
+        <input type="radio" name="guests" id="g4" value="600+ Guests (Grand Scale)"><label for="g4">600+</label></div></div>
+      <div class="f"><label for="d">Preferred date / month</label><input id="d" type="text" placeholder="e.g. February 2027" /></div>
+      <div class="f"><label for="v">Kolkata area / venue</label><input id="v" type="text" placeholder="New Town / Salt Lake / EM Bypass" /></div>
+      <div class="f w"><label for="m">Tell us about your event</label><textarea id="m" rows="1" placeholder="Vision, theme, anything we should know"></textarea></div>
+      <div class="f w"><span class="lbl">Project budget (INR)</span><div class="pills">
+        <input type="radio" name="budget" id="b1" value="Under ₹10 Lakh"><label for="b1">Under ₹10L</label>
+        <input type="radio" name="budget" id="b2" value="₹10–30 Lakh"><label for="b2">₹10–30L</label>
+        <input type="radio" name="budget" id="b3" value="₹30–75 Lakh"><label for="b3">₹30–75L</label>
+        <input type="radio" name="budget" id="b4" value="₹75 Lakh+"><label for="b4">₹75L+</label></div></div>
+      <div class="send"><small>Sends your enquiry straight to our WhatsApp desk. We reply with our portfolio and consultation slots.</small>
+        <button class="btn mag" type="submit"><span>Send</span><span class="ar">→</span></button></div>
+    </form>
+
+    <section class="thanks" aria-live="polite">
+      <b>Thank you <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-9.5-10C1.5 7.5 4 4.5 7 4.5c2 0 3.500 1 5 2.800 1.500-1.800 3-2.800 5-2.800 3 0 5.500 3 4.500 6.500C20 16 12 21 12 21z"/></svg></b>
+      <p>Your enquiry is on its way to our WhatsApp desk. If it didn't open, call +91 89109 88797.</p>
+      <button type="button" id="again">Send another message</button>
+    </section>
   </section>
 
-  <!-- ==================== 3. WHAT WE OFFER SECTION ==================== -->
-  <section id="what-we-offer" class="py-24 bg-ivory relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Section Heading -->
-      <div class="text-center max-w-3xl mx-auto mb-14 reveal-on-scroll">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-maroon/10 text-maroon text-xs font-bold uppercase tracking-[0.2em]">
-          What We Offer
-        </span>
-        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-royal mt-3">
-          Bespoke Corporate &amp; Wedding Solutions
-        </h2>
-        <p class="text-mutedText text-sm sm:text-base mt-3 leading-relaxed">
-          Whether you are hosting an executive summit in New Town or a multi-day royal wedding celebration in Kolkata, explore our specialized services below and request an instant quote on WhatsApp.
-        </p>
-      </div>
-
-      <!-- Interactive Category Filter Tabs -->
-      <div class="flex flex-wrap items-center justify-center gap-3 mb-12">
-        <button
-          onclick="filterServices('all')"
-          id="tab-all"
-          aria-pressed="true"
-          class="service-tab px-6 py-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 bg-maroon text-white shadow-md transform hover:-translate-y-0.5"
-        >
-          All Services (6)
-        </button>
-        <button
-          onclick="filterServices('wedding')"
-          id="tab-wedding"
-          aria-pressed="false"
-          class="service-tab px-6 py-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 bg-white text-slateDark hover:bg-ivoryDark border border-champagne/35 transform hover:-translate-y-0.5"
-        >
-          Luxury Weddings &amp; Hospitality
-        </button>
-        <button
-          onclick="filterServices('corporate')"
-          id="tab-corporate"
-          aria-pressed="false"
-          class="service-tab px-6 py-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 bg-white text-slateDark hover:bg-ivoryDark border border-champagne/35 transform hover:-translate-y-0.5"
-        >
-          Corporate Events &amp; MICE
-        </button>
-      </div>
-
-      <!-- 6-Card Services Grid with Rich Hover Effects -->
-      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <!-- Rendered cleanly by JS for interactive filtering & dynamic WhatsApp links -->
-      </div>
-
+  <footer>
+    <div class="fg">
+      <div class="fc"><h3>Services</h3><p>Luxury weddings</p><p>Corporate events</p><p>Product launches</p><p>Destination &amp; MICE</p></div>
+      <div class="fc"><h3>Reach us</h3><a class="lk" href="https://wa.me/918910988797" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="lk" href="https://t.me/devki_international_bot?start=website" target="_blank" rel="noopener noreferrer">Telegram</a><a class="lk" href="tel:+918910988797">+91 89109 88797</a><a class="lk" href="tel:03335789522">033-3578-9522</a></div>
+      <div class="fc"><h3>Studio</h3><a class="lk" href="https://www.google.com/maps/dir/?api=1&destination=22.6180625%2C88.4408125" target="_blank" rel="noopener noreferrer" style="font-size:clamp(15px,1.4vw,19px)">18, Block-B, 341, Hatiara Road, Pachimpara, New Town, Kolkata 700157</a><a class="lk" href="mailto:info@devkiinternational.co.in" style="font-size:clamp(15px,1.4vw,19px);margin-top:14px">info@devkiinternational.co.in</a></div>
     </div>
-  </section>
-
-  <!-- ==================== LIVE PORTFOLIO GALLERY SHOWCASE ==================== -->
-  <section id="portfolio-gallery" class="py-24 bg-royal text-white relative overflow-hidden">
-    <div class="absolute inset-0 royal-lattice opacity-40 pointer-events-none"></div>
-
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-        <div>
-          <span class="inline-block px-3 py-1 rounded-full bg-champagne/20 text-champagneLight text-xs font-bold uppercase tracking-wider mb-2">
-            Visual Portfolio
-          </span>
-          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white">
-            Curated Glimpses of <span class="gold-text-gradient italic">Excellence</span>
-          </h2>
-          <p class="text-sm text-white/70 mt-2 max-w-xl">
-            A visual walk through signature mandaps, tech stage fabrication, elegant ballroom banquets, and grand entries managed by Devki International.
-          </p>
-        </div>
-
-        <!-- Filter Tags for Gallery -->
-        <div class="flex flex-wrap gap-2">
-          <button onclick="filterGallery('all', this)" aria-pressed="true" class="gallery-tab px-4 py-2 rounded-lg text-xs font-semibold bg-champagne text-royal font-bold transition">All Highlights</button>
-          <button onclick="filterGallery('weddings', this)" aria-pressed="false" class="gallery-tab px-4 py-2 rounded-lg text-xs font-semibold bg-white/10 text-white hover:bg-white/20 transition">Weddings</button>
-          <button onclick="filterGallery('corporate', this)" aria-pressed="false" class="gallery-tab px-4 py-2 rounded-lg text-xs font-semibold bg-white/10 text-white hover:bg-white/20 transition">Corporate &amp; Staging</button>
-        </div>
-      </div>
-
-      <!-- Dynamic Gallery Grid -->
-      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Item 1 -->
-        <div class="gallery-item group relative h-80 rounded-2xl overflow-hidden shadow-luxury border border-champagne/30" data-cat="weddings">
-          <button type="button" onclick="openGallery(0)" aria-label="View photo: Marquee Bengali Wedding at Taj Bengal" class="absolute right-4 top-4 z-10 rounded-full border border-white/40 bg-royal/80 px-3 py-2 text-xs font-bold text-white backdrop-blur transition hover:bg-champagne hover:text-royal focus:outline-none focus:ring-2 focus:ring-champagneLight">View photo</button>
-          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Royal Wedding Mandap Kolkata" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-          <div class="absolute inset-0 bg-gradient-to-t from-royal via-royal/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
-          <div class="absolute bottom-5 left-5 right-5">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-champagneLight">Royal Mandap Design</span>
-            <h4 class="font-serif text-xl font-bold text-white mt-1">Marquee Bengali Wedding at Taj Bengal</h4>
-            <p class="text-xs text-white/75 mt-1">Opulent marigold &amp; tuberose architecture with warm ambient candle-wash lighting.</p>
-          </div>
-        </div>
-
-        <!-- Item 2 -->
-        <div class="gallery-item group relative h-80 rounded-2xl overflow-hidden shadow-luxury border border-champagne/30" data-cat="corporate">
-          <button type="button" onclick="openGallery(1)" aria-label="View photo: Salt Lake Sector V Annual Tech Conclave" class="absolute right-4 top-4 z-10 rounded-full border border-white/40 bg-royal/80 px-3 py-2 text-xs font-bold text-white backdrop-blur transition hover:bg-champagne hover:text-royal focus:outline-none focus:ring-2 focus:ring-champagneLight">View photo</button>
-          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80" alt="Corporate Conclave Salt Lake" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-          <div class="absolute inset-0 bg-gradient-to-t from-royal via-royal/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
-          <div class="absolute bottom-5 left-5 right-5">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-champagneLight">Tech Summit Production</span>
-            <h4 class="font-serif text-xl font-bold text-white mt-1">Salt Lake Sector V Annual Tech Conclave</h4>
-            <p class="text-xs text-white/75 mt-1">Full 4K curved LED backdrop, live multi-cam streaming, and synchronized audio.</p>
-          </div>
-        </div>
-
-        <!-- Item 3 -->
-        <div class="gallery-item group relative h-80 rounded-2xl overflow-hidden shadow-luxury border border-champagne/30" data-cat="weddings">
-          <button type="button" onclick="openGallery(2)" aria-label="View photo: Heritage Rajbari Grand Sangeet Night" class="absolute right-4 top-4 z-10 rounded-full border border-white/40 bg-royal/80 px-3 py-2 text-xs font-bold text-white backdrop-blur transition hover:bg-champagne hover:text-royal focus:outline-none focus:ring-2 focus:ring-champagneLight">View photo</button>
-          <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80" alt="Sangeet Night Lighting Kolkata" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-          <div class="absolute inset-0 bg-gradient-to-t from-royal via-royal/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
-          <div class="absolute bottom-5 left-5 right-5">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-champagneLight">Sangeet &amp; Entertainment</span>
-            <h4 class="font-serif text-xl font-bold text-white mt-1">Heritage Rajbari Grand Sangeet Night</h4>
-            <p class="text-xs text-white/75 mt-1">Illuminated fairy arches, custom dance floor, and live folk fusion band setup.</p>
-          </div>
-        </div>
-
-        <!-- Item 4 -->
-        <div class="gallery-item group relative h-80 rounded-2xl overflow-hidden shadow-luxury border border-champagne/30" data-cat="corporate">
-          <button type="button" onclick="openGallery(3)" aria-label="View photo: Biswa Bangla Auto Expo Showcase" class="absolute right-4 top-4 z-10 rounded-full border border-white/40 bg-royal/80 px-3 py-2 text-xs font-bold text-white backdrop-blur transition hover:bg-champagne hover:text-royal focus:outline-none focus:ring-2 focus:ring-champagneLight">View photo</button>
-          <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=800&q=80" alt="Product Launch Exhibition Kolkata" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-          <div class="absolute inset-0 bg-gradient-to-t from-royal via-royal/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
-          <div class="absolute bottom-5 left-5 right-5">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-champagneLight">Brand Activation</span>
-            <h4 class="font-serif text-xl font-bold text-white mt-1">Biswa Bangla Auto Expo Showcase</h4>
-            <p class="text-xs text-white/75 mt-1">Modular architectural stall, interactive touchscreens, and delegate lounge.</p>
-          </div>
-        </div>
-
-        <!-- Item 5 -->
-        <div class="gallery-item group relative h-80 rounded-2xl overflow-hidden shadow-luxury border border-champagne/30" data-cat="weddings">
-          <button type="button" onclick="openGallery(4)" aria-label="View photo: ITC Royal Bengal Gala Reception" class="absolute right-4 top-4 z-10 rounded-full border border-white/40 bg-royal/80 px-3 py-2 text-xs font-bold text-white backdrop-blur transition hover:bg-champagne hover:text-royal focus:outline-none focus:ring-2 focus:ring-champagneLight">View photo</button>
-          <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80" alt="Luxury Reception Banquet Setup" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-          <div class="absolute inset-0 bg-gradient-to-t from-royal via-royal/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
-          <div class="absolute bottom-5 left-5 right-5">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-champagneLight">Banquet Aesthetics</span>
-            <h4 class="font-serif text-xl font-bold text-white mt-1">ITC Royal Bengal Gala Reception</h4>
-            <p class="text-xs text-white/75 mt-1">Crystal chandelier arrays, tailored linens, and curated gourmet dining seating.</p>
-          </div>
-        </div>
-
-        <!-- Item 6 -->
-        <div class="gallery-item group relative h-80 rounded-2xl overflow-hidden shadow-luxury border border-champagne/30" data-cat="corporate">
-          <button type="button" onclick="openGallery(5)" aria-label="View photo: Corporate Excellence Recognition Night" class="absolute right-4 top-4 z-10 rounded-full border border-white/40 bg-royal/80 px-3 py-2 text-xs font-bold text-white backdrop-blur transition hover:bg-champagne hover:text-royal focus:outline-none focus:ring-2 focus:ring-champagneLight">View photo</button>
-          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" alt="Awards Night Gala" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-          <div class="absolute inset-0 bg-gradient-to-t from-royal via-royal/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
-          <div class="absolute bottom-5 left-5 right-5">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-champagneLight">Annual Awards Gala</span>
-            <h4 class="font-serif text-xl font-bold text-white mt-1">Corporate Excellence Recognition Night</h4>
-            <p class="text-xs text-white/75 mt-1">Red carpet arrival, celebrity host facilitation, and dramatic reveal effects.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <dialog id="gallery-lightbox" aria-label="Portfolio photo viewer" class="m-auto max-h-[92vh] w-[min(94vw,900px)] max-w-none rounded-3xl border border-champagne/40 bg-royal p-0 text-white shadow-2xl">
-    <div class="relative">
-      <button type="button" onclick="closeGallery()" aria-label="Close photo viewer" class="absolute right-4 top-4 z-10 rounded-full bg-royal/80 p-2 text-white transition hover:bg-champagne hover:text-royal focus:outline-none focus:ring-2 focus:ring-champagneLight">
-        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
-      </button>
-      <img id="gallery-lightbox-image" class="max-h-[70vh] w-full bg-royal object-contain" src="" alt="" />
-      <div class="flex items-center justify-between gap-4 p-5 sm:p-6">
-        <button type="button" onclick="changeGallery(-1)" aria-label="Previous photo" class="rounded-xl border border-champagne/40 px-4 py-2 text-sm font-bold text-champagneLight transition hover:bg-champagne hover:text-royal focus:outline-none focus:ring-2 focus:ring-champagneLight">← <span class="hidden sm:inline">Previous</span></button>
-        <div class="min-w-0 text-center">
-          <h3 id="gallery-lightbox-title" class="font-serif text-lg font-bold text-white sm:text-2xl"></h3>
-          <p id="gallery-lightbox-count" class="mt-1 text-xs text-white/60" aria-live="polite"></p>
-        </div>
-        <button type="button" onclick="changeGallery(1)" aria-label="Next photo" class="rounded-xl border border-champagne/40 px-4 py-2 text-sm font-bold text-champagneLight transition hover:bg-champagne hover:text-royal focus:outline-none focus:ring-2 focus:ring-champagneLight"><span class="hidden sm:inline">Next</span> →</button>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- ==================== 4. SIGNATURE EVENTS & WHY US + INSTANT WHATSAPP INQUIRY ==================== -->
-  <section id="signature-events" class="py-24 bg-ivoryDark/70 border-y border-champagne/25 relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        
-        <!-- Left Column: Why Us & Kolkata Venues Coverage -->
-        <div id="why-us" class="lg:col-span-6 space-y-6">
-          <span class="inline-block px-3.5 py-1 rounded-full bg-maroon/10 text-maroon text-xs font-bold uppercase tracking-[0.2em]">
-            Why Devki International
-          </span>
-          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-royal leading-tight">
-            Trusted by Kolkata's Leading Corporates &amp; Discerning Families.
-          </h2>
-          <p class="text-mutedText text-sm sm:text-base leading-relaxed">
-            At <strong class="text-royal">Devki International (devkiinternational.co.in)</strong>, every event is treated as a signature production. Our dedicated Kolkata on-ground team bridges creative aesthetics with military-grade logistics—so you remain a relaxed host while we manage every vendor, timeline, and guest touchpoint.
-          </p>
-
-          <!-- Interactive Accordion Feature for deeper immersion -->
-          <div class="space-y-3 pt-2">
-            <div class="bg-white rounded-2xl gold-border-gradient p-5 shadow-sm cursor-pointer transition-all hover:shadow-md" onclick="toggleFaq(1)">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                  <span class="w-8 h-8 rounded-lg bg-maroon/10 text-maroon font-bold flex items-center justify-center text-sm">01</span>
-                  <h3 class="font-bold text-royal text-base">Kolkata Venue &amp; Heritage Mastery</h3>
-                </div>
-                <span id="faq-icon-1" class="text-champagne font-bold text-lg">−</span>
-              </div>
-              <p id="faq-content-1" class="text-xs sm:text-sm text-mutedText mt-3 pl-11 leading-relaxed">
-                Direct liaison with ITC Royal Bengal, JW Marriott, Taj Bengal, Biswa Bangla Convention Centre, Eco Park, and historic Rajbaris ensuring privileged date holding and effortless load-in permissions.
-              </p>
-            </div>
-
-            <div class="bg-white rounded-2xl gold-border-gradient p-5 shadow-sm cursor-pointer transition-all hover:shadow-md" onclick="toggleFaq(2)">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                  <span class="w-8 h-8 rounded-lg bg-emeraldDeep/10 text-emeraldDeep font-bold flex items-center justify-center text-sm">02</span>
-                  <h3 class="font-bold text-royal text-base">Transparent Turnkey Itemized Budgets</h3>
-                </div>
-                <span id="faq-icon-2" class="text-champagne font-bold text-lg">+</span>
-              </div>
-              <p id="faq-content-2" class="text-xs sm:text-sm text-mutedText mt-3 pl-11 leading-relaxed hidden">
-                Clear line-item breakdowns for decor, AV staging, food curation, and hospitality with zero hidden surprises or sudden on-day escalations.
-              </p>
-            </div>
-
-            <div class="bg-white rounded-2xl gold-border-gradient p-5 shadow-sm cursor-pointer transition-all hover:shadow-md" onclick="toggleFaq(3)">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                  <span class="w-8 h-8 rounded-lg bg-champagne/20 text-maroon font-bold flex items-center justify-center text-sm">03</span>
-                  <h3 class="font-bold text-royal text-base">Dedicated Show Directors &amp; Event Planners</h3>
-                </div>
-                <span id="faq-icon-3" class="text-champagne font-bold text-lg">+</span>
-              </div>
-              <p id="faq-content-3" class="text-xs sm:text-sm text-mutedText mt-3 pl-11 leading-relaxed hidden">
-                Single-point contact from initial mood-board and 3D floorplan conceptualization to live on-day protocol, artist cueing, and post-event wrap-up.
-              </p>
-            </div>
-
-            <div class="bg-white rounded-2xl gold-border-gradient p-5 shadow-sm cursor-pointer transition-all hover:shadow-md" onclick="toggleFaq(4)">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                  <span class="w-8 h-8 rounded-lg bg-maroon/10 text-maroon font-bold flex items-center justify-center text-sm">04</span>
-                  <h3 class="font-bold text-royal text-base">In-House Custom Fabrication &amp; Concert AV</h3>
-                </div>
-                <span id="faq-icon-4" class="text-champagne font-bold text-lg">+</span>
-              </div>
-              <p id="faq-content-4" class="text-xs sm:text-sm text-mutedText mt-3 pl-11 leading-relaxed hidden">
-                Own inventory of aluminum trusses, concert-grade sound, high-density LED walls, and expert wood/metal fabricators for regal mandaps and corporate stages.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Column: Quick Interactive WhatsApp Inquiry Builder Card with live estimate hint -->
-        <div class="lg:col-span-6">
-          <div class="bg-gradient-to-br from-royal via-slateDark to-maroon text-white rounded-3xl p-7 sm:p-10 shadow-luxury border border-champagne/40 relative overflow-hidden">
-            <div class="absolute inset-0 royal-lattice opacity-30 pointer-events-none"></div>
-
-            <div class="relative z-10 space-y-5">
-              <div class="flex items-center justify-between flex-wrap gap-2">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-champagne/20 text-champagneLight text-xs font-bold uppercase tracking-wider">
-                  <span class="w-2 h-2 rounded-full bg-whatsapp animate-ping"></span>
-                  Fast Response • Direct Desk
-                </span>
-                <span class="text-[11px] text-white/70">Kolkata Office</span>
-              </div>
-
-              <div>
-                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">
-                  Instant WhatsApp Inquiry Builder
-                </h3>
-                <p class="text-xs sm:text-sm text-white/75 mt-1">
-                  Fill in a few quick details to generate a formatted inquiry message and connect instantly with our Senior Event Director on WhatsApp.
-                </p>
-              </div>
-
-              <form id="whatsapp-inquiry-form" onsubmit="handleWhatsAppInquiry(event)" class="space-y-4">
-                <div>
-                  <label for="inq-name" class="block text-xs font-semibold text-champagneLight mb-1.5">Your Name / Organization *</label>
-                  <input
-                    type="text"
-                    id="inq-name"
-                    required
-                    placeholder="e.g., Rohan Sen / Apex Tech Kolkata"
-                    class="w-full px-4 py-3 rounded-xl bg-white/10 border border-champagne/35 text-white placeholder-white/45 text-sm focus:outline-none focus:border-champagneLight focus:bg-white/15 transition-all"
-                  />
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label for="inq-type" class="block text-xs font-semibold text-champagneLight mb-1.5">Event Type *</label>
-                    <select
-                      id="inq-type"
-                      class="w-full px-4 py-3 rounded-xl bg-slateDark border border-champagne/35 text-white text-sm focus:outline-none focus:border-champagneLight"
-                    >
-                      <option value="Luxury Wedding Planning & Decor">Luxury Wedding</option>
-                      <option value="Corporate Conference / Summit">Corporate Conference</option>
-                      <option value="Wedding Reception / Sangeet">Reception / Sangeet</option>
-                      <option value="Product Launch / Brand Activation">Product Launch</option>
-                      <option value="Destination Wedding & Hospitality">Destination Wedding</option>
-                      <option value="Exhibition Stall / MICE Event">Exhibition / MICE</option>
-                      <option value="Other Special Event">Other Event</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label for="inq-guests" class="block text-xs font-semibold text-champagneLight mb-1.5">Approx. Guest Count *</label>
-                    <select
-                      id="inq-guests"
-                      class="w-full px-4 py-3 rounded-xl bg-slateDark border border-champagne/35 text-white text-sm focus:outline-none focus:border-champagneLight"
-                    >
-                      <option value="50 – 150 Guests">50 – 150 Guests</option>
-                      <option value="150 – 300 Guests" selected>150 – 300 Guests</option>
-                      <option value="300 – 600 Guests">300 – 600 Guests</option>
-                      <option value="600+ Guests (Grand Scale)">600+ Guests (Grand Scale)</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label for="inq-date" class="block text-xs font-semibold text-champagneLight mb-1.5">Preferred Date / Month</label>
-                    <input
-                      type="text"
-                      id="inq-date"
-                      placeholder="e.g., Dec 2026 / Nov Wedding Season"
-                      class="w-full px-4 py-3 rounded-xl bg-white/10 border border-champagne/35 text-white placeholder-white/45 text-sm focus:outline-none focus:border-champagneLight focus:bg-white/15 transition-all"
-                    />
-                  </div>
-
-                  <div>
-                    <label for="inq-venue" class="block text-xs font-semibold text-champagneLight mb-1.5">Preferred Kolkata Area / Venue</label>
-                    <input
-                      type="text"
-                      id="inq-venue"
-                      placeholder="e.g., New Town / EM Bypass / Salt Lake"
-                      class="w-full px-4 py-3 rounded-xl bg-white/10 border border-champagne/35 text-white placeholder-white/45 text-sm focus:outline-none focus:border-champagneLight focus:bg-white/15 transition-all"
-                    />
-                  </div>
-                </div>
-
-                <!-- Live Preview Pill -->
-                <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-[11px] text-white/70 flex items-center justify-between">
-                  <span>✨ Direct routing to Senior Event Lead</span>
-                  <span class="text-champagneLight font-semibold">Free Quotation</span>
-                </div>
-
-                <button
-                  type="submit"
-                  class="btn-shimmer w-full py-4 rounded-2xl bg-whatsapp hover:bg-whatsappDark text-white font-bold text-base shadow-lg flex items-center justify-center gap-2.5 transition-all transform hover:-translate-y-0.5 mt-2"
-                >
-                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-                  </svg>
-                  <span>Send Inquiry on WhatsApp</span>
-                </button>
-              </form>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-
-  <!-- ==================== 5. GOOGLE MAPS & KOLKATA OFFICE SECTION ==================== -->
-  <section id="location" class="py-24 bg-ivoryDark/60 border-t border-champagne/25">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-maroon/10 text-maroon text-xs font-bold uppercase tracking-[0.2em]">
-          Visit Our Kolkata Office
-        </span>
-        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-royal mt-3">
-          Let’s Plan Your Next Milestone Over Chai
-        </h2>
-        <p class="text-mutedText text-sm sm:text-base mt-2">
-          Visit us at our New Town office in Pachimpara, Kolkata. The address below is used for directions and map listings.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-        
-        <!-- Office Contact Card -->
-        <div class="lg:col-span-5 bg-white rounded-3xl p-7 sm:p-9 shadow-luxury gold-border-gradient flex flex-col justify-between space-y-6">
-          <div class="space-y-5">
-            <div>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emeraldDeep/10 text-emeraldDeep text-xs font-bold">
-                <span class="w-2 h-2 rounded-full bg-emeraldDeep"></span>
-                <span>Kolkata Office</span>
-              </span>
-              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-royal mt-3">Devki International</h3>
-              <p class="text-xs font-semibold text-maroon tracking-wide mt-0.5">devkiinternational.co.in</p>
-            </div>
-
-            <div class="space-y-4 text-sm">
-              <!-- Address -->
-              <div class="flex items-start gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-ivoryDark text-maroon flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                </div>
-                <div>
-                  <p class="font-bold text-royal">Official Office Address</p>
-                  <p class="text-mutedText leading-relaxed">
-                    18, Block-B, 341, Hatiara Road, Pachimpara, New Town, Kolkata, West Bengal 700157
-                  </p>
-                </div>
-              </div>
-
-              <!-- Phone & WhatsApp Numbers -->
-              <div class="flex items-start gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-ivoryDark text-maroon flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                  </svg>
-                </div>
-                <div class="space-y-1">
-                  <p class="font-bold text-royal">Phone &amp; WhatsApp Desk</p>
-                  <p class="text-mutedText">
-                    Landline: <a href="tel:03335789522" class="font-semibold text-royal hover:text-maroon underline">033-3578-9522</a>
-                  </p>
-                  <p class="text-mutedText">
-                    Mobile / WhatsApp: <a href="tel:+918910988797" class="font-semibold text-royal hover:text-maroon underline">+91 89109 88797</a>
-                  </p>
-                </div>
-              </div>
-
-              <!-- Hours -->
-              <div class="flex items-start gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-ivoryDark text-maroon flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
-                <div>
-                  <p class="font-bold text-royal">Consultation Hours</p>
-                  <p class="text-mutedText">Mon – Sun: 10:00 AM – 8:00 PM</p>
-                </div>
-              </div>
-
-              <!-- Email & Website -->
-              <div class="flex items-start gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-ivoryDark text-maroon flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                  </svg>
-                </div>
-                <div>
-                  <p class="font-bold text-royal">Email &amp; Web</p>
-                  <p class="text-mutedText">
-                    <a href="mailto:info@devkiinternational.co.in" class="hover:text-maroon underline">info@devkiinternational.co.in</a><br />
-                    <a href="https://devkiinternational.co.in" target="_blank" rel="noopener noreferrer" class="text-xs text-royal/80 font-medium hover:underline">devkiinternational.co.in</a>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Action Buttons -->
-          <div class="pt-4 border-t border-champagne/25 flex flex-col sm:flex-row gap-3">
-            <a
-              href="https://wa.me/918910988797?text=Hello%20Devki%20International!%20I%20would%20like%20to%20schedule%20a%20meeting%20at%20your%20New%20Town%2C%20Kolkata%20office."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-shimmer flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-whatsapp hover:bg-whatsappDark text-white font-bold text-sm shadow-md transition"
-            >
-              <span>Schedule on WhatsApp</span>
-            </a>
-
-            <a
-              href="https://www.google.com/maps/dir/?api=1&destination=22.6180625%2C88.4408125"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-royal hover:bg-maroon text-white font-semibold text-sm transition"
-            >
-              <span>Get Directions ↗</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Responsive Embedded Google Maps Iframe (New Town, Kolkata 700157) -->
-        <div class="lg:col-span-7 relative rounded-3xl overflow-hidden shadow-luxury border border-champagne/40 bg-ivoryDark p-2 min-h-[380px] sm:min-h-[440px]">
-          <iframe
-            title="Devki International New Town Kolkata Office - Google Maps"
-            src="https://maps.google.com/maps?q=22.6180625%2C88.4408125&t=&z=18&ie=UTF8&iwloc=A&output=embed"
-            width="100%"
-            height="100%"
-            class="rounded-2xl"
-            style="border:0; min-height: 396px;"
-            allowfullscreen=""
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 6. FOOTER ==================== -->
-  <footer class="bg-royal text-white/80 py-16 border-t border-champagne/25 relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-        
-        <!-- Brand Column -->
-        <div class="md:col-span-5 space-y-4">
-          <div class="flex items-center gap-3">
-            <img src="devki-logo.jpg" alt="Devki International logo" class="w-14 h-14 rounded-2xl object-cover shadow-gold" />
-            <div class="font-serif text-3xl font-bold text-white">
-              Devki <span class="text-champagneLight italic">International</span>
-            </div>
-          </div>
-          <p class="text-xs font-semibold tracking-wider text-champagneLight uppercase">
-            devkiinternational.co.in
-          </p>
-          <p class="text-sm text-white/70 leading-relaxed max-w-sm">
-            18, Block-B, 341, Hatiara Road, Pachimpara, New Town, Kolkata, West Bengal 700157. Premier Corporate Event Management &amp; Luxury Wedding Planning Company in Eastern India.
-          </p>
-          <div class="pt-1 text-xs text-white/80 space-y-1">
-            <p>Landline: <a href="tel:03335789522" class="hover:text-champagneLight underline">033-3578-9522</a></p>
-            <p>Mobile: <a href="tel:+918910988797" class="hover:text-champagneLight underline">+91 89109 88797</a></p>
-          </div>
-        </div>
-
-        <!-- Quick Links -->
-        <div class="md:col-span-3 space-y-3">
-          <h4 class="text-xs font-bold uppercase tracking-widest text-champagneLight">Quick Navigation</h4>
-          <ul class="space-y-2.5 text-sm">
-            <li><a href="#home" class="hover:text-champagneLight transition">Home</a></li>
-            <li><a href="#what-we-offer" class="hover:text-champagneLight transition">What We Offer</a></li>
-            <li><a href="#portfolio-gallery" class="hover:text-champagneLight transition">Gallery Showcase</a></li>
-            <li><a href="#signature-events" class="hover:text-champagneLight transition">Inquiry &amp; Why Us</a></li>
-
-            <li><a href="#location" class="hover:text-champagneLight transition">Location &amp; Maps</a></li>
-          </ul>
-        </div>
-
-        <!-- Kolkata Office -->
-        <div class="md:col-span-4 space-y-3">
-          <h4 class="text-xs font-bold uppercase tracking-widest text-champagneLight">Our Office</h4>
-          <p class="text-sm text-white/70 leading-relaxed">
-            18, Block-B, 341, Hatiara Road, Pachimpara, New Town, Kolkata, West Bengal 700157.
-          </p>
-          <div class="pt-2">
-            <a
-              href="https://wa.me/918910988797?text=Hello%20Devki%20International!%20Connecting%20via%20devkiinternational.co.in."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 text-sm font-bold text-whatsapp hover:underline"
-            >
-              <span>WhatsApp Desk: +91 89109 88797 →</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-white/55 gap-3">
-        <p>© 2026 Devki International (devkiinternational.co.in). All rights reserved.</p>
-        <p>Crafted with pride in Kolkata, West Bengal</p>
-      </div>
-    </div>
+    <div class="fb"><span>© All rights reserved · Devki International</span><a class="lk" href="https://devkiinternational.co.in" target="_blank" rel="noopener noreferrer">devkiinternational.co.in</a></div>
   </footer>
+</main>
 
-  <!-- ==================== 7. FLOATING WHATSAPP ACTION BUTTON ==================== -->
-  <div class="floating-radar fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center gap-3 group">
-    <!-- Floating Action Button -->
-    <button
-      type="button"
-      onclick="openWhatsAppPopup()"
-      aria-label="Open Devki International WhatsApp chat options"
-      aria-haspopup="dialog"
-      aria-controls="whatsapp-chat-popup"
-      class="btn-shimmer relative inline-flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-xl ring-2 ring-white/70 transition-all duration-200 hover:scale-110 hover:bg-whatsappDark hover:shadow-[0_0_26px_rgba(37,211,102,0.65)] active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-whatsapp/40"
-    >
-      <span class="absolute inset-0 rounded-full bg-whatsapp animate-ping opacity-20 pointer-events-none"></span>
-      <svg class="relative z-10 h-7 w-7 fill-current" viewBox="0 0 24 24">
-        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-      </svg>
-    </button>
+<div class="cz" id="cz">
+  <div class="pn">
+    <div><div class="row"><span>Size</span><span id="vs">1.0</span></div><input type="range" id="rs" min=".5" max="1.4" step=".01" value="1"></div>
+    <div><div class="row"><span>Wobble</span><span id="vw">0.55</span></div><input type="range" id="rw" min="0" max="1.2" step=".01" value=".55"></div>
+    <div><div class="row"><span>Speed</span><span id="vp">1.0</span></div><input type="range" id="rp" min="0" max="2.5" step=".01" value="1"></div>
+    <div><div class="row"><span>Palette</span></div><div class="sw" id="sw" style="margin-top:10px"></div></div>
+    <div class="row"><span>Waves</span><button class="tog on" id="tgW" type="button" aria-label="Toggle waves"><i></i></button></div>
+    <div class="row"><span>Sound</span><button class="tog on" id="tgS" type="button" aria-label="Toggle sound"><i></i></button></div>
+    <button class="rst" id="reset" type="button">↺ Restart</button>
   </div>
+  <button type="button" id="czb">Customize me</button>
+</div>
+<a class="chat tg" href="https://t.me/devki_international_bot?start=website" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.800 3.200 2.600 10.600c-1 .4-1 1.100 0 1.400l4.900 1.500 1.900 5.800c.2.600.4.800.9.800s.7-.2 1-.5l2.400-2.300 4.900 3.600c.9.500 1.500.2 1.700-.9l3.200-15.300c.3-1.300-.5-1.800-1.300-1.500zM8.700 13.200l10.300-6.500c.5-.3.900-.1.500.2L11 14.600l-.3 3.600-1.900-5z"/></svg></a>
+<a class="chat" href="https://wa.me/918910988797?text=Hello%20Devki%20International!%20I%20would%20like%20to%20discuss%20an%20event%20in%20Kolkata." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.900-1.500A10 10 0 1 0 12 2zm5.300 14.100c-.2.600-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .5l-.3.400-.4.400c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.400.3.100.4.100.6-.1l.8-1c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.200.1.700-.1 1.300z"/></svg></a>
 
-  <!-- Telegram AI Assistant -->
-  <div class="floating-radar floating-radar-telegram fixed bottom-[92px] right-6 z-[60] h-14 w-14">
-    <button
-      type="button"
-      onclick="openTelegramPopup()"
-      aria-label="Open Devki International AI chat options"
-      aria-haspopup="dialog"
-      aria-controls="telegram-chat-popup"
-      class="btn-shimmer relative inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#0088cc] text-white shadow-xl ring-2 ring-white/70 transition-all duration-200 hover:scale-110 hover:bg-[#0077b5] hover:shadow-[0_0_26px_rgba(0,136,204,0.7)] active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#0088cc]/40"
-    >
-      <span class="absolute inset-0 rounded-full bg-[#0088cc] animate-ping opacity-20 pointer-events-none"></span>
-      <svg class="relative z-10 h-7 w-7 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-      </svg>
-    </button>
-  </div>
+<script>
+const $=id=>document.getElementById(id), WA="918910988797", clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const S={size:1,amp:.55,speed:1,pal:0,waves:true,sound:true};
+const DEF={...S};
+const PALS=[["#ff4f8b","#ff8a3d","#ffd23f","#3ddc97","#2bb7d6","#7b3fe4"],["#6b4a14","#C8A252","#FFF0C7","#E5C985","#9E7D33","#3a2a0a"],["#ffffff","#777777","#111111","#bbbbbb","#333333","#eeeeee"]];
 
-  <dialog id="telegram-chat-popup" aria-labelledby="telegram-chat-title" aria-describedby="telegram-chat-description" class="overflow-hidden rounded-3xl border border-[#0088cc]/30 bg-white p-0 text-royal shadow-2xl">
-    <div class="flex items-center justify-between bg-gradient-to-r from-[#0077b5] to-[#0088cc] px-5 py-4 text-white">
-      <div class="flex items-center gap-3">
-        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-white/15">
-          <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-          </svg>
-        </span>
-        <div>
-          <h2 id="telegram-chat-title" class="font-bold">Devki AI Assistant</h2>
-          <p class="flex items-center gap-1.5 text-xs text-white/80"><span class="h-1.5 w-1.5 rounded-full bg-emerald-300"></span>Available on Telegram</p>
-        </div>
-      </div>
-      <button type="button" onclick="closeTelegramPopup()" aria-label="Close chat options" class="rounded-full p-2 text-white/80 transition hover:bg-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white">
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
-      </button>
-    </div>
-    <div class="space-y-4 p-5">
-      <p id="telegram-chat-description" class="text-sm leading-relaxed text-mutedText">Need ideas or help planning your event? Chat with our AI assistant for quick answers, then connect with our team whenever you’re ready.</p>
-      <a href="https://t.me/devki_international_bot?start=website" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0088cc] px-4 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#0077b5] focus:outline-none focus:ring-2 focus:ring-[#0088cc] focus:ring-offset-2">
-        <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-        Start chat in Telegram
-      </a>
-    </div>
-  </dialog>
+/* ticker */
+$("tk").innerHTML=("<span>Luxury Weddings</span><i>✦</i><span>Corporate Summits</span><i>✦</i><span>Product Launches</span><i>✦</i><span>Destination</span><i>✦</i>").repeat(4);
 
-  <dialog id="whatsapp-chat-popup" aria-labelledby="whatsapp-chat-title" aria-describedby="whatsapp-chat-description" class="overflow-hidden rounded-3xl border border-whatsapp/30 bg-white p-0 text-royal shadow-2xl">
-    <div class="flex items-center justify-between bg-gradient-to-r from-[#128c4a] to-whatsapp px-5 py-4 text-white">
-      <div class="flex items-center gap-3">
-        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-white/15">
-          <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-        </span>
-        <div>
-          <h2 id="whatsapp-chat-title" class="font-bold">Chat with our event team</h2>
-          <p class="flex items-center gap-1.5 text-xs text-white/80"><span class="h-1.5 w-1.5 rounded-full bg-emerald-200"></span>WhatsApp support</p>
-        </div>
-      </div>
-      <button type="button" onclick="closeWhatsAppPopup()" aria-label="Close WhatsApp chat options" class="rounded-full p-2 text-white/80 transition hover:bg-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white">
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
-      </button>
-    </div>
-    <div class="space-y-4 p-5">
-      <p id="whatsapp-chat-description" class="text-sm leading-relaxed text-mutedText">Tell us about your wedding or corporate event. Our team can help with ideas, availability, and a tailored quote.</p>
-      <a href="https://wa.me/918910988797?text=Hello%20Devki%20International%20(devkiinternational.co.in)!%20I%20would%20like%20to%20inquire%20about%20an%20event%20in%20Kolkata." target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-whatsapp px-4 py-3 text-sm font-bold text-white shadow-md transition hover:bg-whatsappDark focus:outline-none focus:ring-2 focus:ring-whatsapp focus:ring-offset-2">
-        <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-        Start chat in WhatsApp
-      </a>
-    </div>
-  </dialog>
+/* sound (synthesised, nothing to download) */
+let ac,master,drone,burst=0;
+function audio(){
+  if(ac) return; try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+  master=ac.createGain();master.gain.value=S.sound?.6:0;master.connect(ac.destination);
+  const lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=380;const dg=ac.createGain();dg.gain.value=.05;
+  [55,82.4,110.3].forEach(f=>{const o=ac.createOscillator();o.frequency.value=f;o.connect(lp);o.start()});
+  lp.connect(dg).connect(master);drone=lp;
+}
+function blip(f=520,d=.09,v=.06,type="sine"){
+  if(!ac||!S.sound)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type;
+  o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.7,t+d);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(master);o.start();o.stop(t+d);
+}
+function setSound(on){S.sound=on;["tgS","ldSound"].forEach(i=>$(i).classList.toggle("on",on));$("ldSound").lastElementChild.textContent=on?"Sound on":"Sound off";if(master)master.gain.setTargetAtTime(on?.6:0,ac.currentTime,.1)}
+const HOV="a,button,label,.cta";
+document.addEventListener("pointerover",e=>{if(e.target.closest&&e.target.closest(HOV)&&e.pointerType==="mouse")blip(480+Math.random()*320,.07,.035)});
+document.addEventListener("pointerdown",()=>{blip(260,.16,.07,"triangle");burst=Math.max(burst,.35)});
 
-  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
-  <script>
-    // Official Devki International WhatsApp Business Number
-    const DEVKI_WHATSAPP_NUMBER = "918910988797";
+/* loader */
+const loader=$("loader"),t0=performance.now();let pc=0;
+(function load(){
+  const el=clamp((performance.now()-t0)/2200,0,1);pc=Math.round(100*(1-Math.pow(1-el,3)));$("pc").textContent=pc;
+  if(pc<100||document.readyState!=="complete")requestAnimationFrame(load);else loader.classList.add("ok");
+})();
+$("ldSound").onclick=()=>{audio();setSound(!S.sound)};
+let entered=false;
+$("enter").onclick=()=>{
+  audio();if(ac&&ac.state==="suspended")ac.resume();if(ac)setSound(S.sound);blip(220,.5,.1,"triangle");
+  loader.classList.add("out");document.body.classList.remove("lock");entered=true;
+  setTimeout(()=>{document.body.classList.add("go");cycle()},500);
+};
 
-    // Core Services Dataset ('What We Offer')
-    const SERVICES = [
-      {
-        id: 1,
-        title: "Luxury Wedding Planning & Decor",
-        category: "wedding",
-        tag: "Signature Weddings",
-        description: "Bespoke royal mandaps, opulent floral & ambient lighting design, heritage Rajbari setups, and end-to-end wedding hospitality across Kolkata.",
-        highlights: ["Custom Theme & Mandap Design", "Mehendi, Sangeet & Biye Production", "Dedicated Bride & Groom Concierge"],
-        image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: 2,
-        title: "Corporate Conferences & Summits",
-        category: "corporate",
-        tag: "Corporate Excellence",
-        description: "Seamless Annual General Meetings (AGMs), dealer meets, leadership conclaves, and product launches in Salt Lake Sector V, New Town & 5-star ballrooms.",
-        highlights: ["Stage Fabrication & LED Backdrops", "Delegate Registration & Protocol", "High-Fidelity Audio & Live Streaming"],
-        image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: 3,
-        title: "Destination Weddings & Hospitality",
-        category: "wedding",
-        tag: "360° Guest Care",
-        description: "Complete guest RSVP management, Netaji Subhas Airport & Howrah station transfers, luxury hotel room blocks, and curated Bengali welcome hampers.",
-        highlights: ["VIP Chauffeur & Logistics Desk", "Pan-India & Coastal Venues", "24/7 Guest Helpdesk Support"],
-        image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: 4,
-        title: "Exhibition Stalls & Brand Activations",
-        category: "corporate",
-        tag: "MICE & Brand",
-        description: "High-impact custom exhibition booths at Milan Mela & Biswa Bangla, mall activations, roadshows, and experiential corporate brand showcases.",
-        highlights: ["3D Stall Design & Fabrication", "Promoter Staffing & Lead Capture", "Interactive AV Installations"],
-        image: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: 5,
-        title: "Venue Sourcing & Catering Curation",
-        category: "wedding",
-        tag: "Culinary & Venues",
-        description: "Privileged tie-ups with Kolkata's finest 5-star hotels, sprawling EM Bypass lawns, and legendary authentic Bengali & multi-cuisine caterers.",
-        highlights: ["Preferred Corporate & Wedding Rates", "Live Culinary Counters & Bar", "Menu Tasting Sessions & Tasting Coordination"],
-        image: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: 6,
-        title: "Entertainment, Artist & Sound Management",
-        category: "corporate",
-        tag: "Production & AV",
-        description: "Live Sufi & Bengali bands, celebrity appearances, corporate emcees, concert-grade line-array sound, truss lighting, and seamless show-calling.",
-        highlights: ["Celebrity & Artist Booking", "Intelligent Concert Lighting & LED", "Show Director & Stage Cueing"],
-        image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80"
-      }
-    ];
+/* cursor + magnetic */
+const cur=$("cur"),ring=$("ring");let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my,vel=0;
+addEventListener("pointermove",e=>{
+  vel+=Math.hypot(e.clientX-mx,e.clientY-my);mx=e.clientX;my=e.clientY;cur.style.transform=`translate(${mx}px,${my}px)`;
+  ring.classList.toggle("big",!!(e.target.closest&&e.target.closest(HOV)));
+  document.querySelectorAll(".mag").forEach(b=>{const r=b.getBoundingClientRect(),dx=mx-(r.left+r.width/2),dy=my-(r.top+r.height/2);
+    const near=Math.hypot(dx,dy)<Math.max(r.width,r.height)*.75;b.style.transform=near?`translate(${dx*.25}px,${dy*.25}px)`:"";b.style.transition=near?"color .5s":"transform .5s,color .5s"});
+},{passive:true});
 
-    let currentFilter = "all";
-    let activeGalleryIndex = 0;
+/* hero statements */
+let si=0;const say=[...document.querySelectorAll("#say p")];
+function cycle(){setInterval(()=>{say[si].classList.remove("on");si=(si+1)%say.length;say[si].classList.add("on")},3800)}
 
-    // Render Service Cards with enhanced hover micro-interactions
-    function renderServices() {
-      const grid = document.getElementById("services-grid");
-      const filtered = SERVICES.filter(service =>
-        currentFilter === "all" ? true : service.category === currentFilter
-      );
-      grid.innerHTML = filtered
-        .map(service => {
-          const prefilledText = encodeURIComponent(
-            `Hello Devki International (devkiinternational.co.in)! I would like to get a quote for *${service.title}* in Kolkata.`
-          );
-          const waLink = `https://wa.me/${DEVKI_WHATSAPP_NUMBER}?text=${prefilledText}`;
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 
-          return `
-            <article class="bg-white rounded-3xl overflow-hidden shadow-luxury gold-border-gradient flex flex-col justify-between group hover:-translate-y-2 hover:shadow-card-hover transition-all duration-300">
-              <div>
-                <!-- Service Image with Zoom effect -->
-                <div class="relative h-56 overflow-hidden bg-royal">
-                  <img
-                    src="${service.image}"
-                    alt="${service.title} - Devki International Kolkata"
-                    onerror="this.onerror=null;this.src='https://placehold.co/700x450/4A0E24/E5C985?text=${encodeURIComponent(service.title)}';"
-                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-95"
-                  />
-                  <div class="absolute inset-0 bg-gradient-to-t from-royal/80 via-transparent to-transparent"></div>
-                  <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-royal/90 backdrop-blur-md border border-champagne/40 text-champagneLight text-[11px] font-bold uppercase tracking-wider">
-                    ${service.tag}
-                  </span>
-                </div>
+/* menu */
+const burger=$("burger"),menu=$("menu");
+function setMenu(o){burger.setAttribute("aria-expanded",o);menu.classList.toggle("open",o)}
+burger.onclick=()=>setMenu(burger.getAttribute("aria-expanded")!=="true");
+menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
+addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
 
-                <!-- Card Content -->
-                <div class="p-7">
-                  <h3 class="font-serif text-2xl font-bold text-royal leading-snug group-hover:text-maroon transition-colors">
-                    ${service.title}
-                  </h3>
-                  <p class="text-xs sm:text-sm text-mutedText mt-2.5 leading-relaxed">
-                    ${service.description}
-                  </p>
+/* waves background */
+const wv=$("wv"),wc=wv.getContext("2d");let W,H;
+function fit(){W=wv.width=innerWidth;H=wv.height=innerHeight}fit();
+function drawWaves(t){
+  wc.clearRect(0,0,W,H);if(!S.waves)return;const N=16;wc.lineWidth=1;
+  for(let i=0;i<N;i++){const y0=H*(i+.5)/N;wc.strokeStyle=`rgba(244,242,238,${.1+.06*Math.sin(i)})`;wc.beginPath();
+    for(let x=0;x<=W;x+=10){const g=Math.exp(-Math.pow(x-mx,2)/(2*180*180))*Math.exp(-Math.pow(y0-my,2)/(2*260*260)),
+      y=y0+Math.sin(x*.004+t*.0004*S.speed+i*.55)*18+g*(my-y0)*.22;x?wc.lineTo(x,y):wc.moveTo(x,y)}wc.stroke()}
+}
 
-                  <!-- Bullet Highlights -->
-                  <ul class="mt-4 space-y-2 pt-3 border-t border-champagne/20">
-                    ${service.highlights
-                      .map(
-                        item => `
-                      <li class="flex items-center gap-2.5 text-xs font-semibold text-slateDark/90">
-                        <span class="text-champagne font-bold">✦</span>
-                        <span>${item}</span>
-                      </li>
-                    `
-                      )
-                      .join("")}
-                  </ul>
-                </div>
-              </div>
+/* WebGL jelly blob */
+let scene,cam,ren,mesh,uni,palTex,palCtx;
+function palette(){
+  const g=palCtx.createLinearGradient(0,0,256,0),c=PALS[S.pal],a=c.concat(c[0]);a.forEach((col,i)=>g.addColorStop(i/(a.length-1),col));
+  palCtx.fillStyle=g;palCtx.fillRect(0,0,256,1);palTex.needsUpdate=true;
+}
+function initGL(){
+  if(!window.THREE){document.body.classList.add("nogl");return false}
+  try{
+    ren=new THREE.WebGLRenderer({canvas:$("gl"),alpha:true,antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));
+    scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(40,1,.1,50);cam.position.z=6;
+    const pcv=document.createElement("canvas");pcv.width=256;pcv.height=1;palCtx=pcv.getContext("2d");
+    palTex=new THREE.CanvasTexture(pcv);palTex.wrapS=THREE.RepeatWrapping;palTex.minFilter=palTex.magFilter=THREE.LinearFilter;palette();
+    uni={uT:{value:0},uAmp:{value:S.amp},uPush:{value:.2},uBurst:{value:0},uMouse:{value:new THREE.Vector3(9,9,9)},uPal:{value:palTex}};
+    const seg=innerWidth<700?96:176;
+    mesh=new THREE.Mesh(new THREE.SphereGeometry(1,seg,seg),new THREE.ShaderMaterial({uniforms:uni,
+    vertexShader:`uniform float uT,uAmp,uPush,uBurst;uniform vec3 uMouse;varying vec3 vN,vV;varying float vD;
+    float f(vec3 p){return sin(p.x*2.1+uT*1.1+sin(p.y*1.7+uT*.7))*.5+sin(p.y*2.6-uT*.9+p.z*1.3)*.35+sin(p.z*3.1+uT*1.3+p.x*1.1)*.25;}
+    void main(){vec3 n=normalize(normal),p=position;float e=.02,d0=f(p);
+    vec3 g=vec3(f(p+vec3(e,0,0))-d0,f(p+vec3(0,e,0))-d0,f(p+vec3(0,0,e))-d0)/e;
+    vec3 wp=(modelMatrix*vec4(p,1.)).xyz;float m=smoothstep(1.7,0.,distance(wp,uMouse));
+    float disp=uAmp*d0*.3+m*uPush+uBurst*.3*sin(p.y*6.+uT*9.);
+    vN=normalize(normalMatrix*normalize(n-g*uAmp*.27));vec4 mv=modelViewMatrix*vec4(p+n*disp,1.);vV=-mv.xyz;vD=d0;gl_Position=projectionMatrix*mv;}`,
+    fragmentShader:`uniform sampler2D uPal;uniform float uT;varying vec3 vN,vV;varying float vD;
+    void main(){vec3 n=normalize(vN),v=normalize(vV);float fr=pow(1.-max(dot(n,v),0.),2.2);
+    vec3 c=texture2D(uPal,vec2(vD*.35+n.y*.25+n.x*.15+uT*.03,.5)).rgb;vec3 l=normalize(vec3(.5,.8,.6));
+    float df=max(dot(n,l),0.)*.7+.45,sp=pow(max(dot(reflect(-l,n),v),0.),40.);
+    gl_FragColor=vec4(c*df+sp*.7+fr*vec3(1.,.92,.96)*.5,1.);}`}));
+    scene.add(mesh);return true;
+  }catch(e){document.body.classList.add("nogl");return false}
+}
+const ok=initGL();
+function size(){fit();if(!ok)return;ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+size();addEventListener("resize",size);
 
-              <!-- Card Footer: Pre-filled WhatsApp Quote CTA -->
-              <div class="px-7 pb-7 pt-1">
-                <a
-                  href="${waLink}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn-shimmer w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-ivoryDark hover:bg-whatsapp text-royal hover:text-white font-bold text-xs sm:text-sm border border-champagne/40 hover:border-whatsapp shadow-sm hover:shadow-md transition-all duration-300"
-                >
-                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-                  </svg>
-                  <span>Get Quote on WhatsApp</span>
-                </a>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
-    }
+const TH=Math.tan(20*Math.PI/180);
+let T=0,last=performance.now(),intro=0,sx=0,sy=0,ss=1,smx=0,smy=0;
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt*S.speed;drawWaves(now);
+  vel*=.9;if(drone)drone.frequency.setTargetAtTime(300+Math.min(vel,400)*2,ac.currentTime,.1);
+  rx=lerp(rx,mx,.18);ry=lerp(ry,my,.18);ring.style.transform=`translate(${rx}px,${ry}px)`;
+  if(ok){
+    const asp=innerWidth/innerHeight,visH=2*6*TH,visW=visH*asp;
+    const p=clamp(scrollY/(innerHeight*.9),0,1),e=p*p*(3-2*p),mob=innerWidth<860;
+    const baseS=Math.min(1.5,visW*.46)*S.size,tx=mob?0:visW*.27*e,ts=lerp(baseS,baseS*(mob?.5:.62),e),ty=mob?visH*.1*e:0;
+    intro=lerp(intro,entered?1:0,.04);sx=lerp(sx,tx,.07);sy=lerp(sy,ty,.07);ss=lerp(ss,ts,.08);
+    mesh.position.set(sx,sy,0);mesh.scale.setScalar(ss*intro+.001);
+    smx=lerp(smx,mx/innerWidth*2-1,.08);smy=lerp(smy,-(my/innerHeight*2-1),.08);
+    mesh.rotation.y=T*.15+smx*.5;mesh.rotation.x=smy*.3;
+    const d=6-ss;
+    uni.uMouse.value.set(smx*asp*d*TH,smy*d*TH,ss);
+    burst*=.95;uni.uBurst.value=burst;uni.uT.value=T;uni.uAmp.value=S.amp;uni.uPush.value=.15+clamp(vel/600,0,.5);
+    $("gl").style.opacity=lerp(1,.5,e);
+    ren.render(scene,cam);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 
-    // Filter Services by Category Tab
-    function filterServices(category) {
-      currentFilter = category;
+/* customize panel */
+$("czb").onclick=()=>{$("cz").classList.toggle("open");blip(400)};
+const bind=(i,k,v)=>$(i).addEventListener("input",e=>{S[k]=+e.target.value;$(v).textContent=S[k].toFixed(S[k]<1?2:1)});
+bind("rs","size","vs");bind("rw","amp","vw");bind("rp","speed","vp");
+function sync(){[...$("sw").children].forEach((b,i)=>b.classList.toggle("on",i===S.pal))}
+PALS.forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.style.background=`linear-gradient(135deg,${c[0]},${c[2]},${c[4]})`;b.setAttribute("aria-label","Palette "+(i+1));
+  b.onclick=()=>{S.pal=i;sync();if(ok)palette();burst=.6;blip(600,.2)};$("sw").appendChild(b)});
+sync();
+$("tgW").onclick=()=>{S.waves=!S.waves;$("tgW").classList.toggle("on",S.waves)};
+$("tgS").onclick=()=>{audio();setSound(!S.sound)};
+$("reset").onclick=()=>{Object.assign(S,DEF);$("rs").value=1;$("rw").value=.55;$("rp").value=1;$("vs").textContent="1.0";$("vw").textContent="0.55";$("vp").textContent="1.0";
+  $("tgW").classList.add("on");if(ac)setSound(true);sync();if(ok)palette();burst=1;blip(300,.4,.1)};
 
-      document.querySelectorAll(".service-tab").forEach(btn => {
-        const isActive = btn.id === `tab-${category}`;
-        btn.setAttribute("aria-pressed", String(isActive));
-        btn.classList.remove("bg-maroon", "text-white", "shadow-md");
-        btn.classList.add("bg-white", "text-slateDark", "border", "border-champagne/35");
-      });
-
-      const activeBtn = document.getElementById(`tab-${category}`);
-      if (activeBtn) {
-        activeBtn.classList.remove("bg-white", "text-slateDark", "border", "border-champagne/35");
-        activeBtn.classList.add("bg-maroon", "text-white", "shadow-md");
-      }
-
-      renderServices();
-    }
-
-    // Gallery Filter
-    function filterGallery(cat, activeTab) {
-      const items = document.querySelectorAll('.gallery-item');
-      const tabs = document.querySelectorAll('.gallery-tab');
-
-      tabs.forEach(tab => {
-        const isActive = tab === activeTab;
-        tab.setAttribute('aria-pressed', String(isActive));
-        tab.classList.remove('bg-champagne', 'text-royal', 'font-bold');
-        tab.classList.add('bg-white/10', 'text-white');
-      });
-      activeTab.classList.remove('bg-white/10', 'text-white');
-      activeTab.classList.add('bg-champagne', 'text-royal', 'font-bold');
-
-      items.forEach(item => {
-        item.hidden = cat !== 'all' && item.getAttribute('data-cat') !== cat;
-      });
-    }
-
-    // Accessible portfolio lightbox
-    function openGallery(index) {
-      activeGalleryIndex = index;
-      updateGalleryLightbox();
-      document.getElementById('gallery-lightbox').showModal();
-    }
-
-    function changeGallery(direction) {
-      const items = document.querySelectorAll('.gallery-item');
-      activeGalleryIndex = (activeGalleryIndex + direction + items.length) % items.length;
-      updateGalleryLightbox();
-    }
-
-    function updateGalleryLightbox() {
-      const item = document.querySelectorAll('.gallery-item')[activeGalleryIndex];
-      const image = item.querySelector('img');
-      document.getElementById('gallery-lightbox-image').src = image.currentSrc || image.src;
-      document.getElementById('gallery-lightbox-image').alt = image.alt;
-      document.getElementById('gallery-lightbox-title').textContent =
-        item.querySelector('h4').textContent;
-      document.getElementById('gallery-lightbox-count').textContent =
-        `${activeGalleryIndex + 1} of ${document.querySelectorAll('.gallery-item').length}`;
-    }
-
-    function closeGallery() {
-      document.getElementById('gallery-lightbox').close();
-    }
-
-    // Accordion Toggle for Why Us
-    function toggleFaq(index) {
-      const content = document.getElementById(`faq-content-${index}`);
-      const icon = document.getElementById(`faq-icon-${index}`);
-
-      if (content.classList.contains('hidden')) {
-        content.classList.remove('hidden');
-        icon.innerText = '−';
-      } else {
-        content.classList.add('hidden');
-        icon.innerText = '+';
-      }
-    }
-
-    // Animated Numbers Counter for Hero Stats
-    function animateCounters() {
-      const counters = document.querySelectorAll('.counter');
-      counters.forEach(counter => {
-        const target = +counter.getAttribute('data-target');
-        let count = 0;
-        const speed = target / 40;
-
-        const updateCount = () => {
-          count += speed;
-          if (count < target) {
-            counter.innerText = Math.ceil(count);
-            setTimeout(updateCount, 30);
-          } else {
-            counter.innerText = target;
-          }
-        };
-        updateCount();
-      });
-    }
-
-    // Handle Instant WhatsApp Inquiry Builder Form
-    function handleWhatsAppInquiry(event) {
-      event.preventDefault();
-
-      const name = document.getElementById("inq-name").value.trim();
-      const eventType = document.getElementById("inq-type").value;
-      const guests = document.getElementById("inq-guests").value;
-      const date = document.getElementById("inq-date").value.trim();
-      const venue = document.getElementById("inq-venue").value.trim();
-
-      const messageLines = [
-        `*New Event Inquiry — Devki International* ✨`,
-        `Website: devkiinternational.co.in`,
-        `--------------------------------`,
-        `*Name / Org:* ${name}`,
-        `*Event Type:* ${eventType}`,
-        `*Guest Count:* ${guests}`,
-        date ? `*Preferred Date/Month:* ${date}` : null,
-        venue ? `*Kolkata Area / Venue:* ${venue}` : null,
-        `--------------------------------`,
-        `Please share your portfolio & consultation availability!`
-      ].filter(Boolean);
-
-      const url = `https://wa.me/${DEVKI_WHATSAPP_NUMBER}?text=${encodeURIComponent(
-        messageLines.join("\n")
-      )}`;
-
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
-
-    // Ambient Golden Particle Dust Canvas
-    function initCanvasParticles() {
-      const canvas = document.getElementById('ambient-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let width = canvas.width = canvas.offsetWidth;
-      let height = canvas.height = canvas.offsetHeight;
-
-      window.addEventListener('resize', () => {
-        width = canvas.width = canvas.offsetWidth;
-        height = canvas.height = canvas.offsetHeight;
-      });
-
-      const particles = [];
-      const particleCount = 35;
-
-      for (let i = 0; i < particleCount; i++) {
-        particles.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          radius: Math.random() * 2 + 0.8,
-          alpha: Math.random() * 0.6 + 0.2,
-          speedY: Math.random() * -0.5 - 0.15,
-          speedX: (Math.random() - 0.5) * 0.3
-        });
-      }
-
-      function draw() {
-        ctx.clearRect(0, 0, width, height);
-
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(229, 201, 133, ${p.alpha})`;
-          ctx.fill();
-
-          p.y += p.speedY;
-          p.x += p.speedX;
-
-          if (p.y < 0) {
-            p.y = height + 10;
-            p.x = Math.random() * width;
-          }
-          if (p.x < 0) p.x = width;
-          if (p.x > width) p.x = 0;
-        }
-
-        requestAnimationFrame(draw);
-      }
-      draw();
-    }
-
-    // Scroll Reveal Observer
-    function initScrollReveal() {
-      const reveals = document.querySelectorAll('.reveal-on-scroll');
-      const observer = new IntersectionObserver((entries, obs) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-            obs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.15 });
-
-      reveals.forEach(el => observer.observe(el));
-    }
-
-    // Mobile Navigation Toggle
-    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
-    const mobileMenu = document.getElementById("mobile-menu");
-
-    mobileMenuBtn.addEventListener("click", () => {
-      const isExpanded = mobileMenuBtn.getAttribute("aria-expanded") === "true";
-      mobileMenuBtn.setAttribute("aria-expanded", String(!isExpanded));
-      mobileMenu.classList.toggle("hidden", isExpanded);
-    });
-
-    function closeMobileMenu() {
-      mobileMenu.classList.add("hidden");
-      mobileMenuBtn.setAttribute("aria-expanded", "false");
-    }
-
-    function openTelegramPopup() {
-      document.getElementById("telegram-chat-popup").showModal();
-    }
-
-    function closeTelegramPopup() {
-      document.getElementById("telegram-chat-popup").close();
-    }
-
-    function openWhatsAppPopup() {
-      document.getElementById("whatsapp-chat-popup").showModal();
-    }
-
-    function closeWhatsAppPopup() {
-      document.getElementById("whatsapp-chat-popup").close();
-    }
-
-    function initScrollProgress() {
-      const progress = document.getElementById("scroll-progress");
-      const updateProgress = () => {
-        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-        const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-        progress.style.width = `${Math.min(100, Math.max(0, percent))}%`;
-      };
-      window.addEventListener("scroll", updateProgress, { passive: true });
-      updateProgress();
-    }
-
-    function initActiveNavigation() {
-      const sections = ["home", "what-we-offer", "portfolio-gallery", "signature-events", "location"]
-        .map(id => document.getElementById(id))
-        .filter(Boolean);
-      const desktopLinks = document.querySelectorAll("header nav a[href^='#']");
-
-      const observer = new IntersectionObserver(entries => {
-        const visible = entries
-          .filter(entry => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!visible) return;
-
-        desktopLinks.forEach(link => {
-          const underline = link.querySelector("span");
-          const isActive = link.getAttribute("href") === `#${visible.target.id}`;
-          link.classList.toggle("text-champagneLight", isActive);
-          link.classList.toggle("nav-active", isActive);
-          if (underline) underline.classList.toggle("w-full", isActive);
-        });
-      }, { rootMargin: "-20% 0px -55%", threshold: [0.15, 0.35, 0.6] });
-
-      sections.forEach(section => observer.observe(section));
-    }
-
-    // Initial Render on DOM Load
-    window.addEventListener("DOMContentLoaded", () => {
-      renderServices();
-      initCanvasParticles();
-      initScrollReveal();
-      initScrollProgress();
-      initActiveNavigation();
-      setTimeout(animateCounters, 300);
-
-      const lightbox = document.getElementById('gallery-lightbox');
-      lightbox.addEventListener('click', event => {
-        if (event.target === lightbox) closeGallery();
-      });
-      lightbox.addEventListener('keydown', event => {
-        if (event.key === 'ArrowLeft') changeGallery(-1);
-        if (event.key === 'ArrowRight') changeGallery(1);
-      });
-
-      const telegramPopup = document.getElementById("telegram-chat-popup");
-      telegramPopup.addEventListener("click", event => {
-        if (event.target === telegramPopup) closeTelegramPopup();
-      });
-
-      const whatsAppPopup = document.getElementById("whatsapp-chat-popup");
-      whatsAppPopup.addEventListener("click", event => {
-        if (event.target === whatsAppPopup) closeWhatsAppPopup();
-      });
-    });
-  </script>
+/* form -> WhatsApp */
+const val=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value||"";
+const msg=$("m");msg.addEventListener("input",()=>{msg.style.height="auto";msg.style.height=msg.scrollHeight+"px"});
+$("n").addEventListener("input",()=>$("n").classList.remove("err"));
+$("inq").addEventListener("submit",e=>{
+  e.preventDefault();const name=$("n").value.trim();$("n").classList.toggle("err",!name);if(!name){$("n").focus();return}
+  const L=["*New Event Inquiry — Devki International* ✨","Website: devkiinternational.co.in","--------------------------------",`*Name / Org:* ${name}`,
+    $("p").value.trim()&&`*Contact:* ${$("p").value.trim()}`,`*Event Type:* ${val("type")}`,`*Guest Count:* ${val("guests")}`,
+    $("d").value.trim()&&`*Preferred Date/Month:* ${$("d").value.trim()}`,$("v").value.trim()&&`*Kolkata Area / Venue:* ${$("v").value.trim()}`,
+    val("budget")&&`*Budget:* ${val("budget")}`,msg.value.trim()&&`*Notes:* ${msg.value.trim()}`,"--------------------------------","Please share your portfolio & consultation availability!"].filter(Boolean);
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(L.join("\n"))}`,"_blank","noopener,noreferrer");
+  document.body.classList.add("sent");burst=1.4;[500,660,880].forEach((f,i)=>setTimeout(()=>blip(f,.25,.08),i*110));
+  document.querySelector(".thanks").scrollIntoView({behavior:"smooth",block:"center"});
+});
+$("again").onclick=()=>{document.body.classList.remove("sent");$("inq").reset()};
+</script>
 </body>
 </html>
