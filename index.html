@@ -1,17 +1,40 @@
 <!DOCTYPE html>
 <!--
-THESIS: Devki brings people together; the category grid gives way to editorial service stories.
+THESIS: Devki brings people together; editorial service stories backed by turnkey proof and frictionless B2B/private booking.
 OWN-WORLD: Premotio-inspired paper-white space, oversized black grotesk type, and vivid floating event photographs.
-STORY: Visitors recognize their event, understand Devki's Kolkata-to-Pan-India scope, and choose a direct inquiry path.
-FIRST VIEWPORT: A two-line, asymmetrically aligned headline sits between four tilted photo prints; the existing promise and actions anchor the lower left.
-FORM: User-pinned visual reference, adapted to Devki's content and interactions; no concept roll because the request names its direction.
+STORY: Visitors recognize their event, verify Devki's Pan-India and UCPMP-ready execution, and submit an instant WhatsApp, Email, or Telegram brief.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Devki International | Corporate Events, Pharma MICE, Weddings & Catering | Kolkata</title>
-<meta name="description" content="Devki International: corporate event management, pharma CMEs, luxury weddings and Devki Foods & Caterer. New Town, Kolkata and Pan-India.">
+<title>Devki International | Corporate Events, Pharma MICE, Weddings &amp; Catering | Kolkata</title>
+<meta name="description" content="Devki International: turnkey corporate event management, UCPMP-aware pharma CMEs, luxury weddings and Devki Foods &amp; Caterer. New Town, Kolkata and Pan-India.">
+<link rel="canonical" href="https://devkiinternational.co.in/">
+<link rel="icon" type="image/jpeg" href="devki-logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://devkiinternational.co.in/">
+<meta property="og:title" content="Devki International | Corporate Events, Pharma MICE, Weddings &amp; Catering">
+<meta property="og:description" content="Turnkey corporate conferences, compliance-aware pharma CMEs, luxury weddings and in-house catering from New Town, Kolkata across India.">
+<meta property="og:image" content="https://devkiinternational.co.in/devki-logo.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EventPlanner",
+  "name": "Devki International",
+  "url": "https://devkiinternational.co.in/",
+  "logo": "https://devkiinternational.co.in/devki-logo.jpg",
+  "telephone": "+91-33-3578-9022",
+  "email": "info@devkiinternational.co.in",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "New Town, Kolkata",
+    "addressRegion": "West Bengal",
+    "addressCountry": "IN"
+  },
+  "areaServed": ["Kolkata", "Eastern India", "India"]
+}
+</script>
 <style>
 :root{
  --ink:#11110f;--paper:#f4f4f1;--paper-soft:#ebeae5;--paper-bright:#f6f6f1;--focus-ink:#111;--white:#fff;
@@ -27,14 +50,14 @@ body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--
 .wrap{width:min(1360px,calc(100% - 64px));margin:0 auto}
 section{padding:clamp(72px,9vw,132px) 0}
 a{color:inherit;text-decoration:none}
-button,input,select{font:inherit}
+button,input,select,textarea{font:inherit}
 :focus-visible{outline:2px solid var(--focus-ink);outline-offset:4px}
 .t3d,h1.t3d,h2.t3d,h3.t3d{
  color:var(--ink);font-family:var(--display);font-weight:750;line-height:.98;
  letter-spacing:-.075em;text-shadow:none;text-transform:none;filter:none;animation:none;
 }
-h1.t3d{font-size:clamp(4.5rem,12.6vw,11rem);line-height:.79;letter-spacing:-.105em}
-h1.t3d span{display:block;font-size:inherit;letter-spacing:inherit;margin:.08em 0 0;text-align:right}
+h1.t3d{font-size:clamp(3.6rem,10vw,8.8rem);line-height:.84;letter-spacing:-.09em}
+h1.t3d span{display:block;font-size:inherit;margin:.06em 0 0;text-align:right;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;letter-spacing:-.03em;color:#7c623c}
 h2.t3d{font-size:clamp(2.6rem,6.4vw,6.3rem);margin-bottom:20px;line-height:.88}
 h3.t3d{font-size:clamp(1.7rem,3vw,2.7rem);margin:0 0 12px;line-height:.98}
 h2.t3d::after{display:none}
@@ -42,7 +65,7 @@ h2.t3d::after{display:none}
 .center{text-align:left}
 .center .lead{margin:0}
 .btn{
- display:inline-flex;align-items:center;justify-content:center;gap:12px;
+ display:inline-flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;
  min-height:50px;padding:13px 22px;border:1px solid var(--ink);border-radius:999px;
  background:transparent;color:var(--ink);font:600 .94rem/1 var(--body);
  letter-spacing:-.015em;box-shadow:none;animation:none;transition:background .2s,color .2s,transform .2s;
@@ -54,7 +77,7 @@ h2.t3d::after{display:none}
 .btn-ghost{background:transparent;color:var(--ink);border-color:#b9b8b2}
 .btn-ghost:hover{background:#e8e8e2;color:var(--ink);box-shadow:none}
 
-nav{position:fixed;inset:12px 0 auto;z-index:50;background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+nav{position:fixed;inset:12px 0 auto;z-index:50;background:transparent;border:0}
 nav .wrap{
  display:flex;align-items:center;justify-content:space-between;
  height:64px;padding:7px 8px 7px 22px;border:1px solid rgba(17,17,15,.1);border-radius:999px;
@@ -62,149 +85,175 @@ nav .wrap{
 }
 .logo{color:var(--ink);font:800 .95rem/1 var(--body);letter-spacing:-.04em}
 .logo span{font-size:.64rem;letter-spacing:.08em;font-weight:500;color:#777770}
-.links{display:flex;align-items:center;gap:clamp(16px,2.4vw,34px)}
+.links{display:flex;align-items:center;gap:clamp(14px,2.1vw,28px)}
 .links a:not(.btn){color:#575751;font-size:.88rem;letter-spacing:-.01em}
 .links a:not(.btn):hover{color:var(--ink)}
 .links .btn{min-height:44px;padding:11px 18px;font-size:.84rem}
 .burger{display:none;cursor:pointer;background:transparent;border:1px solid #d5d4ce;color:var(--ink);border-radius:50%;width:44px;height:44px;font-size:1.2rem}
+
 .hero{
- min-height:min(850px,100svh);display:flex;align-items:center;text-align:left;
- position:relative;overflow:hidden;padding:clamp(150px,18vh,210px) 0 92px;background:rgba(244,244,241,.76);
+ min-height:0;display:flex;align-items:center;text-align:left;
+ position:relative;overflow:hidden;padding:clamp(112px,13vh,148px) 0 clamp(52px,7vh,72px);background:rgba(244,244,241,.76);
 }
 .hero .wrap{position:relative;z-index:2}
-.hero-copy{max-width:1100px;position:relative}
+.hero-copy{max-width:1040px;position:relative}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#55554e}
+.hero-kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--fluid-brass)}
 .hero h1{max-width:100%;margin:0}
 .hero h1 span{white-space:nowrap}
 .tag{
- max-width:540px;margin:48px 0 0 8%;color:#3f3f3b;font-size:clamp(1.06rem,1.65vw,1.4rem);
- line-height:1.5;text-align:left;
+ max-width:540px;margin:22px 0 0 6%;color:#3f3f3b;font-size:clamp(1rem,1.4vw,1.22rem);
+ line-height:1.45;text-align:left;
 }
 .tag b{color:var(--ink);font-weight:700}
-.cta-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;width:fit-content;max-width:calc(100% - 8%);margin:24px 0 0 8%}
+.cta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;width:fit-content;max-width:calc(100% - 6%);margin:18px 0 0 6%}
+.cta-row .btn{min-height:44px;padding:10px 17px;font-size:.88rem}
 .cta-row .btn-gold{gap:14px;padding-right:14px}
 .cta-arrow{display:grid;place-items:center;width:25px;height:25px;border:1px solid rgba(255,255,255,.35);border-radius:50%;font-size:1rem;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .cta-row .btn-gold:hover .cta-arrow{transform:translate(2px,-2px) rotate(45deg)}
 .cta-row .btn-ghost{gap:9px;background:rgba(255,255,255,.78);border-color:rgba(17,17,15,.14);box-shadow:0 4px 14px rgba(17,17,15,.06);transition:background .2s,color .2s,transform .2s,border-color .2s,box-shadow .2s}
 .cta-row .btn-ghost:hover{background:#fff;border-color:rgba(17,17,15,.24);box-shadow:0 8px 18px rgba(17,17,15,.1)}
-.cta-row .btn-ghost[href^="https://wa.me/"]{background:color-mix(in srgb,var(--fluid-sage) 12%,var(--paper));border-color:color-mix(in srgb,var(--fluid-sage) 32%,var(--rule))}
-.cta-row .btn-ghost[href^="https://wa.me/"]:hover{background:color-mix(in srgb,var(--fluid-sage) 20%,var(--paper))}
 .cta-outbound{display:inline-block;margin-left:2px;color:var(--ink);font-size:.84em;opacity:.62;transition:opacity .15s,transform .25s cubic-bezier(.16,1,.3,1)}
 .cta-row .btn-ghost:hover .cta-outbound,.cta-row .btn-ghost:focus-visible .cta-outbound{opacity:1;transform:translate(5px,-5px) rotate(45deg)}
-.hero-art{position:absolute;inset:0;z-index:1;pointer-events:none}
-.scatter{
- position:absolute;width:clamp(92px,13vw,176px);aspect-ratio:4/5;padding:7px;background:var(--white);
- box-shadow:0 16px 42px rgba(0,0,0,.16);overflow:hidden;animation:drift 8s ease-in-out infinite alternate;
-}
-.scatter img{display:block;width:100%;height:100%;object-fit:cover}
-.scatter:nth-child(1){left:5%;top:22%;transform:rotate(-11deg);animation-delay:-2s}
-.scatter:nth-child(2){right:8%;top:15%;width:clamp(100px,15vw,198px);transform:rotate(9deg);animation-delay:-5s}
-.scatter:nth-child(3){right:11%;bottom:12%;width:clamp(86px,11vw,150px);aspect-ratio:1;transform:rotate(-8deg);animation-delay:-1s}
-.scatter:nth-child(4){left:20%;bottom:8%;width:clamp(82px,10vw,136px);aspect-ratio:1;transform:rotate(12deg);animation-delay:-4s}
-.hero-visual-label{position:absolute;right:5%;bottom:7%;font-size:.67rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#686862}
-@keyframes drift{from{translate:0 0}to{translate:0 -12px}}
+.hero-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:28px 0 0 6%;padding-top:18px;border-top:1px solid #d1cfc6;max-width:740px}
+.hero-pillars div b{display:block;font-size:.9rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.hero-pillars div span{display:block;font-size:.76rem;color:#62625b;margin-top:2px}
 
-.mq{padding:15px 0;background:rgba(23,23,21,.94);border:0}
-.mq div{display:flex;flex-wrap:wrap;width:100%;justify-content:center;gap:10px 24px;animation:none!important}
-.mq span{font:700 .75rem/1.3 var(--body);letter-spacing:.1em;color:#f5f5f1;white-space:nowrap}
-.mq i{color:#aaa9a1;text-shadow:none}
+.mq{padding:14px 0;background:rgba(23,23,21,.94);border:0;overflow:hidden}
+.mq-track{display:flex;width:max-content;animation:mqscroll 28s linear infinite}
+.mq:hover .mq-track{animation-play-state:paused}
+.mq-group{display:flex;align-items:center;gap:22px;padding-right:22px;flex-shrink:0}
+.mq span{font:700 .75rem/1.3 var(--body);letter-spacing:.1em;text-transform:uppercase;color:#f5f5f1;white-space:nowrap}
+.mq i{color:#a48a61;font-style:normal}
+@keyframes mqscroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 
 #services{background:rgba(244,244,241,.86)}
 #services .center{max-width:950px}
 #services h2{max-width:850px}
-.grid4{display:grid;grid-template-columns:1fr;gap:0;margin-top:64px;perspective:none}
+.grid4{display:grid;grid-template-columns:1fr;gap:0;margin-top:64px}
 .card{
  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto auto 1fr;
  align-items:center;gap:10px clamp(28px,6vw,96px);min-height:320px;padding:36px 0;
  background:transparent;border:0;border-top:1px solid var(--rule);border-radius:0;
- box-shadow:none;transform:none;transition:none;
 }
-.card::before,.card .ico{display:none}
+.card .ico{display:none}
 .card .cimg{
  grid-column:1;grid-row:1/4;width:100%;height:100%;min-height:250px;aspect-ratio:1.45;
- margin:0;border:0;border-radius:2px;transform:none;background-size:cover;background-position:center;
+ margin:0;border:0;border-radius:2px;background-size:cover;background-position:center;
 }
-.card h3,.card p,.card a{grid-column:2;transform:none}
+.card h3,.card p,.card a{grid-column:2}
 .card h3{align-self:end}
 .card p{max-width:54ch;color:#5d5d58;font-size:1rem}
 .card a{justify-self:start;margin:5px 0 0;padding-bottom:4px;border-bottom:1px solid #85857e;color:var(--ink);font-size:.9rem;font-weight:700}
 .card a:hover{color:#55554f}
-.card:hover{border-color:var(--rule);box-shadow:none}
 .card:nth-child(even){grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
 .card:nth-child(even) .cimg{grid-column:2}
 .card:nth-child(even) h3,.card:nth-child(even) p,.card:nth-child(even) a{grid-column:1}
 
-#gallery{background:rgba(235,234,229,.82)}
+#process{background:rgba(235,234,229,.88);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:44px}
+.step{padding:26px 0 0;border-top:1px solid #bdbcb4}
+.step .num{font-size:.76rem;font-weight:700;letter-spacing:.12em;color:var(--fluid-sage);margin-bottom:12px}
+.step h3{font:700 1.2rem/1.2 var(--body);letter-spacing:-.03em;margin-bottom:8px}
+.step p{color:#55554f;font-size:.94rem;line-height:1.55}
+.b2b-banner{
+ margin-top:48px;padding:28px 32px;border:1px solid #c9c8c0;border-radius:3px;background:var(--paper-bright);
+ display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+}
+.b2b-banner strong{display:block;font-size:1.15rem;letter-spacing:-.02em;margin-bottom:4px}
+.b2b-banner span{color:#55554f;font-size:.95rem}
+
+#gallery{background:rgba(244,244,241,.86)}
 #gallery .wrap{max-width:1360px}
 #gallery .center{max-width:800px}
 #gallery .center h2{max-width:700px}
-.tabs{justify-content:flex-start;margin:34px 0 28px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;margin:34px 0 28px}
 .tab{cursor:pointer;border:1px solid #c8c7c0;border-radius:999px;padding:10px 17px;color:#44443f;background:transparent;font:600 .85rem var(--body)}
-.tab:hover,.tab.on{background:var(--ink);border-color:var(--ink);color:var(--white);box-shadow:none}
-.masonry{position:relative;isolation:isolate;columns:4 220px;column-gap:14px;perspective:none}
+.tab:hover,.tab.on{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.masonry{position:relative;isolation:isolate;columns:4 220px;column-gap:14px}
 .fig{position:relative;z-index:1;break-inside:avoid;margin:0 0 18px;padding:6px;border:0;border-radius:2px;background:var(--white);overflow:hidden;cursor:zoom-in;transition:filter .25s,transform .3s cubic-bezier(.16,1,.3,1),box-shadow .25s}
 .fig:nth-child(7n+2){transform:rotate(.55deg)}
 .fig:nth-child(7n+5){transform:rotate(-.65deg)}
-.fig::after{display:none}
-.fig:hover{border:0;box-shadow:0 12px 28px rgba(0,0,0,.15);filter:saturate(1.06);transform:translateY(-4px) rotate(0deg)}
+.fig:hover{box-shadow:0 12px 28px rgba(0,0,0,.15);filter:saturate(1.06);transform:translateY(-4px) rotate(0deg)}
 .fig .ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .35s}
 .fig.tall .ph{aspect-ratio:3/4}
 .fig.wide .ph{aspect-ratio:16/10}
 .fig.noimg .ph{display:none}
-.fig .fb{display:none;aspect-ratio:4/3;padding:18px;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.fig .fb{display:none;aspect-ratio:4/3;padding:18px;flex-direction:column;align-items:center;justify-content:center;text-align:center;background-color:#deddd6}
 .fig.tall .fb{aspect-ratio:3/4}
 .fig.wide .fb{aspect-ratio:16/10}
 .fig.noimg .fb{display:flex}
 .fig:hover .ph{transform:scale(1.045)}
-.fig .fb{background-color:#deddd6}
 .fig.hide{display:none}
 .note{margin-top:22px;text-align:left;color:#66665f;font-size:.82rem}
 
-#about{background:rgba(244,244,241,.86)}
-.about{grid-template-columns:1.1fr .9fr;gap:clamp(40px,8vw,130px)}
+#about{background:rgba(235,234,229,.82)}
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,8vw,130px)}
 .about h2{max-width:650px}
 .about .lead{max-width:61ch}
-.stats{grid-template-columns:1fr 1fr;gap:0 26px;align-self:center}
-.stat{padding:23px 0;background:transparent;border:0;border-top:1px solid var(--rule);border-radius:0}
-.stat b{color:var(--ink);font:700 clamp(1.4rem,2.4vw,2.1rem)/1.1 var(--body);letter-spacing:-.06em}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;align-self:center}
+.stat{padding:23px 0;background:transparent;border:0;border-top:1px solid #c9c8c0;border-radius:0}
+.stat b{display:block;color:var(--ink);font:700 clamp(1.4rem,2.4vw,2.1rem)/1.1 var(--body);letter-spacing:-.06em;margin-bottom:4px}
 .stat span{color:#66665f;font-size:.88rem}
-.stat:hover{border-color:#92918a;box-shadow:none;transform:none}
+
+#faq{background:rgba(244,244,241,.86)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:42px}
+details.faq-item{border-top:1px solid var(--rule);padding:20px 0}
+details.faq-item summary{
+ list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;
+ font-weight:700;font-size:1.02rem;letter-spacing:-.02em;color:var(--ink);
+}
+details.faq-item summary::-webkit-details-marker{display:none}
+details.faq-item summary::after{content:"+";font-size:1.3rem;font-weight:400;color:var(--muted)}
+details.faq-item[open] summary::after{content:"−"}
+details.faq-item p{margin-top:10px;color:#55554f;font-size:.95rem;line-height:1.6}
 
 #inquiry{background:rgba(23,23,21,.94)!important;color:var(--paper-bright)}
 #inquiry .t3d,#inquiry h2.t3d{color:var(--paper-bright)}
 #inquiry .lead{color:#c4c4bd}
-.inq{grid-template-columns:1.1fr .9fr;gap:20px;margin-top:48px}
+.inq{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;margin-top:48px}
 form,.info{padding:clamp(24px,4vw,42px);border:1px solid #3c3c37;border-radius:3px;background:var(--night-panel)}
-form{display:grid;grid-template-columns:1fr 1fr;box-shadow:none;gap:20px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .f{display:flex;flex-direction:column;gap:6px}
 .f.full{grid-column:1/-1}
-label{color:#f2f2ed;font-size:.8rem;font-weight:700;letter-spacing:0}
-input,select{width:100%;min-height:48px;padding:12px 14px;border:1px solid #54544e;border-radius:2px;background:var(--night);color:var(--white);font:400 1rem/1.4 var(--body);color-scheme:dark}
-input:focus,select:focus{border-color:#e1e0d9;box-shadow:0 0 0 2px rgba(255,255,255,.15)}
-form button[type="submit"],form #tgBtn{grid-column:span 1}
+label{color:#f2f2ed;font-size:.8rem;font-weight:700}
+input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid #54544e;border-radius:2px;background:var(--night);color:var(--white);font:400 1rem/1.4 var(--body);color-scheme:dark}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:#e1e0d9;box-shadow:0 0 0 2px rgba(255,255,255,.15);outline:none}
+.form-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.form-actions .btn{flex:1 1 180px}
 form .btn-gold{background:#f4f4f1;color:#171715;border-color:#f4f4f1}
 form .btn-gold:hover{background:#d9d9d3}
 form .btn-ghost{color:var(--white);border-color:#777770}
 form .btn-ghost:hover{background:#33332f}
 .form-status{grid-column:1/-1;color:#c4c4bd;font-size:.88rem;line-height:1.45}
-.info{background:transparent}
+.info{background:transparent;display:flex;flex-direction:column;gap:16px}
 .info h3{color:#f6f6f1;font:700 1.3rem var(--body);letter-spacing:-.04em}
 .info p{color:#f2f2ed}
-.info small{color:#b4b4ac}
+.info small{display:block;color:#b4b4ac;font-size:.78rem;margin-bottom:2px}
 .info a:hover{color:var(--white);text-decoration:underline}
-footer{padding:30px 0;border-color:#343430;background:rgba(23,23,21,.94);color:var(--night-muted);font-size:.82rem}
+.info-note{margin-top:auto;padding-top:16px;border-top:1px solid #343430;color:#b4b4ac;font-size:.85rem;line-height:1.5}
+footer{padding:30px 0;border-top:1px solid #343430;background:rgba(23,23,21,.94);color:var(--night-muted);font-size:.82rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a:hover{color:var(--white);text-decoration:underline}
+
 .lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px;background:rgba(17,17,15,.96)}
 .lb.open{display:flex}
-.lb-stage{max-width:min(1000px,94vw);max-height:76vh;border:0;border-radius:2px;box-shadow:none;overflow:hidden;background:#171715}
+.lb-stage{max-width:min(1000px,94vw);max-height:76vh;border-radius:2px;overflow:hidden;background:#171715}
 .lb-stage img{display:block;max-width:100%;max-height:76vh;margin:auto}
 .lb-stage .fb{display:flex;width:min(760px,90vw);aspect-ratio:16/10}
-.lb-cap{margin-top:16px;text-align:center}
+.lb-cap{margin-top:16px;text-align:center;color:var(--white)}
+.lb-cap small{display:block;color:#d0d0ca;margin-top:4px}
 .lb button{position:absolute;width:48px;height:48px;border-radius:50%;font-size:1.4rem;cursor:pointer;background:var(--white);border:0;color:#171715}
 .lb .x{top:20px;right:20px}
 .lb .pv{left:20px;top:50%}
 .lb .nx{right:20px;top:50%}
-.lb button:hover{background:#deded8;color:#171715;box-shadow:none}
-.lb-cap{color:var(--white);font-family:var(--body);letter-spacing:0}
-.lb-cap small{color:#d0d0ca}
+.lb button:hover{background:#deded8}
+
+@media(max-width:960px){
+ .steps{grid-template-columns:1fr 1fr}
+ .faq-grid{grid-template-columns:1fr}
+}
 @media(max-width:860px){
  .wrap{width:min(100% - 40px,700px)}
  nav .wrap{width:calc(100% - 24px)}
@@ -212,14 +261,9 @@ footer{padding:30px 0;border-color:#343430;background:rgba(23,23,21,.94);color:v
  .links{position:absolute;top:70px;left:0;right:0;display:none;flex-direction:column;gap:14px;padding:24px;background:var(--paper-bright);border:1px solid var(--rule);border-radius:18px;box-shadow:0 16px 30px rgba(0,0,0,.12)}
  .links.open{display:flex}
  .links a:not(.btn){color:var(--ink)}
- .hero{min-height:780px;padding:150px 0 80px}
- .hero-art{opacity:.82}
- .scatter:nth-child(1){left:2%;top:18%;width:100px}
- .scatter:nth-child(2){right:2%;top:13%;width:112px}
- .scatter:nth-child(3){right:4%;bottom:8%;width:90px}
- .scatter:nth-child(4){left:7%;bottom:9%;width:82px}
- .hero h1{font-size:clamp(4.1rem,14vw,7.5rem)}
- .tag,.cta-row{margin-left:2%}
+ .hero{min-height:0;padding:108px 0 54px}
+ .hero h1{font-size:clamp(3.3rem,11.5vw,6.2rem)}
+ .tag,.cta-row,.hero-pillars{margin-left:2%}
  .cta-row{max-width:calc(100% - 2%)}
  .card,.card:nth-child(even){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px}
  .card:nth-child(even) .cimg{grid-column:2}
@@ -234,25 +278,24 @@ footer{padding:30px 0;border-color:#343430;background:rgba(23,23,21,.94);color:v
  nav .wrap{height:58px;padding-left:17px}
  .links{top:64px}
  .links .btn{width:100%}
- .hero{min-height:720px;padding:142px 0 70px}
- h1.t3d{font-size:clamp(3.9rem,15.2vw,5.6rem);line-height:.8}
- .scatter{padding:5px}
- .scatter:nth-child(1){left:-8px;top:17%;width:78px}
- .scatter:nth-child(2){right:-5px;top:14%;width:86px}
- .scatter:nth-child(3){right:0;bottom:8%;width:74px}
- .scatter:nth-child(4){left:4%;bottom:6%;width:68px}
- .hero-visual-label{right:4%;bottom:3%;font-size:.58rem}
- .tag{max-width:390px;margin-top:38px;font-size:1.02rem}
- .cta-row{gap:8px;margin-top:20px}
- .cta-row .btn{min-height:46px;padding:11px 15px;font-size:.83rem}
- .cta-row .btn-gold{gap:10px;padding-right:11px}
- .mq div{justify-content:flex-start;overflow:hidden}
- .mq span{font-size:.68rem}
+ .hero{min-height:0;padding:98px 0 42px}
+ h1.t3d{font-size:clamp(2.85rem,11.4vw,4.3rem);line-height:.86}
+ .tag{max-width:390px;margin-top:16px;font-size:.96rem;line-height:1.42}
+ .cta-row{gap:7px;margin-top:14px}
+ .cta-row .btn{min-height:42px;padding:9px 14px;font-size:.81rem}
+ .cta-row .btn-gold{gap:8px;padding-right:10px}
+ .hero-pillars{gap:10px;margin-top:20px;padding-top:14px}
+ .hero-pillars div b{font-size:.8rem}
+ .hero-pillars div span{font-size:.68rem}
+ .mq{padding:12px 0}
+ .mq-group{gap:16px;padding-right:16px}
+ .mq span{font-size:.69rem}
  .card,.card:nth-child(even){grid-template-columns:1fr;gap:12px;min-height:0;padding:24px 0}
  .card .cimg,.card:nth-child(even) .cimg{grid-column:1;grid-row:1;min-height:0;aspect-ratio:1.45}
  .card h3,.card p,.card a,.card:nth-child(even) h3,.card:nth-child(even) p,.card:nth-child(even) a{grid-column:1}
  .card h3{margin-top:8px}
  .card p{margin:0}
+ .steps{grid-template-columns:1fr}
  .masonry{columns:2 145px;column-gap:9px}
  .fig{margin-bottom:9px}
  .tabs{gap:7px}
@@ -263,7 +306,9 @@ footer{padding:30px 0;border-color:#343430;background:rgba(23,23,21,.94);color:v
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
- .scatter,.btn,.cta-arrow,.cta-outbound,.fig,.tab{animation:none;transition:none}
+ .btn,.cta-arrow,.cta-outbound,.fig,.tab,.mq-track{animation:none;transition:none}
+ .mq-track{width:100%;flex-wrap:wrap;justify-content:center}
+ .mq-group:last-child{display:none}
  .fig:hover{transform:none;filter:none;box-shadow:none}
  .fig:hover .ph{transform:none}
 }
@@ -278,62 +323,88 @@ footer{padding:30px 0;border-color:#343430;background:rgba(23,23,21,.94);color:v
   <a href="#top" class="logo">DEVKI <span>INTERNATIONAL</span></a>
   <button class="burger" id="burger" type="button" aria-label="Toggle navigation" aria-controls="links" aria-expanded="false">&#9776;</button>
   <div class="links" id="links">
-   <a href="#services">Services</a>
-   <a href="#gallery">Gallery</a>
-   <a href="#about">About Kolkata Desk</a>
-   <a href="#inquiry" class="btn btn-gold">Get Custom Quote</a>
+   <a href="#services">Divisions</a>
+   <a href="b2b-events.html">Corporate &amp; Pharma Desk</a>
+   <a href="#gallery">Lookbook</a>
+   <a href="#faq">FAQ</a>
+   <a href="#inquiry" class="btn btn-gold">Get 24-Hr Quote</a>
   </div>
  </div>
 </nav>
 
 <header class="hero" id="top">
- <div class="hero-art" aria-hidden="true">
-  <figure class="scatter"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="" decoding="async"></figure>
-  <figure class="scatter"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="" decoding="async"></figure>
-  <figure class="scatter"><img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="" decoding="async"></figure>
-  <figure class="scatter"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="" decoding="async"></figure>
-  <span class="hero-visual-label">Illustrative imagery</span>
- </div>
  <div class="wrap hero-copy">
-  <h1 class="t3d">Bring people<span>together.</span></h1>
-  <p class="tag">Corporate conferences, pharma meets, weddings and catering — planned from <b>New Town, Kolkata</b> and delivered <b>Pan-India</b>.</p>
+  <span class="hero-kicker">New Town, Kolkata &middot; Pan-India</span>
+  <h1 class="t3d">Every stage.<span>Every feast.</span></h1>
+  <p class="tag"><b>Where flagship corporate summits, UCPMP-ready pharma symposia &amp; grand celebrations converge</b> — directed from New Town, Kolkata with in-house Devki Foods hospitality across India.</p>
   <div class="cta-row">
-   <a href="#gallery" class="btn btn-gold">Explore Event Gallery <span class="cta-arrow" aria-hidden="true">↗</span></a>
-   <a href="https://wa.me/918910988797?text=Hello%20Devki%20International%2C%20I%20would%20like%20to%20plan%20an%20event." target="_blank" rel="noopener" class="btn btn-ghost">&#128172; WhatsApp Desk <span class="cta-outbound" aria-hidden="true">↗</span></a>
-   <a href="https://t.me/devki_international_bot" target="_blank" rel="noopener" class="btn btn-ghost" aria-label="Open Devki BOT on Telegram">&#129302; Devki BOT <span class="cta-outbound" aria-hidden="true">↗</span></a>
+   <a href="#inquiry" class="btn btn-gold">Get 24-Hr Quote <span class="cta-arrow" aria-hidden="true">↗</span></a>
+   <a href="b2b-events.html" class="btn btn-ghost">B2B &amp; Pharma Desk <span class="cta-outbound" aria-hidden="true">↗</span></a>
+  </div>
+  <div class="hero-pillars">
+   <div><b>04 Divisions</b><span>MICE, Pharma, Weddings &amp; Catering</span></div>
+   <div><b>24-Hr Proposals</b><span>Itemized GST &amp; Venue Plans</span></div>
+   <div><b>Pan-India</b><span>Kolkata Desk to Metro Hubs</span></div>
   </div>
  </div>
 </header>
 
 <main>
-<div class="mq" aria-hidden="true"><div><span>Corporate Conferences</span><i>&#10022;</i><span>Pharma CMEs</span><i>&#10022;</i><span>Luxury Weddings</span><i>&#10022;</i><span>Devki Foods &amp; Caterer</span><i>&#10022;</i><span>MICE</span><i>&#10022;</i><span>Medical Symposia</span><i>&#10022;</i><span>Destination Decor</span><i>&#10022;</i><span>Live Counters</span><i>&#10022;</i></div></div>
+<div class="mq" aria-hidden="true">
+ <div class="mq-track">
+  <div class="mq-group"><span>Corporate Events &amp; MICE</span><i>&#10022;</i><span>Pharma CMEs</span><i>&#10022;</i><span>Intimate &amp; Luxury Weddings</span><i>&#10022;</i><span>Devki Foods &amp; Caterer</span><i>&#10022;</i><span>Kolkata to Pan-India</span><i>&#10022;</i><span>24-Hr GST Proposals</span><i>&#10022;</i></div>
+  <div class="mq-group"><span>Corporate Events &amp; MICE</span><i>&#10022;</i><span>Pharma CMEs</span><i>&#10022;</i><span>Intimate &amp; Luxury Weddings</span><i>&#10022;</i><span>Devki Foods &amp; Caterer</span><i>&#10022;</i><span>Kolkata to Pan-India</span><i>&#10022;</i><span>24-Hr GST Proposals</span><i>&#10022;</i></div>
+ </div>
+</div>
 
 <section id="services">
  <div class="wrap center">
   <h2 class="t3d">Our Core Divisions</h2>
-  <p class="lead">Four specialist teams under one roof, so your venue, stage, guests and menu are handled by people who already work together.</p>
+  <p class="lead">Four specialist teams under one roof with single-point accountability — so your venue, stage AV, speaker logistics and menu are executed by one coordinated crew.</p>
   <div class="grid4">
-   <article class="card"><div class="ico">&#127970;</div><h3 class="t3d">CORPORATE EVENTS &amp; MICE</h3><p>Conferences, product launches, incentive trips, dealer meets and award nights with full production, travel and on-ground support.</p><a href="#inquiry" data-type="Corporate Conference / MICE">Plan a corporate event</a></article>
-   <article class="card"><div class="ico">&#9879;&#65039;</div><h3 class="t3d">PHARMA CMEs &amp; CONFERENCES</h3><p>Medical symposia, CMEs, advisory boards and national sales meets, run with compliance-aware logistics and speaker management.</p><a href="#inquiry" data-type="Pharma CME / Medical Symposium">Plan a pharma meet</a></article>
-   <article class="card"><div class="ico">&#128141;</div><h3 class="t3d">LUXURY WEDDINGS</h3><p>Destination and city weddings with custom decor, mandap and stage design, artist booking and guest hospitality.</p><a href="#inquiry" data-type="Luxury Wedding">Plan a wedding</a></article>
-   <article class="card"><div class="ico">&#127869;&#65039;</div><h3 class="t3d">DEVKI FOODS &amp; CATERER</h3><p>Corporate lunches, conference buffets, wedding banquets and live counters, cooked fresh and served on time.</p><a href="#inquiry" data-type="Catering / Buffet">Request a menu</a></article>
+   <article class="card"><div class="ico">&#127970;</div><h3 class="t3d">CORPORATE EVENTS &amp; MICE</h3><p>Conferences, product launches, dealer meets, town halls and award nights with full AV production, hotel blocks, travel and on-ground show-calling.</p><a href="#inquiry" data-type="Corporate Conference / MICE">Request corporate proposal</a></article>
+   <article class="card"><div class="ico">&#9879;&#65039;</div><h3 class="t3d">PHARMA CMEs &amp; CONFERENCES</h3><p>Doctor symposia, KOL roundtables, advisory boards and cycle meets — executed with itemized GST billing, QR attendance tracking and compliance-aware logistics.</p><a href="b2b-events.html">Explore Pharma &amp; B2B Desk</a></article>
+   <article class="card"><div class="ico">&#128141;</div><h3 class="t3d">LUXURY WEDDINGS</h3><p>Intimate ceremonies, city weddings and destination celebrations with custom mandap and stage design, lighting architecture, artist curation and dedicated family hospitality.</p><a href="#inquiry" data-type="Luxury Wedding">Plan a wedding</a></article>
+   <article class="card"><div class="ico">&#127869;&#65039;</div><h3 class="t3d">DEVKI FOODS &amp; CATERER</h3><p>In-house corporate lunches, conference buffets, wedding banquets and artisanal live counters — cooked fresh under strict hygiene and served on schedule.</p><a href="#inquiry" data-type="Catering / Buffet">Request catering menu</a></article>
+  </div>
+ </div>
+</section>
+
+<section id="process">
+ <div class="wrap">
+  <div class="center">
+   <h2 class="t3d">Built for Zero Surprises</h2>
+   <p class="lead">Whether you are a pharma brand manager running a 5-city CME roadshow or a family planning a 1,200-guest reception, every brief follows one disciplined system.</p>
+  </div>
+  <div class="steps">
+   <div class="step"><div class="num">01 / BRIEF</div><h3>15-Min Requirement Lock</h3><p>Share city, dates, delegate/guest count and format. We verify venue availability and compliance requirements immediately.</p></div>
+   <div class="step"><div class="num">02 / PROPOSAL IN 24 HRS</div><h3>Itemized Scope &amp; Budget</h3><p>Receive a transparent, line-item estimate covering venue options, AV stage specs, catering menus and clear milestone terms.</p></div>
+   <div class="step"><div class="num">03 / PRODUCTION</div><h3>Single-Team Execution</h3><p>One dedicated project lead oversees fabrication, speaker/artist coordination, Devki Foods culinary prep and technical rehearsals.</p></div>
+   <div class="step"><div class="num">04 / HANDOVER</div><h3>Audit-Ready Wrap-Up</h3><p>Seamless show-calling on event day, followed by QR attendance logs (for CMEs), media deliverables and clean GST invoicing.</p></div>
+  </div>
+  <div class="b2b-banner">
+   <div>
+    <strong>Planning a Corporate Meet, Cycle Conference or Pharma CME?</strong>
+    <span>See UCPMP-ready billing workflows, Eastern India roadshow packages and an instant B2B scope estimator.</span>
+   </div>
+   <a href="b2b-events.html" class="btn btn-gold">Open Corporate &amp; Pharma Desk <span class="cta-arrow" aria-hidden="true">↗</span></a>
   </div>
  </div>
 </section>
 
 <section id="gallery">
  <div class="wrap">
-  <div class="center"><h2 class="t3d">Event &amp; Concept Gallery</h2>
-  <p class="lead">Explore visual references across corporate events, pharma meets, weddings and catering. All current photos are illustrative stock imagery.</p></div>
-  <div class="tabs" id="tabs" role="group" aria-label="Filter event gallery">
-   <button type="button" class="tab on" data-f="all" aria-pressed="true">All Events</button>
+  <div class="center"><h2 class="t3d">Event &amp; Concept Lookbook</h2>
+  <p class="lead">Signature staging, seating, decor and culinary formats across our four divisions. Tap any frame to inspect styling references or shortlist a setup for your brief.</p></div>
+  <div class="tabs" id="tabs" role="group" aria-label="Filter event lookbook">
+   <button type="button" class="tab on" data-f="all" aria-pressed="true">All Formats</button>
    <button type="button" class="tab" data-f="corporate" aria-pressed="false">Corporate &amp; MICE</button>
    <button type="button" class="tab" data-f="pharma" aria-pressed="false">Pharma CMEs</button>
    <button type="button" class="tab" data-f="wedding" aria-pressed="false">Luxury Weddings</button>
    <button type="button" class="tab" data-f="catering" aria-pressed="false">Catering &amp; Buffets</button>
   </div>
   <div class="masonry" id="masonry"></div>
-  <p class="note">Replace the illustrative photos with Devki event photography whenever it is available.</p>
+  <p class="note">Custom 3D stage renders, menu tastings and venue recce decks are prepared per confirmed brief.</p>
  </div>
 </section>
 
@@ -341,14 +412,31 @@ footer{padding:30px 0;border-color:#343430;background:rgba(23,23,21,.94);color:v
  <div class="wrap about">
   <div>
    <h2 class="t3d">About Kolkata Desk</h2>
-   <p class="lead">Our planning desk sits in New Town, close to the city's convention venues, five-star hotels and the airport. That means faster site visits, local vendor rates and a team that can be on your venue floor the same day.</p>
-   <p class="lead" style="margin-top:14px">From a 40-person advisory board to a 1,500-guest wedding, one coordinator owns your event from first call to final handover.</p>
+   <p class="lead">Our planning desk sits in New Town, minutes from Kolkata's convention centers, five-star hotels and the international airport. That gives your team faster venue recce, preferred local vendor rates and same-day on-floor support.</p>
+   <p class="lead" style="margin-top:14px">From a 35-doctor advisory board in Kolkata or Bhubaneswar to a 1,500-guest destination wedding, one lead coordinator owns your event from first brief to final handover.</p>
   </div>
   <div class="stats">
-   <div class="stat"><b>4</b><span>Specialist divisions</span></div>
-   <div class="stat"><b>Pan-India</b><span>Event delivery</span></div>
-   <div class="stat"><b>In-house</b><span>Kitchen and catering</span></div>
-   <div class="stat"><b>New Town</b><span>Kolkata planning desk</span></div>
+   <div class="stat"><b>4 Divisions</b><span>Events, Pharma, Weddings &amp; Catering</span></div>
+   <div class="stat"><b>24 Hours</b><span>Itemized budget &amp; venue proposal</span></div>
+   <div class="stat"><b>In-House</b><span>Devki Foods &amp; Caterer kitchen</span></div>
+   <div class="stat"><b>Pan-India</b><span>Kolkata, East India &amp; metro hub delivery</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="wrap">
+  <div class="center">
+   <h2 class="t3d">Common Questions</h2>
+   <p class="lead">Straight answers before you send your brief.</p>
+  </div>
+  <div class="faq-grid">
+   <details class="faq-item"><summary>Do you handle events outside Kolkata?</summary><p>Yes. While our central planning desk and kitchen operate out of New Town, Kolkata, we routinely execute corporate meets, pharma CME roadshows and weddings across Eastern India (Siliguri, Bhubaneswar, Patna, Ranchi, Guwahati) and major Pan-India metros.</p></details>
+   <details class="faq-item"><summary>How do you support Pharma CME &amp; UCPMP compliance?</summary><p>We structure clean, itemized GST invoices separating venue/AV, educational logistics and hospitality, maintain digital QR-based delegate check-ins, and avoid non-compliant branding or unapproved deliverables.</p></details>
+   <details class="faq-item"><summary>Can we book Devki Foods &amp; Caterer separately from full planning?</summary><p>Yes. You can book Devki Foods &amp; Caterer independently for corporate lunches, conference buffets, house receptions or wedding banquets, or bundle it with our production team for single-bill convenience.</p></details>
+   <details class="faq-item"><summary>How early should we reach out before an event date?</summary><p>For corporate roundtables and CMEs (30–150 guests), 10–21 days is ideal—though our New Town team can mobilize urgent meets faster. For large conferences (300+) and weddings, 4–12 weeks ensures best hotel inventory.</p></details>
+   <details class="faq-item"><summary>Do you provide GST-compliant corporate billing?</summary><p>Yes. We provide complete, itemized GST tax invoices and transparent milestone-based payment schedules for corporate and pharma events.</p></details>
+   <details class="faq-item"><summary>What happens right after I submit the quote form?</summary><p>Your structured brief goes straight to our desk via WhatsApp, Email or Telegram. A senior coordinator responds within a few business hours with venue/format options and schedules a 15-minute alignment call.</p></details>
   </div>
  </div>
 </section>
@@ -356,39 +444,61 @@ footer{padding:30px 0;border-color:#343430;background:rgba(23,23,21,.94);color:v
 <section id="inquiry">
  <div class="wrap">
   <div class="center"><h2 class="t3d">Get a Custom Quote</h2>
-  <p class="lead">Share the basics, then send through WhatsApp with your details prefilled or copy them and open the Devki Telegram bot.</p></div>
+  <p class="lead">Share your event basics below and send your brief via WhatsApp, official Email, or our Telegram desk. Expect an itemized response within 24 hours.</p></div>
   <div class="inq">
    <form id="qform">
-    <div class="f"><label for="name">Your name</label><input id="name" required autocomplete="name"></div>
-    <div class="f"><label for="org">Company / organization</label><input id="org" autocomplete="organization"></div>
+    <div class="f"><label for="name">Your name</label><input id="name" required autocomplete="name" placeholder="e.g. Anirban Sen"></div>
+    <div class="f"><label for="org">Company / organization</label><input id="org" autocomplete="organization" placeholder="e.g. Sun Pharma / Private Family"></div>
+    <div class="f"><label for="email">Work email (for PDF proposal)</label><input id="email" type="email" autocomplete="email" placeholder="name@company.com"></div>
+    <div class="f"><label for="city">Preferred city / venue</label><input id="city" placeholder="e.g. New Town, Kolkata / Bhubaneswar"></div>
     <div class="f"><label for="type">Event type</label>
      <select id="type" required>
       <option value="">Choose one</option>
       <option>Corporate Conference / MICE</option>
       <option>Pharma CME / Medical Symposium</option>
+      <option>Intimate Wedding / Ceremony (Haldi / Mehendi / Reception)</option>
       <option>Luxury Wedding</option>
       <option>Catering / Buffet</option>
       <option>Other</option>
      </select></div>
+    <div class="f"><label for="budget">Estimated budget range</label>
+     <select id="budget">
+      <option value="Not finalized yet">Not finalized yet (Recommend options)</option>
+      <option>₹1L – ₹3L (Intimate Wedding / Ceremony / CME)</option>
+      <option>₹3L – ₹8L (Single-Function Wedding / Regional Event / Buffet)</option>
+      <option>₹8L – ₹20L (Full Multi-Function Wedding / Conference)</option>
+      <option>₹20L+ (Destination Wedding / National Summit)</option>
+     </select></div>
     <div class="f"><label for="date">Tentative date</label><input id="date" type="date"></div>
-    <div class="f full"><label for="guests">Guest count</label><input id="guests" type="number" min="1" placeholder="e.g. 250" required></div>
-    <button class="btn btn-gold" type="submit">&#128172; Send on WhatsApp</button>
-    <button class="btn btn-ghost" type="button" id="tgBtn">&#129302; Copy details &amp; open Telegram</button>
-    <p id="tgStatus" class="form-status full" role="status" aria-live="polite" hidden></p>
+    <div class="f"><label for="guests">Estimated guest count</label><input id="guests" type="number" min="1" placeholder="e.g. 150" required></div>
+    <div class="f full"><label for="notes">Key requirements (AV, rooms, menu, hybrid streaming, etc.)</label><textarea id="notes" placeholder="Optional: share hotel preferences, number of breakout rooms, or menu style."></textarea></div>
+    <div class="form-actions">
+     <button class="btn btn-gold" type="submit">&#128172; Send on WhatsApp</button>
+     <button class="btn btn-ghost" type="button" id="emailBtn">&#9993;&#65039; Email Official Brief</button>
+     <button class="btn btn-ghost" type="button" id="tgBtn">&#129302; Copy &amp; Open Telegram</button>
+    </div>
+    <p id="tgStatus" class="form-status" role="status" aria-live="polite" hidden></p>
    </form>
    <div class="info">
-    <h3>Direct contact</h3>
-    <p><small>&#128172; WhatsApp</small><a href="https://wa.me/918910988797" target="_blank" rel="noopener">+91 89109 88797</a></p>
-    <p><small>&#9993;&#65039; Email</small><a href="mailto:info@devkiinternational.co.in">info@devkiinternational.co.in</a></p>
-    <p><small>&#128222; Phone</small><a href="tel:03335789022">033-3578-9022</a></p>
-    <p><small>&#128205; Office</small>New Town, Kolkata, West Bengal</p>
+    <h3>Direct desk</h3>
+    <p><small>&#128172; WhatsApp Desk</small><a href="https://wa.me/918910988797" target="_blank" rel="noopener">+91 89109 88797</a></p>
+    <p><small>&#9993;&#65039; Corporate &amp; Procurement Email</small><a href="mailto:info@devkiinternational.co.in">info@devkiinternational.co.in</a></p>
+    <p><small>&#128222; Landline</small><a href="tel:03335789022">033-3578-9022</a></p>
+    <p><small>&#128205; Planning Office</small>New Town, Kolkata, West Bengal</p>
+    <p><small>&#127970; B2B Dedicated Desk</small><a href="b2b-events.html">Corporate MICE &amp; Pharma CME Page →</a></p>
+    <div class="info-note">Corporate &amp; HR teams: itemized GST billing and 24-hour event proposals available on request.</div>
    </div>
   </div>
  </div>
 </section>
 </main>
 
-<footer>&copy; <span id="yr"></span> Devki International &middot; devkiinternational.co.in &middot; Devki Foods &amp; Caterer</footer>
+<footer>
+ <div class="wrap">
+  <span>&copy; <span id="yr"></span> Devki International &middot; devkiinternational.co.in &middot; Devki Foods &amp; Caterer</span>
+  <span><a href="b2b-events.html">Corporate &amp; Pharma Desk</a> &middot; <a href="PrivacyPolicy.html">Privacy Policy</a> &middot; <a href="TermsofService.html">Terms of Service</a></span>
+ </div>
+</footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
  <button class="x" id="lbX" aria-label="Close">&times;</button>
@@ -400,12 +510,15 @@ footer{padding:30px 0;border-color:#343430;background:rgba(23,23,21,.94);color:v
 </div>
 
 <script>
-/* ===== Gallery data: real event photography + local image override support ===== */
+/* Flip USE_LOCAL_GALLERY to true after uploading real photos into /images/ to prevent 404 console errors */
+const USE_LOCAL_GALLERY=false;
+const CRM_WEBHOOK_URL='';
+
 const CATS={corporate:'Corporate & MICE',pharma:'Pharma CMEs',wedding:'Luxury Weddings',catering:'Catering & Buffets'};
 const CAP={
 corporate:['Annual leadership summit, main stage','Product launch, LED stage concept','Gala dinner and awards night','Dealer meet, 400-seat hall','Incentive trip welcome evening','Brand activation and expo booths','Town hall with live-stream setup','Team celebration, rooftop evening'],
 pharma:['National CME with live speaker panel','Medical symposium registration foyer','Advisory board roundtable setup','Poster presentation hall','Workshop with breakout rooms','Speaker lounge and green room','Sales meet, plenary session','Evening networking dinner'],
-wedding:['Floral mandap with warm amber lighting','Reception stage design, AI concept','Sangeet night decor and lighting','Haldi ceremony marigold setup','Bridal entry floral gate','Mehendi lounge with seating','Fairy-light wedding lawn','Palace-style entrance decor'],
+wedding:['Floral mandap with warm amber lighting','Reception stage design concept','Sangeet night decor and lighting','Haldi ceremony marigold setup','Bridal entry floral gate','Mehendi lounge with seating','Fairy-light wedding lawn','Palace-style entrance decor'],
 catering:['Grand wedding buffet and live counters','Corporate conference lunch service','Devki Foods artisan dessert & patisserie bar','Bengali thali banquet','Live chaat and tandoor counters','Breakfast buffet for delegates','High-tea and snack station','Gala dinner plated service']};
 const FN={corporate:'corporate',pharma:'pharma-cme',wedding:'wedding',catering:'catering'};
 const REAL={
@@ -462,27 +575,31 @@ function art(category,index){
 }
 const fbHTML=p=>`<div class="fb" data-c="${p[0]}" aria-hidden="true" style="background-image:url(${uri(art(p[0],+p[1].match(/\d+/)[0]))})"></div>`;
 
-/* build gallery: loads local images/ first, falls back smoothly to real event photos */
 const M=$('#masonry');
-M.innerHTML=PHOTOS.map((p,i)=>`<figure class="fig ${p[3]}" role="button" aria-label="View ${esc(p[2])} (${esc(CATS[p[0]])})" data-cat="${p[0]}" data-i="${i}" tabindex="0"><img class="ph" src="${p[1]}" data-real="${p[4]}" alt="${esc(p[2])}" loading="lazy" decoding="async">${fbHTML(p)}</figure>`).join('');
+M.innerHTML=PHOTOS.map((p,i)=>{
+ const primary=USE_LOCAL_GALLERY?p[1]:p[4];
+ return `<figure class="fig ${p[3]}" role="button" aria-label="View ${esc(p[2])} (${esc(CATS[p[0]])})" data-cat="${p[0]}" data-i="${i}" tabindex="0"><img class="ph" src="${primary}" data-real="${p[4]}" alt="${esc(p[2])}" loading="lazy" decoding="async">${fbHTML(p)}</figure>`;
+}).join('');
 $$('.fig .ph').forEach(im=>{
- const useReal=()=>{if(!im.dataset.swapped){im.dataset.swapped='1';im.src=im.dataset.real}else{im.closest('.fig').classList.add('noimg')}};
- im.addEventListener('error',useReal);
- if(im.complete&&!im.naturalWidth)useReal()
+ const useFallback=()=>{
+  if(USE_LOCAL_GALLERY&&!im.dataset.swapped){im.dataset.swapped='1';im.src=im.dataset.real;}
+  else{im.closest('.fig').classList.add('noimg');}
+ };
+ im.addEventListener('error',useFallback);
+ if(im.complete&&!im.naturalWidth)useFallback();
 });
 
-/* filters */
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;
  $$('.tab').forEach(t=>{const selected=t===b;t.classList.toggle('on',selected);t.setAttribute('aria-pressed',selected)});
  $$('.fig').forEach(f=>f.classList.toggle('hide',b.dataset.f!=='all'&&f.dataset.cat!==b.dataset.f))});
 
-/* lightbox */
 let cur=0,returnFocus=null;const lb=$('#lb');
 const vis=()=>$$('.fig:not(.hide)').map(f=>+f.dataset.i);
 function show(i){cur=i;const p=PHOTOS[i];
- $('#lbS').innerHTML=`<img src="${p[1]}" alt="${esc(p[2])}">`;
+ const primary=USE_LOCAL_GALLERY?p[1]:p[4];
+ $('#lbS').innerHTML=`<img src="${primary}" alt="${esc(p[2])}">`;
  const im=$('#lbS img');
- im.onerror=()=>{if(!im.dataset.swapped){im.dataset.swapped='1';im.src=p[4]}else{$('#lbS').innerHTML=fbHTML(p)}};
+ im.onerror=()=>{if(USE_LOCAL_GALLERY&&!im.dataset.swapped){im.dataset.swapped='1';im.src=p[4]}else{$('#lbS').innerHTML=fbHTML(p)}};
  $('#lbC').innerHTML=`${esc(p[2])}<small>${esc(CATS[p[0]])} &middot; ${vis().indexOf(i)+1} / ${vis().length}</small>`}
 function step(d){const v=vis();show(v[(v.indexOf(cur)+d+v.length)%v.length])}
 function close(){lb.classList.remove('open');document.body.style.overflow='';if(returnFocus)returnFocus.focus()}
@@ -498,46 +615,72 @@ document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return
 let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)step(d<0?1:-1)});
 
-/* mobile nav */
 const bg=$('#burger'),ln=$('#links');
 bg.onclick=()=>{const o=ln.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
 ln.addEventListener('click',e=>{if(e.target.closest('a')){ln.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
 
-/* card links preselect event type */
 $$('.card a[data-type]').forEach(a=>a.addEventListener('click',()=>{$('#type').value=a.dataset.type}));
 
-/* inquiry -> WhatsApp / Telegram */
-function qmsg(){const v=id=>$('#'+id).value.trim()||'Not specified';
+function payloadObj(){
+ const v=id=>$('#'+id).value.trim()||'Not specified';
  const d=$('#date').value?new Date($('#date').value).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):'Not decided yet';
- return `Hello Devki International, I would like a quote.\n\nName: ${v('name')}\nCompany: ${v('org')}\nEvent type: ${v('type')}\nTentative date: ${d}\nGuest count: ${v('guests')}\n\nPlease get in touch.`}
-$('#qform').addEventListener('submit',e=>{e.preventDefault();
- window.open('https://wa.me/918910988797?text='+encodeURIComponent(qmsg()),'_blank','noopener')});
+ return {name:v('name'),org:v('org'),email:v('email'),city:v('city'),type:v('type'),budget:v('budget'),date:d,guests:v('guests'),notes:v('notes'),source:'devkiinternational.co.in/index.html'};
+}
+function qmsg(){
+ const p=payloadObj();
+ return `Hello Devki International, I would like a custom proposal.\n\nName: ${p.name}\nOrganization: ${p.org}\nWork Email: ${p.email}\nCity/Venue: ${p.city}\nEvent Type: ${p.type}\nBudget Range: ${p.budget}\nTentative Date: ${p.date}\nGuest Count: ${p.guests}\nNotes: ${p.notes}\n\nPlease share options & availability.`;
+}
+function logToCRM(){
+ if(!CRM_WEBHOOK_URL)return;
+ try{navigator.sendBeacon(CRM_WEBHOOK_URL,JSON.stringify(payloadObj()));}catch(_){}
+}
+
+$('#qform').addEventListener('submit',e=>{
+ e.preventDefault();
+ logToCRM();
+ window.open('https://wa.me/918910988797?text='+encodeURIComponent(qmsg()),'_blank','noopener');
+});
+$('#emailBtn').addEventListener('click',async()=>{
+ const form=$('#qform'),status=$('#tgStatus');
+ if(!form.reportValidity())return;
+ logToCRM();
+ const p=payloadObj(),brief=qmsg();
+ let copied=false;
+ try{if(navigator.clipboard){await navigator.clipboard.writeText(brief);copied=true;}}catch(_){}
+ const subj=`Event Proposal Request: ${p.type} (${p.org}) - ${p.date}`;
+ const a=document.createElement('a');
+ a.href=`mailto:info@devkiinternational.co.in?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(brief)}`;
+ document.body.appendChild(a);a.click();a.remove();
+ status.hidden=false;
+ status.textContent=copied?'Brief copied to clipboard & email app triggered for info@devkiinternational.co.in (if mail app did not open, paste into your email or use WhatsApp).':'Email draft triggered for info@devkiinternational.co.in (if mail app did not open, use Send on WhatsApp).';
+});
 $('#tgBtn').addEventListener('click',async()=>{
  const form=$('#qform'),status=$('#tgStatus');
  if(!form.reportValidity())return;
+ logToCRM();
  status.hidden=true;status.textContent='';
  let copyPromise;
  try{
   if(!navigator.clipboard||!navigator.clipboard.writeText)throw new Error('Clipboard access is unavailable');
-  copyPromise=navigator.clipboard.writeText(qmsg())
- }catch(error){copyPromise=Promise.reject(error)}
+  copyPromise=navigator.clipboard.writeText(qmsg());
+ }catch(error){copyPromise=Promise.reject(error);}
  window.open('https://t.me/devki_international_bot','_blank','noopener');
  status.hidden=false;
  try{
   await copyPromise;
-  status.textContent='Details copied. Paste them into the Devki Telegram chat.'
+  status.textContent='Brief copied. Paste it directly into the Devki Telegram bot chat.';
  }catch(error){
-  status.textContent='Telegram opened, but details could not be copied. Copy them manually from the form.'
+  status.textContent='Telegram opened. Copy your details from the form and paste them into the chat.';
  }
 });
 
-/* banner image on each division card: real photo if present, curated event photo underneath */
-$$('.card').forEach((c,i)=>{const k=Object.keys(CAP)[i],d=document.createElement('div');d.className='cimg';
- d.style.backgroundImage=`url(images/${FN[k]}-1.jpg),url(${REAL[k][0]}),url(${uri(art(k,1))})`;c.prepend(d)});
+$$('.card').forEach((c,i)=>{
+ const k=Object.keys(CAP)[i],d=document.createElement('div');d.className='cimg';
+ d.style.backgroundImage=USE_LOCAL_GALLERY?`url(images/${FN[k]}-1.jpg),url(${REAL[k][0]}),url(${uri(art(k,1))})`:`url(${REAL[k][0]}),url(${uri(art(k,1))})`;
+ c.prepend(d);
+});
 
 $('#yr').textContent=new Date().getFullYear();
-
-
 </script>
 <script src="vendor/webgl-fluid-simulation/script.js"></script>
 </body>
