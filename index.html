@@ -512,7 +512,7 @@ footer a:hover{color:var(--white);text-decoration:underline}
 <script>
 /* Flip USE_LOCAL_GALLERY to true after uploading real photos into /images/ to prevent 404 console errors */
 const USE_LOCAL_GALLERY=false;
-const CRM_WEBHOOK_URL='';
+const CRM_WEBHOOK_URL='https://script.google.com/macros/s/AKfycbyFwHIKslsetuHajHHLOgRVb4OxWCLulvJrydfL7_1UAi1p8JTpYn28GWoELlOJsCiiWA/exec';
 
 const CATS={corporate:'Corporate & MICE',pharma:'Pharma CMEs',wedding:'Luxury Weddings',catering:'Catering & Buffets'};
 const CAP={
@@ -632,7 +632,12 @@ function qmsg(){
 }
 function logToCRM(){
  if(!CRM_WEBHOOK_URL)return;
- try{navigator.sendBeacon(CRM_WEBHOOK_URL,JSON.stringify(payloadObj()));}catch(_){}
+ const body=JSON.stringify(payloadObj());
+ try{
+  fetch(CRM_WEBHOOK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:true}).catch(()=>{});
+ }catch(_){
+  try{navigator.sendBeacon(CRM_WEBHOOK_URL,body);}catch(__){}
+ }
 }
 
 $('#qform').addEventListener('submit',e=>{

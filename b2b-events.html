@@ -331,7 +331,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </div>
 
 <script>
-const CRM_WEBHOOK_URL='';
+const CRM_WEBHOOK_URL='https://script.google.com/macros/s/AKfycbyFwHIKslsetuHajHHLOgRVb4OxWCLulvJrydfL7_1UAi1p8JTpYn28GWoELlOJsCiiWA/exec';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function rawObj(){
@@ -348,7 +348,12 @@ function payloadObj(){
 }
 function logToCRM(){
  if(!CRM_WEBHOOK_URL)return;
- try{navigator.sendBeacon(CRM_WEBHOOK_URL,JSON.stringify(payloadObj()));}catch(_){}
+ const body=JSON.stringify(payloadObj());
+ try{
+  fetch(CRM_WEBHOOK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:true}).catch(()=>{});
+ }catch(_){
+  try{navigator.sendBeacon(CRM_WEBHOOK_URL,body);}catch(__){}
+ }
 }
 function buildBrief(){
  const p=payloadObj();
