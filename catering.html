@@ -3,15 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Devki Foods &amp; Caterer | Corporate &amp; Wedding Catering Kolkata</title>
 <meta name="description" content="Devki Foods &amp; Caterer: corporate conference buffets, office lunches, wedding banquets &amp; live counters in New Town, Kolkata with itemized GST billing.">
 <link rel="canonical" href="https://devkiinternational.co.in/catering.html">
-<link rel="icon" type="image/jpeg" href="devki-logo.jpg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="devki-logo.jpg">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="dns-prefetch" href="https://images.unsplash.com">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Devki International">
+<meta property="og:locale" content="en_IN">
 <meta property="og:url" content="https://devkiinternational.co.in/catering.html">
 <meta property="og:title" content="Devki Foods &amp; Caterer | Corporate &amp; Wedding Catering Kolkata">
 <meta property="og:description" content="Devki Foods &amp; Caterer: corporate conference buffets, office lunches, wedding banquets &amp; live counters in New Town, Kolkata with itemized GST billing.">
 <meta property="og:image" content="https://devkiinternational.co.in/devki-logo.jpg">
+<meta property="og:image:alt" content="Devki Foods &amp; Caterer — Corporate &amp; Wedding Catering Kolkata">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Devki Foods &amp; Caterer | Corporate &amp; Wedding Catering Kolkata">
+<meta name="twitter:description" content="Devki Foods &amp; Caterer: corporate conference buffets, office lunches, wedding banquets &amp; live counters in New Town, Kolkata with itemized GST billing.">
+<meta name="twitter:image" content="https://devkiinternational.co.in/devki-logo.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,6 +44,23 @@
           "item": "https://devkiinternational.co.in/catering.html"
         }
       ]
+    },
+    {
+      "@type": ["EventPlanner", "LocalBusiness"],
+      "@id": "https://devkiinternational.co.in/#organization",
+      "name": "Devki International",
+      "alternateName": "Devki Foods & Caterer",
+      "url": "https://devkiinternational.co.in/",
+      "telephone": "+91-33-3578-9022",
+      "email": "info@devkiinternational.co.in",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "New Town",
+        "addressLocality": "Kolkata",
+        "postalCode": "700157",
+        "addressRegion": "West Bengal",
+        "addressCountry": "IN"
+      }
     },
     {
       "@type": "Service",
@@ -112,10 +140,11 @@ nav .wrap{
  box-shadow:0 4px 22px rgba(17,17,15,.045);
 }
 .logo{font:800 .95rem/1 var(--body);letter-spacing:-.04em}
-.logo span{font-size:.64rem;letter-spacing:.08em;font-weight:500;color:#777770}
+.logo span{font-size:.64rem;letter-spacing:.08em;font-weight:500;color:#5c5c56}
 .links{display:flex;align-items:center;gap:20px}
 .links a:not(.btn){color:#575751;font-size:.88rem}
 .links a:not(.btn):hover{color:var(--ink)}
+.burger{display:none;cursor:pointer;background:transparent;border:1px solid #d5d4ce;color:var(--ink);border-radius:50%;width:44px;height:44px;font-size:1.2rem}
 .btn{
  display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;
  min-height:48px;padding:12px 20px;border:1px solid var(--ink);border-radius:999px;
@@ -151,7 +180,7 @@ h2{font:750 clamp(2rem,4.4vw,3.8rem)/.96 var(--display);letter-spacing:-.06em;ma
 .pkg{padding:26px;background:var(--paper-bright);border:1px solid #d1d0c8;border-radius:3px;display:flex;flex-direction:column}
 .pkg.featured{background:var(--night);color:var(--paper-bright);border-color:var(--night)}
 .pkg-img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:2px;margin-bottom:18px;background:#deddd6}
-.pkg .tag{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);margin-bottom:10px}
+.pkg .tag{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#425a50;margin-bottom:10px}
 .pkg.featured .tag{color:#9cc0b0}
 .pkg h3{font:700 1.45rem/1.15 var(--body);letter-spacing:-.03em;margin-bottom:8px}
 .pkg .scale{font-size:.9rem;color:var(--muted);margin-bottom:16px}
@@ -173,6 +202,7 @@ h2{font:750 clamp(2rem,4.4vw,3.8rem)/.96 var(--display);letter-spacing:-.06em;ma
 .hub-tags span{padding:7px 13px;border:1px solid #b9b8b0;border-radius:999px;font-size:.82rem;background:var(--paper-bright)}
 
 #catering-funnel{background:rgba(23,23,21,.95);color:var(--paper-bright)}
+#catering-funnel :focus-visible,.hero-card :focus-visible,.pkg.featured :focus-visible,footer :focus-visible{outline-color:#f4f4f1}
 #catering-funnel h2{color:var(--paper-bright)}
 #catering-funnel .lead{color:#c4c4bd}
 .funnel-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;margin-top:40px}
@@ -180,8 +210,12 @@ form,.summary-box{padding:32px;border:1px solid #3c3c37;border-radius:3px;backgr
 form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .f{display:flex;flex-direction:column;gap:6px}
 .f.full{grid-column:1/-1}
-label{font-size:.8rem;font-weight:700;color:#f2f2ed}
+.form-hint{grid-column:1/-1;color:#b4b4ac;font-size:.78rem}
+.req{color:#e6c999;margin-left:2px}
+fieldset.f{border:0;padding:0;margin:0;min-width:0}
+label,legend{font-size:.8rem;font-weight:700;color:#f2f2ed}
 input,select,textarea{width:100%;min-height:46px;padding:11px 13px;border:1px solid #54544e;border-radius:2px;background:var(--night);color:var(--white);color-scheme:dark}
+input:focus,select:focus,textarea:focus{border-color:#e1e0d9;box-shadow:0 0 0 2px rgba(255,255,255,.15);outline:none}
 textarea{min-height:80px}
 .checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
 .chk{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:400;color:#dcdcd4;cursor:pointer}
@@ -204,7 +238,7 @@ form .btn-ghost:hover{background:#33332f}
 .brief-kv.full{grid-column:1/-1;padding-top:10px;border-top:1px solid #2b2b27}
 .brief-kv small{font-size:.68rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#8e8e86}
 .brief-kv span{font-size:.9rem;color:#f5f5ef;word-break:break-word}
-.brief-kv span.muted{color:#6f6f68;font-style:italic}
+.brief-kv span.muted{color:#9b9b92;font-style:italic}
 .brief-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .brief-chip{padding:4px 10px;border:1px solid #3c3c36;border-radius:999px;background:#262622;color:#dfd6c3;font-size:.74rem}
 .brief-desk{margin-top:auto;padding-top:14px;border-top:1px solid #2d2d29;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.8rem;color:var(--night-muted)}
@@ -216,9 +250,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
  .hero-grid,.pkg-grid,.split,.funnel-grid{grid-template-columns:1fr}
 }
 @media(max-width:600px){
- .links a:not(.btn){display:none}
+ .burger{display:block}
+ .links{position:absolute;top:68px;left:0;right:0;display:none;flex-direction:column;gap:14px;padding:24px;background:var(--paper-bright);border:1px solid var(--rule);border-radius:18px;box-shadow:0 16px 30px rgba(0,0,0,.12)}
+ .links.open{display:flex}
+ .links a:not(.btn){color:var(--ink)}
+ .links .btn{width:100%}
  form,.checks{grid-template-columns:1fr}
  .f.full{grid-column:1}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .btn,.copy-mini{transition:none}
 }
 </style>
 </head>
@@ -226,10 +268,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <canvas id="pageFluid" aria-hidden="true"></canvas>
 <div id="pageContent">
 
-<nav>
+<nav aria-label="Primary">
  <div class="wrap">
   <a href="/" class="logo">DEVKI <span>INTERNATIONAL</span></a>
-  <div class="links">
+  <button class="burger" id="burger" type="button" aria-label="Toggle navigation" aria-controls="links" aria-expanded="false">&#9776;</button>
+  <div class="links" id="links">
    <a href="/">Main Site</a>
    <a href="b2b-events.html">Corporate &amp; Pharma</a>
    <a href="weddings.html">Weddings</a>
@@ -239,6 +282,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
  </div>
 </nav>
 
+<main>
 <header class="hero">
  <div class="wrap hero-grid">
   <div>
@@ -246,8 +290,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
    <h1>Corporate buffets &amp; <span>wedding feasts,</span> served on schedule.</h1>
    <p class="hero-sub"><b>Our in-house culinary division</b> cooks fresh under strict hygiene for New Town IT-park lunches, medical symposium breaks, house receptions, and 1,500-guest wedding banquets — booked standalone or bundled with event production.</p>
    <div class="cta-row">
-    <a href="#catering-funnel" class="btn btn-gold">Request Catering Menu ↗</a>
-    <a href="https://wa.me/918910988797?text=Hello%20Devki%20Foods%20%26%20Caterer%2C%20we%20would%20like%20a%20catering%20menu%20and%20quote." target="_blank" rel="noopener" class="btn">💬 WhatsApp Catering Desk</a>
+    <a href="#catering-funnel" class="btn btn-gold">Request Catering Menu <span aria-hidden="true">↗</span></a>
+    <a href="https://wa.me/918910988797?text=Hello%20Devki%20Foods%20%26%20Caterer%2C%20we%20would%20like%20a%20catering%20menu%20and%20quote." target="_blank" rel="noopener" class="btn"><span aria-hidden="true">💬</span> WhatsApp Catering Desk</a>
    </div>
   </div>
   <aside class="hero-card" aria-label="Catering service standards">
@@ -262,14 +306,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
  </div>
 </header>
 
-<main>
 <section id="formats">
  <div class="wrap">
   <h2>Culinary &amp; Banquet Formats</h2>
   <p class="lead">Select a catering format below to customize your menu style, headcount, and billing requirements.</p>
   <div class="pkg-grid">
    <article class="pkg">
-    <img class="pkg-img" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Corporate conference lunch service and executive buffet spread in New Town Kolkata" width="900" height="563" fetchpriority="high" decoding="async">
+    <img class="pkg-img" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&amp;fit=crop&amp;w=900&amp;q=80" srcset="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&amp;fit=crop&amp;w=900&amp;q=80 900w" sizes="(max-width:900px) 92vw, 30vw" alt="Corporate conference lunch service and executive buffet spread in New Town Kolkata" width="900" height="563" fetchpriority="high" decoding="async">
     <span class="tag">Format 01 · Office &amp; Symposium</span>
     <h3>Corporate Lunches &amp; Conference Buffets</h3>
     <p class="scale">30–400+ Delegates · IT Parks, Hotels &amp; CMEs</p>
@@ -283,7 +326,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
    </article>
 
    <article class="pkg featured">
-    <img class="pkg-img" src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Grand wedding banquet buffet and live culinary counters by Devki Foods and Caterer" width="900" height="563" loading="lazy" decoding="async">
+    <img class="pkg-img" src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&amp;fit=crop&amp;w=900&amp;q=80" srcset="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&amp;fit=crop&amp;w=900&amp;q=80 900w" sizes="(max-width:900px) 92vw, 30vw" alt="Grand wedding banquet buffet and live culinary counters by Devki Foods and Caterer" width="900" height="563" loading="lazy" decoding="async">
     <span class="tag">Format 02 · Grand Hospitality</span>
     <h3>Wedding Banquets &amp; Bengali Spreads</h3>
     <p class="scale">150–1,500+ Guests · Traditional &amp; Multi-Cuisine</p>
@@ -297,7 +340,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
    </article>
 
    <article class="pkg">
-    <img class="pkg-img" src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Artisanal dessert bar, live chaat and tandoor counters for receptions and galas" width="900" height="563" loading="lazy" decoding="async">
+    <img class="pkg-img" src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&amp;fit=crop&amp;w=900&amp;q=80" srcset="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&amp;fit=crop&amp;w=900&amp;q=80 900w" sizes="(max-width:900px) 92vw, 30vw" alt="Artisanal dessert bar, live chaat and tandoor counters for receptions and galas" width="900" height="563" loading="lazy" decoding="async">
     <span class="tag">Format 03 · Experiential Counters</span>
     <h3>Artisanal Live Counters &amp; Gala Service</h3>
     <p class="scale">50–1,000+ Guests · House Receptions &amp; Gala Nights</p>
@@ -345,11 +388,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <p class="lead">Share your event date, headcount, and cuisine preferences. Receive customized menu options and per-plate estimates within 24 hours.</p>
   <div class="funnel-grid">
    <form id="cForm">
-    <div class="f"><label for="cName">Your name</label><input id="cName" required placeholder="e.g. Subhamoy Chatterjee"></div>
-    <div class="f"><label for="cOrg">Company / Family name</label><input id="cOrg" placeholder="e.g. Corporate HR / Private Host"></div>
-    <div class="f"><label for="cEmail">Email (for menu PDF)</label><input id="cEmail" type="email" placeholder="name@company.com"></div>
-    <div class="f"><label for="cCity">Venue / location in Kolkata</label><input id="cCity" required placeholder="e.g. New Town / Salt Lake Sector V"></div>
-    <div class="f"><label for="cFmt">Catering format</label>
+    <p class="form-hint">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
+    <div class="f"><label for="cName">Your name <span class="req" aria-hidden="true">*</span></label><input id="cName" required autocomplete="name" placeholder="e.g. Subhamoy Chatterjee"></div>
+    <div class="f"><label for="cOrg">Company / Family name</label><input id="cOrg" autocomplete="organization" placeholder="e.g. Corporate HR / Private Host"></div>
+    <div class="f"><label for="cEmail">Email (for menu PDF)</label><input id="cEmail" type="email" autocomplete="email" placeholder="name@company.com"></div>
+    <div class="f"><label for="cCity">Venue / location in Kolkata <span class="req" aria-hidden="true">*</span></label><input id="cCity" required placeholder="e.g. New Town / Salt Lake Sector V"></div>
+    <div class="f"><label for="cFmt">Catering format <span class="req" aria-hidden="true">*</span></label>
      <select id="cFmt" required>
       <option value="Corporate Lunch / Conference Buffet">Corporate Lunch / Conference Buffet</option>
       <option value="Wedding Banquet / Reception Feast">Wedding Banquet / Reception Feast</option>
@@ -365,21 +409,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <option>₹20L+ (Large Gala / Multi-Day Banquet)</option>
      </select></div>
     <div class="f"><label for="cDate">Event date</label><input id="cDate" type="date"></div>
-    <div class="f"><label for="cCount">Estimated plate / guest count</label><input id="cCount" type="number" min="25" value="150" required></div>
-    <div class="f full">
-     <label>Cuisine &amp; service inclusions</label>
+    <div class="f"><label for="cCount">Estimated plate / guest count <span class="req" aria-hidden="true">*</span></label><input id="cCount" type="number" min="25" value="150" required></div>
+    <fieldset class="f full">
+     <legend>Cuisine &amp; service inclusions</legend>
      <div class="checks">
       <label class="chk"><input type="checkbox" class="mod" value="Authentic Bengali Spread" checked> Bengali Heritage Spread</label>
       <label class="chk"><input type="checkbox" class="mod" value="North Indian &amp; Multi-Cuisine" checked> North Indian &amp; Multi-Cuisine</label>
       <label class="chk"><input type="checkbox" class="mod" value="Live Chaat / Tandoor / Dessert Counters"> Live Chaat &amp; Tandoor Counters</label>
       <label class="chk"><input type="checkbox" class="mod" value="Pure Veg / Separate Counter &amp; GST Invoice"> Pure Veg Option &amp; GST Billing</label>
      </div>
-    </div>
+    </fieldset>
     <div class="f full"><label for="cNotes">Dietary rules, meal sessions or venue timing</label><textarea id="cNotes" placeholder="e.g. Morning tea + executive veg/non-veg buffet lunch for 180 delegates, itemized GST required."></textarea></div>
     <div class="actions">
-     <button type="submit" class="btn btn-gold">💬 Send on WhatsApp</button>
-     <button type="button" id="cEmailBtn" class="btn btn-ghost">✉️ Email Catering Brief</button>
-     <button type="button" id="cTgBtn" class="btn btn-ghost">🤖 Copy &amp; Open Telegram</button>
+     <button type="submit" class="btn btn-gold"><span aria-hidden="true">💬</span> Send on WhatsApp</button>
+     <button type="button" id="cEmailBtn" class="btn btn-ghost"><span aria-hidden="true">✉️</span> Email Catering Brief</button>
+     <button type="button" id="cTgBtn" class="btn btn-ghost"><span aria-hidden="true">🤖</span> Copy &amp; Open Telegram</button>
     </div>
    </form>
    <aside class="summary-box" aria-live="polite">
@@ -392,7 +436,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
      <p class="brief-sub">Updates live as you configure guest count and courses.</p>
     </div>
     <div class="brief-card" id="briefOut"></div>
-    <p id="cStatus" style="color:#9cc0b0;font-size:.84rem" hidden></p>
+    <p id="cStatus" role="status" aria-live="polite" style="color:#9cc0b0;font-size:.84rem" hidden></p>
     <div class="brief-desk">
      <span>WhatsApp: <strong>+91 89109 88797</strong></span>
      <span>Landline: <strong>033-3578-9022</strong></span>
@@ -412,14 +456,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </footer>
 </div>
 
+<script src="assets/site.js" defer></script>
+<script src="vendor/webgl-fluid-simulation/script.js" defer></script>
 <script>
-const CRM_WEBHOOK_URL='https://script.google.com/macros/s/AKfycbyFwHIKslsetuHajHHLOgRVb4OxWCLulvJrydfL7_1UAi1p8JTpYn28GWoELlOJsCiiWA/exec';
+document.addEventListener('DOMContentLoaded',()=>{
+const {esc,formatIsoDate,logToCRM,openWhatsApp,copyText,dispatchEmail,dispatchTelegram,initBurgerMenu}=window.DevkiSite;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+initBurgerMenu('burger','links');
 function rawObj(){
  const v=id=>$('#'+id).value.trim();
  const mods=$$('.mod:checked').map(c=>c.value);
- const d=$('#cDate').value?new Date($('#cDate').value).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
+ const d=formatIsoDate($('#cDate').value,'','short');
  return {name:v('cName'),org:v('cOrg'),email:v('cEmail'),city:v('cCity'),type:$('#cFmt').value,budget:$('#cBudget').value,date:d,guests:v('cCount')||'150',mods,notes:v('cNotes')};
 }
 function payloadObj(){
@@ -427,12 +474,6 @@ function payloadObj(){
  const modStr=r.mods.join(', ')||'Custom Catering Menu';
  const noteLine=r.notes?`Courses: ${modStr} | Notes: ${r.notes}`:`Courses: ${modStr}`;
  return {name:r.name||'Not specified',org:r.org||'Private / Corporate',email:r.email||'Not specified',city:r.city||'Not specified',type:r.type,budget:r.budget,date:r.date||'Flexible',guests:r.guests,notes:noteLine,source:'devkiinternational.co.in/catering.html'};
-}
-function logToCRM(){
- if(!CRM_WEBHOOK_URL)return;
- const body=JSON.stringify(payloadObj());
- try{fetch(CRM_WEBHOOK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:true}).catch(()=>{});}
- catch(_){try{navigator.sendBeacon(CRM_WEBHOOK_URL,body);}catch(__){}}
 }
 function buildBrief(){
  const p=payloadObj();
@@ -456,8 +497,8 @@ function refreshPreview(){
 }
 $('#copyBriefBtn').addEventListener('click',async()=>{
  const btn=$('#copyBriefBtn');
- try{await navigator.clipboard.writeText(buildBrief());btn.textContent='Copied ✓';}
- catch(_){btn.textContent='Use WhatsApp / Email';}
+ const ok=await copyText(buildBrief());
+ btn.textContent=ok?'Copied ✓':'Use WhatsApp / Email';
  setTimeout(()=>btn.textContent='Copy Brief',1800);
 });
 $$('#cForm input, #cForm select, #cForm textarea').forEach(el=>{
@@ -470,38 +511,33 @@ $$('.select-pkg').forEach(btn=>btn.addEventListener('click',()=>{
 }));
 $('#cForm').addEventListener('submit',e=>{
  e.preventDefault();
- logToCRM();
- const st=$('#cStatus'),waUrl='https://wa.me/918910988797?text='+encodeURIComponent(buildBrief());
- st.hidden=false;
- st.innerHTML='Brief prepared and opening WhatsApp. If blocked by your browser, <a href="'+waUrl+'" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">tap here to send on WhatsApp</a>.';
- window.open(waUrl,'_blank','noopener');
+ logToCRM(payloadObj());
+ openWhatsApp(buildBrief(),$('#cStatus'));
 });
-$('#cEmailBtn').addEventListener('click',async()=>{
- const form=$('#cForm'),st=$('#cStatus');
- if(!form.reportValidity())return;
- logToCRM();
- const brief=buildBrief();
- let copied=false;
- try{if(navigator.clipboard){await navigator.clipboard.writeText(brief);copied=true;}}catch(_){}
- const subj=`Catering Menu Request: ${$('#cFmt').value} (${$('#cCity').value||'Kolkata'})`;
- const a=document.createElement('a');
- a.href=`mailto:info@devkiinternational.co.in?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(brief)}`;
- document.body.appendChild(a);a.click();a.remove();
- st.hidden=false;
- st.textContent=copied?'Brief copied to clipboard & email app triggered for info@devkiinternational.co.in.':'Email draft triggered for info@devkiinternational.co.in (or copy the preview on the right / send on WhatsApp).';
+$('#cEmailBtn').addEventListener('click',()=>{
+ dispatchEmail({
+  form:$('#cForm'),
+  statusEl:$('#cStatus'),
+  payload:payloadObj(),
+  subject:`Catering Menu Request: ${$('#cFmt').value} (${$('#cCity').value||'Kolkata'})`,
+  body:buildBrief(),
+  copiedText:'Brief copied to clipboard & email app triggered for info@devkiinternational.co.in.',
+  fallbackText:'Email draft triggered for info@devkiinternational.co.in (or copy the preview on the right / send on WhatsApp).'
+ });
 });
-$('#cTgBtn').addEventListener('click',async()=>{
- const form=$('#cForm'),st=$('#cStatus');
- if(!form.reportValidity())return;
- logToCRM();
- try{await navigator.clipboard.writeText(buildBrief());st.textContent='Brief copied. Paste it into @devki_international_bot.';}
- catch(_){st.textContent='Telegram opened. Copy the preview on the right and paste it into chat.';}
- st.hidden=false;
- window.open('https://t.me/devki_international_bot','_blank','noopener');
+$('#cTgBtn').addEventListener('click',()=>{
+ dispatchTelegram({
+  form:$('#cForm'),
+  statusEl:$('#cStatus'),
+  payload:payloadObj(),
+  body:buildBrief(),
+  copiedText:'Brief copied. Paste it into @devki_international_bot.',
+  fallbackText:'Telegram opened. Copy the preview on the right and paste it into chat.'
+ });
 });
 refreshPreview();
 $('#yr').textContent=new Date().getFullYear();
+});
 </script>
-<script defer src="vendor/webgl-fluid-simulation/script.js"></script>
 </body>
 </html>

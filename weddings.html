@@ -3,15 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Luxury &amp; Intimate Weddings Kolkata | Devki International</title>
 <meta name="description" content="Turnkey luxury &amp; intimate weddings in New Town, Kolkata &amp; destination venues: custom mandap design, stage lighting, artists &amp; Devki Foods banquets.">
 <link rel="canonical" href="https://devkiinternational.co.in/weddings.html">
-<link rel="icon" type="image/jpeg" href="devki-logo.jpg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="devki-logo.jpg">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="dns-prefetch" href="https://images.unsplash.com">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Devki International">
+<meta property="og:locale" content="en_IN">
 <meta property="og:url" content="https://devkiinternational.co.in/weddings.html">
 <meta property="og:title" content="Luxury &amp; Intimate Weddings Kolkata | Devki International">
 <meta property="og:description" content="Turnkey luxury &amp; intimate weddings in New Town, Kolkata &amp; destination venues: custom mandap design, stage lighting, artists &amp; Devki Foods banquets.">
 <meta property="og:image" content="https://devkiinternational.co.in/devki-logo.jpg">
+<meta property="og:image:alt" content="Devki International — Luxury &amp; Intimate Weddings Kolkata">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Luxury &amp; Intimate Weddings Kolkata | Devki International">
+<meta name="twitter:description" content="Turnkey luxury &amp; intimate weddings in New Town, Kolkata &amp; destination venues: custom mandap design, stage lighting, artists &amp; Devki Foods banquets.">
+<meta name="twitter:image" content="https://devkiinternational.co.in/devki-logo.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,6 +44,22 @@
           "item": "https://devkiinternational.co.in/weddings.html"
         }
       ]
+    },
+    {
+      "@type": ["EventPlanner", "LocalBusiness"],
+      "@id": "https://devkiinternational.co.in/#organization",
+      "name": "Devki International",
+      "url": "https://devkiinternational.co.in/",
+      "telephone": "+91-33-3578-9022",
+      "email": "info@devkiinternational.co.in",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "New Town",
+        "addressLocality": "Kolkata",
+        "postalCode": "700157",
+        "addressRegion": "West Bengal",
+        "addressCountry": "IN"
+      }
     },
     {
       "@type": "Service",
@@ -116,10 +143,11 @@ nav .wrap{
  box-shadow:0 4px 22px rgba(17,17,15,.045);
 }
 .logo{font:800 .95rem/1 var(--body);letter-spacing:-.04em}
-.logo span{font-size:.64rem;letter-spacing:.08em;font-weight:500;color:#777770}
+.logo span{font-size:.64rem;letter-spacing:.08em;font-weight:500;color:#5c5c56}
 .links{display:flex;align-items:center;gap:20px}
 .links a:not(.btn){color:#575751;font-size:.88rem}
 .links a:not(.btn):hover{color:var(--ink)}
+.burger{display:none;cursor:pointer;background:transparent;border:1px solid #d5d4ce;color:var(--ink);border-radius:50%;width:44px;height:44px;font-size:1.2rem}
 .btn{
  display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;
  min-height:48px;padding:12px 20px;border:1px solid var(--ink);border-radius:999px;
@@ -177,6 +205,7 @@ h2{font:750 clamp(2rem,4.4vw,3.8rem)/.96 var(--display);letter-spacing:-.06em;ma
 .hub-tags span{padding:7px 13px;border:1px solid #b9b8b0;border-radius:999px;font-size:.82rem;background:var(--paper-bright)}
 
 #wedding-funnel{background:rgba(23,23,21,.95);color:var(--paper-bright)}
+#wedding-funnel :focus-visible,.hero-card :focus-visible,.pkg.featured :focus-visible,footer :focus-visible{outline-color:#f4f4f1}
 #wedding-funnel h2{color:var(--paper-bright)}
 #wedding-funnel .lead{color:#c4c4bd}
 .funnel-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;margin-top:40px}
@@ -184,8 +213,12 @@ form,.summary-box{padding:32px;border:1px solid #3c3c37;border-radius:3px;backgr
 form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .f{display:flex;flex-direction:column;gap:6px}
 .f.full{grid-column:1/-1}
-label{font-size:.8rem;font-weight:700;color:#f2f2ed}
+.form-hint{grid-column:1/-1;color:#b4b4ac;font-size:.78rem}
+.req{color:#e6c999;margin-left:2px}
+fieldset.f{border:0;padding:0;margin:0;min-width:0}
+label,legend{font-size:.8rem;font-weight:700;color:#f2f2ed}
 input,select,textarea{width:100%;min-height:46px;padding:11px 13px;border:1px solid #54544e;border-radius:2px;background:var(--night);color:var(--white);color-scheme:dark}
+input:focus,select:focus,textarea:focus{border-color:#e1e0d9;box-shadow:0 0 0 2px rgba(255,255,255,.15);outline:none}
 textarea{min-height:80px}
 .checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
 .chk{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:400;color:#dcdcd4;cursor:pointer}
@@ -208,7 +241,7 @@ form .btn-ghost:hover{background:#33332f}
 .brief-kv.full{grid-column:1/-1;padding-top:10px;border-top:1px solid #2b2b27}
 .brief-kv small{font-size:.68rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#8e8e86}
 .brief-kv span{font-size:.9rem;color:#f5f5ef;word-break:break-word}
-.brief-kv span.muted{color:#6f6f68;font-style:italic}
+.brief-kv span.muted{color:#9b9b92;font-style:italic}
 .brief-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .brief-chip{padding:4px 10px;border:1px solid #3c3c36;border-radius:999px;background:#262622;color:#dfd6c3;font-size:.74rem}
 .brief-desk{margin-top:auto;padding-top:14px;border-top:1px solid #2d2d29;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.8rem;color:var(--night-muted)}
@@ -220,9 +253,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
  .hero-grid,.pkg-grid,.split,.funnel-grid{grid-template-columns:1fr}
 }
 @media(max-width:600px){
- .links a:not(.btn){display:none}
+ .burger{display:block}
+ .links{position:absolute;top:68px;left:0;right:0;display:none;flex-direction:column;gap:14px;padding:24px;background:var(--paper-bright);border:1px solid var(--rule);border-radius:18px;box-shadow:0 16px 30px rgba(0,0,0,.12)}
+ .links.open{display:flex}
+ .links a:not(.btn){color:var(--ink)}
+ .links .btn{width:100%}
  form,.checks{grid-template-columns:1fr}
  .f.full{grid-column:1}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .btn,.copy-mini{transition:none}
 }
 </style>
 </head>
@@ -230,10 +271,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <canvas id="pageFluid" aria-hidden="true"></canvas>
 <div id="pageContent">
 
-<nav>
+<nav aria-label="Primary">
  <div class="wrap">
   <a href="/" class="logo">DEVKI <span>INTERNATIONAL</span></a>
-  <div class="links">
+  <button class="burger" id="burger" type="button" aria-label="Toggle navigation" aria-controls="links" aria-expanded="false">&#9776;</button>
+  <div class="links" id="links">
    <a href="/">Main Site</a>
    <a href="b2b-events.html">Corporate &amp; Pharma</a>
    <a href="catering.html">Catering</a>
@@ -243,6 +285,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
  </div>
 </nav>
 
+<main>
 <header class="hero">
  <div class="wrap hero-grid">
   <div>
@@ -250,8 +293,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
    <h1>Intimate rituals &amp; <span>grand weddings,</span> crafted under one roof.</h1>
    <p class="hero-sub">From marigold <b>Haldi &amp; Mehendi ceremonies</b> to <b>1,500-guest city receptions and destination weddings</b> — uniting custom mandap design, ambient lighting, artist curation and in-house Devki Foods banquets.</p>
    <div class="cta-row">
-    <a href="#wedding-funnel" class="btn btn-gold">Build Wedding Brief ↗</a>
-    <a href="https://wa.me/918910988797?text=Hello%20Devki%20International%2C%20we%20are%20planning%20a%20Wedding%20or%20Ceremony." target="_blank" rel="noopener" class="btn">💬 WhatsApp Wedding Desk</a>
+    <a href="#wedding-funnel" class="btn btn-gold">Build Wedding Brief <span aria-hidden="true">↗</span></a>
+    <a href="https://wa.me/918910988797?text=Hello%20Devki%20International%2C%20we%20are%20planning%20a%20Wedding%20or%20Ceremony." target="_blank" rel="noopener" class="btn"><span aria-hidden="true">💬</span> WhatsApp Wedding Desk</a>
    </div>
   </div>
   <aside class="hero-card" aria-label="Wedding planning standards">
@@ -266,14 +309,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
  </div>
 </header>
 
-<main>
 <section id="formats">
  <div class="wrap">
   <h2>Wedding &amp; Ceremony Formats</h2>
   <p class="lead">Choose a celebration scale below to pre-fill your wedding brief with decor, hospitality, and culinary inclusions.</p>
   <div class="pkg-grid">
    <article class="pkg">
-    <img class="pkg-img" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Intimate Haldi marigold decor and daytime wedding ceremony lounge in Kolkata" width="900" height="563" fetchpriority="high" decoding="async">
+    <img class="pkg-img" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&amp;fit=crop&amp;w=900&amp;q=80" srcset="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&amp;fit=crop&amp;w=900&amp;q=80 900w" sizes="(max-width:900px) 92vw, 30vw" alt="Intimate Haldi marigold decor and daytime wedding ceremony lounge in Kolkata" width="900" height="563" fetchpriority="high" decoding="async">
     <span class="tag">Format 01 · Home &amp; Boutique</span>
     <h3>Intimate Ceremonies (Haldi, Mehendi &amp; Roka)</h3>
     <p class="scale">40–150 Guests · Lawn, Residence or Boutique Banquet</p>
@@ -287,7 +329,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
    </article>
 
    <article class="pkg featured">
-    <img class="pkg-img" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Luxury floral mandap and warm amber reception lighting in New Town Kolkata" width="900" height="563" loading="lazy" decoding="async">
+    <img class="pkg-img" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=900&amp;q=80" srcset="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=900&amp;q=80 900w" sizes="(max-width:900px) 92vw, 30vw" alt="Luxury floral mandap and warm amber reception lighting in New Town Kolkata" width="900" height="563" loading="lazy" decoding="async">
     <span class="tag">Format 02 · Most Requested</span>
     <h3>Grand City Wedding &amp; Reception</h3>
     <p class="scale">250–1,200+ Guests · Hotel Ballroom or Convention Lawn</p>
@@ -301,7 +343,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
    </article>
 
    <article class="pkg">
-    <img class="pkg-img" src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Destination wedding reception and family hospitality setup across Eastern India" width="900" height="563" loading="lazy" decoding="async">
+    <img class="pkg-img" src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=900&amp;q=80" srcset="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=900&amp;q=80 900w" sizes="(max-width:900px) 92vw, 30vw" alt="Destination wedding reception and family hospitality setup across Eastern India" width="900" height="563" loading="lazy" decoding="async">
     <span class="tag">Format 03 · Multi-Day Takeover</span>
     <h3>Multi-Day &amp; Destination Weddings</h3>
     <p class="scale">150–600+ Guests · 2–3 Day Resort or Palace Buyout</p>
@@ -350,11 +392,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <p class="lead">Share your ceremony dates, guest count, and preferences. Receive venue/decor concepts and an itemized estimate within 24 hours.</p>
   <div class="funnel-grid">
    <form id="wForm">
-    <div class="f"><label for="wName">Your name</label><input id="wName" required placeholder="e.g. Debolina Chatterjee"></div>
-    <div class="f"><label for="wPhone">Phone / WhatsApp (optional)</label><input id="wPhone" placeholder="e.g. +91 98xxx xxxxx"></div>
-    <div class="f"><label for="wEmail">Email (for proposal PDF)</label><input id="wEmail" type="email" placeholder="name@example.com"></div>
-    <div class="f"><label for="wCity">Preferred city / venue zone</label><input id="wCity" required placeholder="e.g. New Town Kolkata / EM Bypass"></div>
-    <div class="f"><label for="wFmt">Celebration format</label>
+    <p class="form-hint">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
+    <div class="f"><label for="wName">Your name <span class="req" aria-hidden="true">*</span></label><input id="wName" required autocomplete="name" placeholder="e.g. Debolina Chatterjee"></div>
+    <div class="f"><label for="wPhone">Phone / WhatsApp (optional)</label><input id="wPhone" type="tel" autocomplete="tel" placeholder="e.g. +91 98xxx xxxxx"></div>
+    <div class="f"><label for="wEmail">Email (for proposal PDF)</label><input id="wEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
+    <div class="f"><label for="wCity">Preferred city / venue zone <span class="req" aria-hidden="true">*</span></label><input id="wCity" required placeholder="e.g. New Town Kolkata / EM Bypass"></div>
+    <div class="f"><label for="wFmt">Celebration format <span class="req" aria-hidden="true">*</span></label>
      <select id="wFmt" required>
       <option value="Intimate Ceremony (Haldi / Mehendi / Roka)">Intimate Ceremony (Haldi / Mehendi / Roka)</option>
       <option value="Grand City Wedding &amp; Reception">Grand City Wedding &amp; Reception</option>
@@ -370,21 +413,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <option>₹20L+ (Destination Wedding)</option>
      </select></div>
     <div class="f"><label for="wDate">Tentative wedding date</label><input id="wDate" type="date"></div>
-    <div class="f"><label for="wCount">Estimated guest count</label><input id="wCount" type="number" min="20" value="300" required></div>
-    <div class="f full">
-     <label>Required services</label>
+    <div class="f"><label for="wCount">Estimated guest count <span class="req" aria-hidden="true">*</span></label><input id="wCount" type="number" min="20" value="300" required></div>
+    <fieldset class="f full">
+     <legend>Required services</legend>
      <div class="checks">
       <label class="chk"><input type="checkbox" class="mod" value="Mandap, Stage &amp; Floral Decor" checked> Mandap, Stage &amp; Florals</label>
       <label class="chk"><input type="checkbox" class="mod" value="Devki Foods Wedding Banquet" checked> Devki Foods Banquet</label>
       <label class="chk"><input type="checkbox" class="mod" value="Lighting, Sound &amp; Artist Curation"> Lighting, Sound &amp; Artists</label>
       <label class="chk"><input type="checkbox" class="mod" value="Venue Sourcing &amp; Guest Hospitality"> Venue &amp; Guest Hospitality</label>
      </div>
-    </div>
+    </fieldset>
     <div class="f full"><label for="wNotes">Ceremonies, theme or menu notes</label><textarea id="wNotes" placeholder="e.g. Traditional Bengali wedding + reception, floral mandap, live chaat and Bengali thali counters."></textarea></div>
     <div class="actions">
-     <button type="submit" class="btn btn-gold">💬 Send on WhatsApp</button>
-     <button type="button" id="wEmailBtn" class="btn btn-ghost">✉️ Email Wedding Brief</button>
-     <button type="button" id="wTgBtn" class="btn btn-ghost">🤖 Copy &amp; Open Telegram</button>
+     <button type="submit" class="btn btn-gold"><span aria-hidden="true">💬</span> Send on WhatsApp</button>
+     <button type="button" id="wEmailBtn" class="btn btn-ghost"><span aria-hidden="true">✉️</span> Email Wedding Brief</button>
+     <button type="button" id="wTgBtn" class="btn btn-ghost"><span aria-hidden="true">🤖</span> Copy &amp; Open Telegram</button>
     </div>
    </form>
    <aside class="summary-box" aria-live="polite">
@@ -397,7 +440,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
      <p class="brief-sub">Updates live as you select ceremonies and guest scale.</p>
     </div>
     <div class="brief-card" id="briefOut"></div>
-    <p id="wStatus" style="color:#dfb895;font-size:.84rem" hidden></p>
+    <p id="wStatus" role="status" aria-live="polite" style="color:#dfb895;font-size:.84rem" hidden></p>
     <div class="brief-desk">
      <span>WhatsApp: <strong>+91 89109 88797</strong></span>
      <span>Landline: <strong>033-3578-9022</strong></span>
@@ -417,14 +460,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </footer>
 </div>
 
+<script src="assets/site.js" defer></script>
+<script src="vendor/webgl-fluid-simulation/script.js" defer></script>
 <script>
-const CRM_WEBHOOK_URL='https://script.google.com/macros/s/AKfycbyFwHIKslsetuHajHHLOgRVb4OxWCLulvJrydfL7_1UAi1p8JTpYn28GWoELlOJsCiiWA/exec';
+document.addEventListener('DOMContentLoaded',()=>{
+const {esc,formatIsoDate,logToCRM,openWhatsApp,copyText,dispatchEmail,dispatchTelegram,initBurgerMenu}=window.DevkiSite;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+initBurgerMenu('burger','links');
 function rawObj(){
  const v=id=>$('#'+id).value.trim();
  const mods=$$('.mod:checked').map(c=>c.value);
- const d=$('#wDate').value?new Date($('#wDate').value).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
+ const d=formatIsoDate($('#wDate').value,'','short');
  return {name:v('wName'),phone:v('wPhone'),email:v('wEmail'),city:v('wCity'),type:$('#wFmt').value,budget:$('#wBudget').value,date:d,guests:v('wCount')||'300',mods,notes:v('wNotes')};
 }
 function payloadObj(){
@@ -432,12 +478,6 @@ function payloadObj(){
  const modStr=r.mods.join(', ')||'Full Wedding Planning';
  const noteLine=r.notes?`Services: ${modStr} | Notes: ${r.notes}`:`Services: ${modStr}`;
  return {name:r.name||'Not specified',org:r.phone||'Private Family',email:r.email||'Not specified',city:r.city||'Not specified',type:r.type,budget:r.budget,date:r.date||'Flexible',guests:r.guests,notes:noteLine,source:'devkiinternational.co.in/weddings.html'};
-}
-function logToCRM(){
- if(!CRM_WEBHOOK_URL)return;
- const body=JSON.stringify(payloadObj());
- try{fetch(CRM_WEBHOOK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:true}).catch(()=>{});}
- catch(_){try{navigator.sendBeacon(CRM_WEBHOOK_URL,body);}catch(__){}}
 }
 function buildBrief(){
  const p=payloadObj();
@@ -461,8 +501,8 @@ function refreshPreview(){
 }
 $('#copyBriefBtn').addEventListener('click',async()=>{
  const btn=$('#copyBriefBtn');
- try{await navigator.clipboard.writeText(buildBrief());btn.textContent='Copied ✓';}
- catch(_){btn.textContent='Use WhatsApp / Email';}
+ const ok=await copyText(buildBrief());
+ btn.textContent=ok?'Copied ✓':'Use WhatsApp / Email';
  setTimeout(()=>btn.textContent='Copy Brief',1800);
 });
 $$('#wForm input, #wForm select, #wForm textarea').forEach(el=>{
@@ -475,38 +515,33 @@ $$('.select-pkg').forEach(btn=>btn.addEventListener('click',()=>{
 }));
 $('#wForm').addEventListener('submit',e=>{
  e.preventDefault();
- logToCRM();
- const st=$('#wStatus'),waUrl='https://wa.me/918910988797?text='+encodeURIComponent(buildBrief());
- st.hidden=false;
- st.innerHTML='Brief prepared and opening WhatsApp. If blocked by your browser, <a href="'+waUrl+'" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">tap here to send on WhatsApp</a>.';
- window.open(waUrl,'_blank','noopener');
+ logToCRM(payloadObj());
+ openWhatsApp(buildBrief(),$('#wStatus'));
 });
-$('#wEmailBtn').addEventListener('click',async()=>{
- const form=$('#wForm'),st=$('#wStatus');
- if(!form.reportValidity())return;
- logToCRM();
- const brief=buildBrief();
- let copied=false;
- try{if(navigator.clipboard){await navigator.clipboard.writeText(brief);copied=true;}}catch(_){}
- const subj=`Wedding Inquiry: ${$('#wFmt').value} (${$('#wCity').value||'Kolkata'})`;
- const a=document.createElement('a');
- a.href=`mailto:info@devkiinternational.co.in?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(brief)}`;
- document.body.appendChild(a);a.click();a.remove();
- st.hidden=false;
- st.textContent=copied?'Brief copied to clipboard & email app triggered for info@devkiinternational.co.in.':'Email draft triggered for info@devkiinternational.co.in (or copy the preview on the right / send on WhatsApp).';
+$('#wEmailBtn').addEventListener('click',()=>{
+ dispatchEmail({
+  form:$('#wForm'),
+  statusEl:$('#wStatus'),
+  payload:payloadObj(),
+  subject:`Wedding Inquiry: ${$('#wFmt').value} (${$('#wCity').value||'Kolkata'})`,
+  body:buildBrief(),
+  copiedText:'Brief copied to clipboard & email app triggered for info@devkiinternational.co.in.',
+  fallbackText:'Email draft triggered for info@devkiinternational.co.in (or copy the preview on the right / send on WhatsApp).'
+ });
 });
-$('#wTgBtn').addEventListener('click',async()=>{
- const form=$('#wForm'),st=$('#wStatus');
- if(!form.reportValidity())return;
- logToCRM();
- try{await navigator.clipboard.writeText(buildBrief());st.textContent='Brief copied. Paste it into @devki_international_bot.';}
- catch(_){st.textContent='Telegram opened. Copy the preview on the right and paste it into chat.';}
- st.hidden=false;
- window.open('https://t.me/devki_international_bot','_blank','noopener');
+$('#wTgBtn').addEventListener('click',()=>{
+ dispatchTelegram({
+  form:$('#wForm'),
+  statusEl:$('#wStatus'),
+  payload:payloadObj(),
+  body:buildBrief(),
+  copiedText:'Brief copied. Paste it into @devki_international_bot.',
+  fallbackText:'Telegram opened. Copy the preview on the right and paste it into chat.'
+ });
 });
 refreshPreview();
 $('#yr').textContent=new Date().getFullYear();
+});
 </script>
-<script defer src="vendor/webgl-fluid-simulation/script.js"></script>
 </body>
 </html>
