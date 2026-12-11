@@ -109,6 +109,9 @@
   ]
 }
 </script>
+<script type="speculationrules">
+{"prerender":[{"where":{"href_matches":["/","/weddings.html","/catering.html"]},"eagerness":"moderate"}]}
+</script>
 <style>
 :root{
  --ink:#11110f;--paper:#f4f4f1;--paper-soft:#ebeae5;--paper-bright:#f6f6f1;--white:#fff;
@@ -251,6 +254,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <a href="/" class="logo">DEVKI <span>INTERNATIONAL</span></a>
   <div class="links">
    <a href="/">Main Site</a>
+   <a href="weddings.html">Weddings</a>
+   <a href="catering.html">Catering</a>
    <a href="#formats">Packages</a>
    <a href="#compliance">UCPMP &amp; Hubs</a>
    <a href="#b2b-funnel" class="btn btn-gold">Build 24-Hr Brief</a>
@@ -338,8 +343,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
    <p class="lead" style="margin-bottom:24px">Generalist planners treat a medical symposium like a birthday party. We separate corporate governance, technical AV and culinary reliability.</p>
    <div class="check-list">
     <div class="check-item"><strong>1. UCPMP-Friendly Documentation &amp; Billing</strong><p>Transparent line items separating hall/AV, educational support and F&amp;B, backed by digital delegate check-in logs.</p></div>
-    <div class="check-item"><strong>2. In-House Kitchen Margin &amp; Punctuality</strong><p>Devki Foods &amp; Caterer eliminates third-party catering delays during tight 45-minute conference lunch breaks.</p></div>
-    <div class="check-item"><strong>3. Single Contract Across Multi-City Roadshows</strong><p>Run the exact same CME or dealer-meet standard across multiple cities without hunting new local vendors every week.</p></div>
+    <div class="check-item"><strong>2. Faculty vs. Delegate Boundary Compliance</strong><p>Speaker and chairperson travel/stay logistics are isolated strictly from delegate arrangements, with zero leisure add-ons or non-compliant gifts.</p></div>
+    <div class="check-item"><strong>3. In-House Kitchen Margin &amp; Punctuality</strong><p>Devki Foods &amp; Caterer eliminates third-party catering delays during tight 45-minute conference lunch breaks.</p></div>
+    <div class="check-item"><strong>4. Single Contract Across Multi-City Roadshows</strong><p>Run the exact same CME or dealer-meet standard across multiple cities without hunting new local vendors every week.</p></div>
    </div>
   </div>
   <div class="hubs">
@@ -427,7 +433,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <footer>
  <div class="wrap">
   <span>&copy; <span id="yr"></span> Devki International &middot; New Town, Kolkata - 700157 &middot; Devki Foods &amp; Caterer</span>
-  <span><a href="/">Main Website</a> &middot; <a href="PrivacyPolicy.html">Privacy Policy</a> &middot; <a href="TermsofService.html">Terms of Service</a></span>
+  <span><a href="/">Main Website</a> &middot; <a href="weddings.html">Weddings</a> &middot; <a href="catering.html">Catering</a> &middot; <a href="PrivacyPolicy.html">Privacy Policy</a> &middot; <a href="TermsofService.html">Terms of Service</a></span>
  </div>
 </footer>
 </div>
@@ -499,7 +505,10 @@ $$('.select-pkg').forEach(btn=>btn.addEventListener('click',()=>{
 $('#b2bForm').addEventListener('submit',e=>{
  e.preventDefault();
  logToCRM();
- window.open('https://wa.me/918910988797?text='+encodeURIComponent(buildBrief()),'_blank','noopener');
+ const st=$('#bStatus'),waUrl='https://wa.me/918910988797?text='+encodeURIComponent(buildBrief());
+ st.hidden=false;
+ st.innerHTML='Brief prepared and opening WhatsApp. If blocked by your browser, <a href="'+waUrl+'" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">tap here to send on WhatsApp</a>.';
+ window.open(waUrl,'_blank','noopener');
 });
 $('#bEmailBtn').addEventListener('click',async()=>{
  const form=$('#b2bForm'),st=$('#bStatus');
@@ -527,6 +536,6 @@ $('#bTgBtn').addEventListener('click',async()=>{
 refreshPreview();
 $('#yr').textContent=new Date().getFullYear();
 </script>
-<script src="vendor/webgl-fluid-simulation/script.js"></script>
+<script defer src="vendor/webgl-fluid-simulation/script.js"></script>
 </body>
 </html>
