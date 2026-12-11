@@ -1,9 +1,4 @@
 <!DOCTYPE html>
-<!--
-THESIS: Devki brings people together; editorial service stories backed by turnkey proof and frictionless B2B/private booking.
-OWN-WORLD: Premotio-inspired paper-white space, oversized black grotesk type, and vivid floating event photographs.
-STORY: Visitors recognize their event, verify Devki's Pan-India and UCPMP-ready execution, and submit an instant WhatsApp, Email, or Telegram brief.
--->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -134,7 +129,7 @@ STORY: Visitors recognize their event, verify Devki's Pan-India and UCPMP-ready 
             "itemOffered": {
               "@type": "Service",
               "name": "Luxury & Intimate Weddings",
-              "url": "https://devkiinternational.co.in/#services"
+              "url": "https://devkiinternational.co.in/weddings.html"
             }
           },
           {
@@ -142,7 +137,7 @@ STORY: Visitors recognize their event, verify Devki's Pan-India and UCPMP-ready 
             "itemOffered": {
               "@type": "Service",
               "name": "Devki Foods & Caterer — Corporate & Wedding Catering",
-              "url": "https://devkiinternational.co.in/#services"
+              "url": "https://devkiinternational.co.in/catering.html"
             }
           }
         ]
@@ -150,6 +145,9 @@ STORY: Visitors recognize their event, verify Devki's Pan-India and UCPMP-ready 
     }
   ]
 }
+</script>
+<script type="speculationrules">
+{"prerender":[{"where":{"href_matches":["/b2b-events.html","/weddings.html","/catering.html"]},"eagerness":"moderate"}]}
 </script>
 <style>
 :root{
@@ -254,8 +252,8 @@ nav .wrap{
 }
 .card .ico{display:none}
 .card .cimg{
- grid-column:1;grid-row:1/4;width:100%;height:100%;min-height:250px;aspect-ratio:1.45;
- margin:0;border:0;border-radius:2px;background-size:cover;background-position:center;
+ display:block;grid-column:1;grid-row:1/4;width:100%;height:100%;min-height:250px;aspect-ratio:1.45;
+ margin:0;border:0;border-radius:2px;object-fit:cover;background:#deddd6;
 }
 .card h3,.card p,.card a{grid-column:2}
 .card h3{align-self:end}
@@ -439,10 +437,10 @@ footer a:hover{color:var(--white);text-decoration:underline}
   <a href="#top" class="logo">DEVKI <span>INTERNATIONAL</span></a>
   <button class="burger" id="burger" type="button" aria-label="Toggle navigation" aria-controls="links" aria-expanded="false">&#9776;</button>
   <div class="links" id="links">
-   <a href="#services">Divisions</a>
-   <a href="b2b-events.html">Corporate &amp; Pharma Desk</a>
+   <a href="b2b-events.html">Corporate &amp; Pharma</a>
+   <a href="weddings.html">Weddings</a>
+   <a href="catering.html">Catering</a>
    <a href="#gallery">Lookbook</a>
-   <a href="#faq">FAQ</a>
    <a href="#inquiry" class="btn btn-gold">Get 24-Hr Quote</a>
   </div>
  </div>
@@ -450,7 +448,7 @@ footer a:hover{color:var(--white);text-decoration:underline}
 
 <header class="hero" id="top">
  <div class="wrap hero-copy">
-  <span class="hero-kicker">New Town, Kolkata &middot; Pan-India</span>
+  <span class="hero-kicker">Corporate Events, Pharma CMEs, Weddings &amp; Catering &middot; New Town, Kolkata</span>
   <h1 class="t3d">Every stage. <span>Every feast.</span></h1>
   <p class="tag"><b>Where flagship corporate summits, UCPMP-ready pharma symposia &amp; grand celebrations converge</b> — directed from New Town, Kolkata with in-house Devki Foods hospitality across India.</p>
   <div class="cta-row">
@@ -478,10 +476,10 @@ footer a:hover{color:var(--white);text-decoration:underline}
   <h2 class="t3d">Our Core Divisions</h2>
   <p class="lead">Four specialist teams under one roof with single-point accountability — so your venue, stage AV, speaker logistics and menu are executed by one coordinated crew.</p>
   <div class="grid4">
-   <article class="card"><div class="ico">&#127970;</div><h3 class="t3d">CORPORATE EVENTS &amp; MICE</h3><p>Conferences, product launches, dealer meets, town halls and award nights with full AV production, hotel blocks, travel and on-ground show-calling.</p><a href="#inquiry" data-type="Corporate Conference / MICE">Request corporate proposal</a></article>
-   <article class="card"><div class="ico">&#9879;&#65039;</div><h3 class="t3d">PHARMA CMEs &amp; CONFERENCES</h3><p>Doctor symposia, KOL roundtables, advisory boards and cycle meets — executed with itemized GST billing, QR attendance tracking and compliance-aware logistics.</p><a href="b2b-events.html">Explore Pharma &amp; B2B Desk</a></article>
-   <article class="card"><div class="ico">&#128141;</div><h3 class="t3d">LUXURY WEDDINGS</h3><p>Intimate ceremonies, city weddings and destination celebrations with custom mandap and stage design, lighting architecture, artist curation and dedicated family hospitality.</p><a href="#inquiry" data-type="Luxury Wedding">Plan a wedding</a></article>
-   <article class="card"><div class="ico">&#127869;&#65039;</div><h3 class="t3d">DEVKI FOODS &amp; CATERER</h3><p>In-house corporate lunches, conference buffets, wedding banquets and artisanal live counters — cooked fresh under strict hygiene and served on schedule.</p><a href="#inquiry" data-type="Catering / Buffet">Request catering menu</a></article>
+   <article class="card"><img class="cimg" data-cat="corporate" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Corporate conference stage and LED audio-visual production in Kolkata by Devki International" width="900" height="620" fetchpriority="high" decoding="async"><div class="ico">&#127970;</div><h3 class="t3d">CORPORATE EVENTS &amp; MICE</h3><p>Conferences, product launches, dealer meets, town halls and award nights with full AV production, hotel blocks, travel and on-ground show-calling.</p><a href="b2b-events.html">Explore Corporate &amp; MICE Desk</a></article>
+   <article class="card"><img class="cimg" data-cat="pharma" src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Pharmaceutical CME medical symposium with speaker panel and compliance-ready AV setup" width="900" height="620" loading="lazy" decoding="async"><div class="ico">&#9879;&#65039;</div><h3 class="t3d">PHARMA CMEs &amp; CONFERENCES</h3><p>Doctor symposia, KOL roundtables, advisory boards and cycle meets — executed with itemized GST billing, QR attendance tracking and compliance-aware logistics.</p><a href="b2b-events.html">Explore Pharma &amp; B2B Desk</a></article>
+   <article class="card"><img class="cimg" data-cat="wedding" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Luxury floral wedding mandap and evening lighting design in Kolkata by Devki International" width="900" height="620" loading="lazy" decoding="async"><div class="ico">&#128141;</div><h3 class="t3d">LUXURY WEDDINGS</h3><p>Intimate ceremonies, city weddings and destination celebrations with custom mandap and stage design, lighting architecture, artist curation and dedicated family hospitality.</p><a href="weddings.html">Explore Wedding Planning</a></article>
+   <article class="card"><img class="cimg" data-cat="catering" src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Devki Foods and Caterer corporate conference buffet and wedding banquet spread in New Town Kolkata" width="900" height="620" loading="lazy" decoding="async"><div class="ico">&#127869;&#65039;</div><h3 class="t3d">DEVKI FOODS &amp; CATERER</h3><p>In-house corporate lunches, conference buffets, wedding banquets and artisanal live counters — cooked fresh under strict hygiene and served on schedule.</p><a href="catering.html">Explore Catering &amp; Menus</a></article>
   </div>
  </div>
 </section>
@@ -613,7 +611,7 @@ footer a:hover{color:var(--white);text-decoration:underline}
 <footer>
  <div class="wrap">
   <span>&copy; <span id="yr"></span> Devki International &middot; devkiinternational.co.in &middot; Devki Foods &amp; Caterer</span>
-  <span><a href="b2b-events.html">Corporate &amp; Pharma Desk</a> &middot; <a href="PrivacyPolicy.html">Privacy Policy</a> &middot; <a href="TermsofService.html">Terms of Service</a></span>
+  <span><a href="b2b-events.html">Corporate &amp; Pharma</a> &middot; <a href="weddings.html">Weddings</a> &middot; <a href="catering.html">Catering</a> &middot; <a href="PrivacyPolicy.html">Privacy Policy</a> &middot; <a href="TermsofService.html">Terms of Service</a></span>
  </div>
 </footer>
 
@@ -760,7 +758,10 @@ function logToCRM(){
 $('#qform').addEventListener('submit',e=>{
  e.preventDefault();
  logToCRM();
- window.open('https://wa.me/918910988797?text='+encodeURIComponent(qmsg()),'_blank','noopener');
+ const status=$('#tgStatus'),waUrl='https://wa.me/918910988797?text='+encodeURIComponent(qmsg());
+ status.hidden=false;
+ status.innerHTML='Brief prepared and opening WhatsApp. If blocked by your browser, <a href="'+waUrl+'" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">tap here to send on WhatsApp</a>.';
+ window.open(waUrl,'_blank','noopener');
 });
 $('#emailBtn').addEventListener('click',async()=>{
  const form=$('#qform'),status=$('#tgStatus');
@@ -796,14 +797,19 @@ $('#tgBtn').addEventListener('click',async()=>{
  }
 });
 
-$$('.card').forEach((c,i)=>{
- const k=Object.keys(CAP)[i],d=document.createElement('div');d.className='cimg';
- d.style.backgroundImage=USE_LOCAL_GALLERY?`url(images/${FN[k]}-1.jpg),url(${REAL[k][0]}),url(${uri(art(k,1))})`:`url(${REAL[k][0]}),url(${uri(art(k,1))})`;
- c.prepend(d);
+$$('.card img.cimg').forEach((im,i)=>{
+ const k=im.dataset.cat||Object.keys(CAP)[i];
+ if(USE_LOCAL_GALLERY){im.src=`images/${FN[k]}-1.jpg`;}
+ const swap=()=>{
+  if(USE_LOCAL_GALLERY&&!im.dataset.swapped){im.dataset.swapped='1';im.src=REAL[k][0];}
+  else if(!im.dataset.art){im.dataset.art='1';im.src=uri(art(k,1));}
+ };
+ im.addEventListener('error',swap);
+ if(im.complete&&!im.naturalWidth)swap();
 });
 
 $('#yr').textContent=new Date().getFullYear();
 </script>
-<script src="vendor/webgl-fluid-simulation/script.js"></script>
+<script defer src="vendor/webgl-fluid-simulation/script.js"></script>
 </body>
 </html>
