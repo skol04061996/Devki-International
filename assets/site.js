@@ -10,6 +10,25 @@ window.DevkiSite = (() => {
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]
   ));
 
+  const debounce = (fn, wait = 180) => {
+    let timer;
+    return (...args) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => fn(...args), wait);
+    };
+  };
+
+  function initImageSkeletons(root = document) {
+    const imgs = root.querySelectorAll('img.cimg, img.pkg-img, img.ph');
+    imgs.forEach((img) => {
+      if (img.complete && img.naturalWidth > 0) return;
+      img.classList.add('is-loading');
+      const done = () => img.classList.remove('is-loading');
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
+    });
+  }
+
   function formatIsoDate(isoValue, fallback, monthStyle) {
     if (!isoValue) return fallback;
     const parts = isoValue.split('-').map(Number);
@@ -44,7 +63,7 @@ window.DevkiSite = (() => {
     const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     if (statusEl) {
       statusEl.hidden = false;
-      statusEl.textContent = 'Brief prepared and opening WhatsApp. If blocked by your browser, ';
+      statusEl.textContent = 'Brief logged & opening WhatsApp. If blocked by your browser, ';
       const link = document.createElement('a');
       link.href = waUrl;
       link.target = '_blank';
@@ -70,6 +89,8 @@ window.DevkiSite = (() => {
 
   async function dispatchEmail({ form, statusEl, payload, subject, body, copiedText, fallbackText }) {
     if (!form.reportValidity()) return;
+    statusEl.hidden = false;
+    statusEl.textContent = 'Logging brief & preparing email draft...';
     logToCRM(payload);
     const copied = await copyText(body);
     const anchor = document.createElement('a');
@@ -77,20 +98,18 @@ window.DevkiSite = (() => {
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
-    statusEl.hidden = false;
     statusEl.textContent = copied ? copiedText : fallbackText;
   }
 
   async function dispatchTelegram({ form, statusEl, payload, body, copiedText, fallbackText }) {
     if (!form.reportValidity()) return;
+    statusEl.hidden = false;
+    statusEl.textContent = 'Logging brief & opening Telegram...';
     logToCRM(payload);
-    statusEl.hidden = true;
-    statusEl.textContent = '';
     const copyPromise = copyText(body);
     // Open synchronously inside the click handler so popup blockers do not block it.
     window.open(TELEGRAM_URL, '_blank', 'noopener');
     const copied = await copyPromise;
-    statusEl.hidden = false;
     statusEl.textContent = copied ? copiedText : fallbackText;
   }
 
@@ -128,6 +147,8 @@ window.DevkiSite = (() => {
 
   return {
     esc,
+    debounce,
+    initImageSkeletons,
     formatIsoDate,
     logToCRM,
     openWhatsApp,

@@ -120,6 +120,9 @@
 {"prerender":[{"where":{"href_matches":["/","/b2b-events.html","/catering.html"]},"eagerness":"moderate"}]}
 </script>
 <style>
+@view-transition{navigation:auto}
+@keyframes pageEnter{from{opacity:0}to{opacity:1}}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 :root{
  --ink:#11110f;--paper:#f4f4f1;--paper-soft:#ebeae5;--paper-bright:#f6f6f1;--white:#fff;
  --muted:#5d5d58;--rule:#d9d8d2;--night:#171715;--night-panel:#22221f;--night-muted:#b4b4ac;
@@ -129,7 +132,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--body);overflow-x:hidden}
 #pageFluid{position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;opacity:.45}
-#pageContent{position:relative;z-index:1;min-height:100vh}
+#pageContent{position:relative;z-index:1;min-height:100vh;animation:pageEnter .28s ease-out}
 .wrap{width:min(1260px,calc(100% - 48px));margin:0 auto}
 section{padding:clamp(64px,8vw,112px) 0}
 a{color:inherit;text-decoration:none}
@@ -182,7 +185,8 @@ h2{font:750 clamp(2rem,4.4vw,3.8rem)/.96 var(--display);letter-spacing:-.06em;ma
 .pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:42px}
 .pkg{padding:26px;background:var(--paper-bright);border:1px solid #d1d0c8;border-radius:3px;display:flex;flex-direction:column}
 .pkg.featured{background:var(--night);color:var(--paper-bright);border-color:var(--night)}
-.pkg-img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:2px;margin-bottom:18px;background:#deddd6}
+.pkg-img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:2px;margin-bottom:18px;background:#deddd6;transition:opacity .3s ease}
+.pkg-img.is-loading{opacity:.85;background:linear-gradient(90deg,#deddd6 25%,#ecebe4 50%,#deddd6 75%);background-size:200% 100%;animation:shimmer 1.3s infinite linear}
 .pkg .tag{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7c623c;margin-bottom:10px}
 .pkg.featured .tag{color:#dfb895}
 .pkg h3{font:700 1.45rem/1.15 var(--body);letter-spacing:-.03em;margin-bottom:8px}
@@ -315,7 +319,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <p class="lead">Choose a celebration scale below to pre-fill your wedding brief with decor, hospitality, and culinary inclusions.</p>
   <div class="pkg-grid">
    <article class="pkg">
-    <img class="pkg-img" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&amp;fit=crop&amp;w=900&amp;q=80" srcset="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&amp;fit=crop&amp;w=900&amp;q=80 900w" sizes="(max-width:900px) 92vw, 30vw" alt="Intimate Haldi marigold decor and daytime wedding ceremony lounge in Kolkata" width="900" height="563" fetchpriority="high" decoding="async">
+    <img class="pkg-img" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&amp;fit=crop&amp;w=900&amp;q=80&amp;fm=webp" srcset="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&amp;fit=crop&amp;w=480&amp;q=80&amp;fm=webp 480w, https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&amp;fit=crop&amp;w=900&amp;q=80&amp;fm=webp 900w" sizes="(max-width:900px) 92vw, 30vw" alt="Intimate Haldi marigold decor and daytime wedding ceremony lounge in Kolkata" width="900" height="563" fetchpriority="high" decoding="async">
     <span class="tag">Format 01 · Home &amp; Boutique</span>
     <h3>Intimate Ceremonies (Haldi, Mehendi &amp; Roka)</h3>
     <p class="scale">40–150 Guests · Lawn, Residence or Boutique Banquet</p>
@@ -329,7 +333,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
    </article>
 
    <article class="pkg featured">
-    <img class="pkg-img" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=900&amp;q=80" srcset="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=900&amp;q=80 900w" sizes="(max-width:900px) 92vw, 30vw" alt="Luxury floral mandap and warm amber reception lighting in New Town Kolkata" width="900" height="563" loading="lazy" decoding="async">
+    <img class="pkg-img" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=900&amp;q=80&amp;fm=webp" srcset="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=480&amp;q=80&amp;fm=webp 480w, https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=900&amp;q=80&amp;fm=webp 900w" sizes="(max-width:900px) 92vw, 30vw" alt="Luxury floral mandap and warm amber reception lighting in New Town Kolkata" width="900" height="563" loading="lazy" decoding="async">
     <span class="tag">Format 02 · Most Requested</span>
     <h3>Grand City Wedding &amp; Reception</h3>
     <p class="scale">250–1,200+ Guests · Hotel Ballroom or Convention Lawn</p>
@@ -343,7 +347,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
    </article>
 
    <article class="pkg">
-    <img class="pkg-img" src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=900&amp;q=80" srcset="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=900&amp;q=80 900w" sizes="(max-width:900px) 92vw, 30vw" alt="Destination wedding reception and family hospitality setup across Eastern India" width="900" height="563" loading="lazy" decoding="async">
+    <img class="pkg-img" src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=900&amp;q=80&amp;fm=webp" srcset="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=480&amp;q=80&amp;fm=webp 480w, https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=900&amp;q=80&amp;fm=webp 900w" sizes="(max-width:900px) 92vw, 30vw" alt="Destination wedding reception and family hospitality setup across Eastern India" width="900" height="563" loading="lazy" decoding="async">
     <span class="tag">Format 03 · Multi-Day Takeover</span>
     <h3>Multi-Day &amp; Destination Weddings</h3>
     <p class="scale">150–600+ Guests · 2–3 Day Resort or Palace Buyout</p>
@@ -464,8 +468,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <script src="vendor/webgl-fluid-simulation/script.js" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
-const {esc,formatIsoDate,logToCRM,openWhatsApp,copyText,dispatchEmail,dispatchTelegram,initBurgerMenu}=window.DevkiSite;
+const {esc,initImageSkeletons,formatIsoDate,logToCRM,openWhatsApp,copyText,dispatchEmail,dispatchTelegram,initBurgerMenu}=window.DevkiSite;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+initImageSkeletons();
 initBurgerMenu('burger','links');
 function rawObj(){
  const v=id=>$('#'+id).value.trim();

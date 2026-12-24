@@ -117,6 +117,9 @@
 {"prerender":[{"where":{"href_matches":["/","/b2b-events.html","/weddings.html"]},"eagerness":"moderate"}]}
 </script>
 <style>
+@view-transition{navigation:auto}
+@keyframes pageEnter{from{opacity:0}to{opacity:1}}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 :root{
  --ink:#11110f;--paper:#f4f4f1;--paper-soft:#ebeae5;--paper-bright:#f6f6f1;--white:#fff;
  --muted:#5d5d58;--rule:#d9d8d2;--night:#171715;--night-panel:#22221f;--night-muted:#b4b4ac;
@@ -126,7 +129,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--body);overflow-x:hidden}
 #pageFluid{position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;opacity:.45}
-#pageContent{position:relative;z-index:1;min-height:100vh}
+#pageContent{position:relative;z-index:1;min-height:100vh;animation:pageEnter .28s ease-out}
 .wrap{width:min(1260px,calc(100% - 48px));margin:0 auto}
 section{padding:clamp(64px,8vw,112px) 0}
 a{color:inherit;text-decoration:none}
@@ -179,7 +182,8 @@ h2{font:750 clamp(2rem,4.4vw,3.8rem)/.96 var(--display);letter-spacing:-.06em;ma
 .pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:42px}
 .pkg{padding:26px;background:var(--paper-bright);border:1px solid #d1d0c8;border-radius:3px;display:flex;flex-direction:column}
 .pkg.featured{background:var(--night);color:var(--paper-bright);border-color:var(--night)}
-.pkg-img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:2px;margin-bottom:18px;background:#deddd6}
+.pkg-img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:2px;margin-bottom:18px;background:#deddd6;transition:opacity .3s ease}
+.pkg-img.is-loading{opacity:.85;background:linear-gradient(90deg,#deddd6 25%,#ecebe4 50%,#deddd6 75%);background-size:200% 100%;animation:shimmer 1.3s infinite linear}
 .pkg .tag{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#425a50;margin-bottom:10px}
 .pkg.featured .tag{color:#9cc0b0}
 .pkg h3{font:700 1.45rem/1.15 var(--body);letter-spacing:-.03em;margin-bottom:8px}
@@ -312,7 +316,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <p class="lead">Select a catering format below to customize your menu style, headcount, and billing requirements.</p>
   <div class="pkg-grid">
    <article class="pkg">
-    <img class="pkg-img" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&amp;fit=crop&amp;w=900&amp;q=80" srcset="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&amp;fit=crop&amp;w=900&amp;q=80 900w" sizes="(max-width:900px) 92vw, 30vw" alt="Corporate conference lunch service and executive buffet spread in New Town Kolkata" width="900" height="563" fetchpriority="high" decoding="async">
+    <img class="pkg-img" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&amp;fit=crop&amp;w=900&amp;q=80&amp;fm=webp" srcset="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&amp;fit=crop&amp;w=480&amp;q=80&amp;fm=webp 480w, https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&amp;fit=crop&amp;w=900&amp;q=80&amp;fm=webp 900w" sizes="(max-width:900px) 92vw, 30vw" alt="Corporate conference lunch service and executive buffet spread in New Town Kolkata" width="900" height="563" fetchpriority="high" decoding="async">
     <span class="tag">Format 01 · Office &amp; Symposium</span>
     <h3>Corporate Lunches &amp; Conference Buffets</h3>
     <p class="scale">30–400+ Delegates · IT Parks, Hotels &amp; CMEs</p>
@@ -326,7 +330,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
    </article>
 
    <article class="pkg featured">
-    <img class="pkg-img" src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&amp;fit=crop&amp;w=900&amp;q=80" srcset="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&amp;fit=crop&amp;w=900&amp;q=80 900w" sizes="(max-width:900px) 92vw, 30vw" alt="Grand wedding banquet buffet and live culinary counters by Devki Foods and Caterer" width="900" height="563" loading="lazy" decoding="async">
+    <img class="pkg-img" src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&amp;fit=crop&amp;w=900&amp;q=80&amp;fm=webp" srcset="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&amp;fit=crop&amp;w=480&amp;q=80&amp;fm=webp 480w, https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&amp;fit=crop&amp;w=900&amp;q=80&amp;fm=webp 900w" sizes="(max-width:900px) 92vw, 30vw" alt="Grand wedding banquet buffet and live culinary counters by Devki Foods and Caterer" width="900" height="563" loading="lazy" decoding="async">
     <span class="tag">Format 02 · Grand Hospitality</span>
     <h3>Wedding Banquets &amp; Bengali Spreads</h3>
     <p class="scale">150–1,500+ Guests · Traditional &amp; Multi-Cuisine</p>
@@ -340,7 +344,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
    </article>
 
    <article class="pkg">
-    <img class="pkg-img" src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&amp;fit=crop&amp;w=900&amp;q=80" srcset="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&amp;fit=crop&amp;w=900&amp;q=80 900w" sizes="(max-width:900px) 92vw, 30vw" alt="Artisanal dessert bar, live chaat and tandoor counters for receptions and galas" width="900" height="563" loading="lazy" decoding="async">
+    <img class="pkg-img" src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&amp;fit=crop&amp;w=900&amp;q=80&amp;fm=webp" srcset="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&amp;fit=crop&amp;w=480&amp;q=80&amp;fm=webp 480w, https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&amp;fit=crop&amp;w=900&amp;q=80&amp;fm=webp 900w" sizes="(max-width:900px) 92vw, 30vw" alt="Artisanal dessert bar, live chaat and tandoor counters for receptions and galas" width="900" height="563" loading="lazy" decoding="async">
     <span class="tag">Format 03 · Experiential Counters</span>
     <h3>Artisanal Live Counters &amp; Gala Service</h3>
     <p class="scale">50–1,000+ Guests · House Receptions &amp; Gala Nights</p>
@@ -460,8 +464,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <script src="vendor/webgl-fluid-simulation/script.js" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
-const {esc,formatIsoDate,logToCRM,openWhatsApp,copyText,dispatchEmail,dispatchTelegram,initBurgerMenu}=window.DevkiSite;
+const {esc,initImageSkeletons,formatIsoDate,logToCRM,openWhatsApp,copyText,dispatchEmail,dispatchTelegram,initBurgerMenu}=window.DevkiSite;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+initImageSkeletons();
 initBurgerMenu('burger','links');
 function rawObj(){
  const v=id=>$('#'+id).value.trim();
