@@ -26,7 +26,7 @@ Official static website for **Devki International** (`devkiinternational.co.in`)
 
 | Page | Purpose | Live URL |
 | :--- | :--- | :--- |
-| **Main Website** | Overview of all 4 divisions, 4-step workflow, filterable lookbook, FAQ, and 24-hr quote form | [devkiinternational.co.in](https://devkiinternational.co.in/) |
+| **Main Website** | Overview of all 4 divisions, 4-step workflow, searchable lookbook, FAQ, and 24-hr quote form | [devkiinternational.co.in](https://devkiinternational.co.in/) |
 | **Corporate & Pharma Desk** | B2B MICE formats (25–1,500+ delegates), UCPMP-aware split GST billing, QR check-in, and live scope builder | [b2b-events.html](https://devkiinternational.co.in/b2b-events.html) |
 | **Luxury & Intimate Weddings** | Intimate ceremonies (Haldi/Mehendi/Reception), city weddings, destination celebrations, and wedding brief builder | [weddings.html](https://devkiinternational.co.in/weddings.html) |
 | **Devki Foods & Caterer** | Corporate lunches, conference buffets, wedding banquets, Bengali spreads, and live counters | [catering.html](https://devkiinternational.co.in/catering.html) |
@@ -37,9 +37,10 @@ Official static website for **Devki International** (`devkiinternational.co.in`)
 ## Key Features
 
 - **Division-Specific Scope Builders:** Interactive live brief previews on `b2b-events.html`, `weddings.html`, and `catering.html` plus a 24-hour quote form on `index.html`.
-- **Multi-Channel Lead Dispatch (`assets/site.js`):** Routes every brief cleanly via **WhatsApp** (`+91 89109 88797`), **Official Email** (`info@devkiinternational.co.in` with clipboard fallback), and **Telegram** (`@devki_international_bot`), while logging leads to a Google Apps Script CRM webhook.
-- **SEO & AI Search Readiness:** Includes `@graph` JSON-LD (`WebSite`, `EventPlanner`, `LocalBusiness`, `Service`, `BreadcrumbList`), Open Graph tags, `sitemap.xml`, `robots.txt` (`Content-Signal`), and `llms.txt`.
-- **Zero-Build Static Performance:** Responsive vanilla HTML/CSS/JS with a WebGL fluid canvas (`vendor/webgl-fluid-simulation/`) and `USE_LOCAL_GALLERY` toggle in `index.html` for switching to local `/images/` photography.
+- **Multi-Channel Lead Dispatch (`assets/site.js`):** Optimistic UI confirmation across **WhatsApp** (`+91 89109 88797`), **Official Email** (`info@devkiinternational.co.in` with clipboard fallback), and **Telegram** (`@devki_international_bot`), while logging leads to a Google Apps Script CRM webhook.
+- **Performance & UX Polish:** Lazy-loaded **WebP** images (`devki-logo.webp` + `&fm=webp` gallery/card media), shimmer skeleton loaders, explicit image dimensions to prevent layout shifts, debounced lookbook search with empty-state reset, and `@view-transition` page transitions.
+- **SEO & AI Search Readiness:** Includes `@graph` JSON-LD (`WebSite`, `EventPlanner`, `LocalBusiness`, `Service`, `BreadcrumbList`), Open Graph tags, `speculationrules`, `sitemap.xml`, `robots.txt` (`Content-Signal`), and `llms.txt`.
+- **Automated CI Verification:** GitHub Actions (`.github/workflows/site-checks.yml`) runs `tests/verify-site.mjs` on every push/PR to validate JS syntax, JSON-LD, image dimensions, and internal links.
 
 ---
 
@@ -54,10 +55,15 @@ Devki-International/
 ├── PrivacyPolicy.html                # Privacy policy (noindex)
 ├── TermsofService.html               # Terms of service (noindex)
 ├── assets/
-│   └── site.js                       # Shared WhatsApp, Email, Telegram & CRM webhook helpers
+│   └── site.js                       # Shared WhatsApp, Email, Telegram, debounce, skeleton & CRM helpers
+├── tests/
+│   └── verify-site.mjs               # Automated HTML, JS, JSON-LD, image-dimension & link smoke tests
+├── .github/
+│   └── workflows/site-checks.yml     # CI workflow running verify-site.mjs on push/PR
 ├── vendor/
 │   └── webgl-fluid-simulation/       # Interactive background fluid canvas
-├── devki-logo.jpg                    # Brand mark & Open Graph image
+├── devki-logo.jpg                    # Open Graph & Apple touch icon
+├── devki-logo.webp                   # Optimized WebP brand asset
 ├── favicon.svg                       # SVG site icon
 ├── llms.txt                          # Machine-readable site & division summary
 ├── robots.txt                        # Crawler & Content-Signal directives
@@ -67,7 +73,13 @@ Devki-International/
 
 ---
 
-## Local Preview & Deployment
+## Local Preview, Checks & Deployment
+
+Run the automated smoke/schema/link check locally:
+
+```bash
+node tests/verify-site.mjs
+```
 
 Preview locally with any static server:
 
