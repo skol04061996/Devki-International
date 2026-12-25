@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="devki-logo.jpg" alt="Devki International" width="96" />
+<img src="devki-logo.webp" alt="Devki International" width="96" />
 
 # Devki International
 
@@ -10,6 +10,7 @@
 
 [![Website](https://img.shields.io/badge/Live%20Site-devkiinternational.co.in-11110f?style=flat-square)](https://devkiinternational.co.in/)
 [![Hosting](https://img.shields.io/badge/Hosted%20on-GitHub%20Pages-6f877c?style=flat-square)](https://pages.github.com/)
+[![CI](https://img.shields.io/badge/Checks-verify--site.mjs-2e7d32?style=flat-square)](.github/workflows/site-checks.yml)
 [![Stack](https://img.shields.io/badge/Stack-Static%20HTML%20%2F%20CSS%20%2F%20JS-a48a61?style=flat-square)](#repository-structure)
 
 </div>
@@ -18,29 +19,54 @@
 
 ## Overview
 
-Official static website for **Devki International** (`devkiinternational.co.in`) and its in-house culinary division **Devki Foods & Caterer**. Built with zero external build dependencies for fast mobile and desktop loading, editorial typography, interactive WebGL fluid visuals, and frictionless inquiry routing across WhatsApp, Email, Telegram, and Google Sheets CRM.
+Official static website for **Devki International** (`devkiinternational.co.in`) and its in-house culinary division **Devki Foods & Caterer**, operated from **New Town, Kolkata - 700157**. Built with zero external build dependencies for fast mobile and desktop loading, editorial typography, interactive WebGL visuals, and single-window inquiry routing across WhatsApp, Official Email, Telegram, and Google Sheets CRM.
 
 ---
 
-## Core Pages & Divisions
+## Four Core Divisions
+
+1. **Corporate Events & MICE** — Leadership offsites, annual galas, dealer meets, product launches, custom LED stage production, and venue blocks (`25–1,500+` delegates across Kolkata, Eastern India, and Pan-India metro hubs).
+2. **UCPMP-Aware Pharma CMEs & Medical Symposia** — KOL roundtables, regional symposia, digital QR delegate check-in, compliant branding/staging, and itemized split GST invoicing separating educational logistics and hospitality.
+3. **Luxury & Intimate Weddings** — Intimate single-function ceremonies (`Haldi / Mehendi / Reception`), full multi-function Kolkata weddings, and curated destination celebrations managed by one lead coordinator.
+4. **Devki Foods & Caterer** — In-house kitchen team delivering corporate executive lunches, conference buffets, Bengali heritage spreads, live counters, and full wedding banquets (bookable standalone or bundled).
+
+---
+
+## Core Pages & Live Routes
 
 | Page | Purpose | Live URL |
 | :--- | :--- | :--- |
-| **Main Website** | Overview of all 4 divisions, 4-step workflow, searchable lookbook, FAQ, and 24-hr quote form | [devkiinternational.co.in](https://devkiinternational.co.in/) |
-| **Corporate & Pharma Desk** | B2B MICE formats (25–1,500+ delegates), UCPMP-aware split GST billing, QR check-in, and live scope builder | [b2b-events.html](https://devkiinternational.co.in/b2b-events.html) |
-| **Luxury & Intimate Weddings** | Intimate ceremonies (Haldi/Mehendi/Reception), city weddings, destination celebrations, and wedding brief builder | [weddings.html](https://devkiinternational.co.in/weddings.html) |
-| **Devki Foods & Caterer** | Corporate lunches, conference buffets, wedding banquets, Bengali spreads, and live counters | [catering.html](https://devkiinternational.co.in/catering.html) |
+| **Main Website** | Overview of all 4 divisions, 4-step process, searchable lookbook, FAQ, and 24-hr quote form | [devkiinternational.co.in](https://devkiinternational.co.in/) |
+| **Corporate & Pharma Desk** | B2B MICE & UCPMP-aware CME formats, compliance documentation, Eastern India hubs, and live dossier builder | [b2b-events.html](https://devkiinternational.co.in/b2b-events.html) |
+| **Luxury & Intimate Weddings** | Ceremony packages, city/destination production options, and custom wedding brief builder | [weddings.html](https://devkiinternational.co.in/weddings.html) |
+| **Devki Foods & Caterer** | Corporate catering, conference buffets, wedding feasts, and live counter brief builder | [catering.html](https://devkiinternational.co.in/catering.html) |
 | **Legal** | Inquiry data handling & service terms | [PrivacyPolicy.html](https://devkiinternational.co.in/PrivacyPolicy.html) · [TermsofService.html](https://devkiinternational.co.in/TermsofService.html) |
 
 ---
 
-## Key Features
+## 3D MICE Stage Pre-Visualization & WebGL/GLB Workflow
 
-- **Division-Specific Scope Builders:** Interactive live brief previews on `b2b-events.html`, `weddings.html`, and `catering.html` plus a 24-hour quote form on `index.html`.
-- **Multi-Channel Lead Dispatch (`assets/site.js`):** Optimistic UI confirmation across **WhatsApp** (`+91 89109 88797`), **Official Email** (`info@devkiinternational.co.in` with clipboard fallback), and **Telegram** (`@devki_international_bot`), while logging leads to a Google Apps Script CRM webhook.
-- **Performance & UX Polish:** Lazy-loaded **WebP** images (`devki-logo.webp` + `&fm=webp` gallery/card media), shimmer skeleton loaders, explicit image dimensions to prevent layout shifts, debounced lookbook search with empty-state reset, and `@view-transition` page transitions.
-- **SEO & AI Search Readiness:** Includes `@graph` JSON-LD (`WebSite`, `EventPlanner`, `LocalBusiness`, `Service`, `BreadcrumbList`), Open Graph tags, `speculationrules`, `sitemap.xml`, `robots.txt` (`Content-Signal`), and `llms.txt`.
-- **Automated CI Verification:** GitHub Actions (`.github/workflows/site-checks.yml`) runs `tests/verify-site.mjs` on every push/PR to validate JS syntax, JSON-LD, image dimensions, and internal links.
+Custom corporate conference stages and plenary setups can be pre-visualized in 3D before on-site fabrication during proposal sign-off:
+
+- **Architectural 3D Modeling (Y-Up Metric glTF 2.0 / GLB):** Dual-tier stage decks with LED fascia strips, 4-column box-truss lighting rigs with overhead spotlights, panoramic LED walls, angled walnut acoustic louver wings, keynote lecterns, fireside panel lounges, and VIP audience seating.
+- **Multi-Format Studio Outputs:** Exports `.glb`, `.obj`/`.mtl`, `.stl`, `.usdz`, Blender 4.x/5.x `scene.py` animated camera scripts (`orbit`, `turntable`, `crane`, `dolly`, `isometric`), offline interactive WebGL `preview.html` viewers, hero PNG stills, and 360° turntable GIFs.
+
+---
+
+## Static Production & CI Architecture
+
+This repository deploys directly as a **stateless static site on GitHub Pages** (`https://devkiinternational.co.in/`):
+
+### Implemented Frontend, Performance & Reliability Controls
+- **Media & CLS Optimization:** Native WebP brand and gallery media (`devki-logo.webp` and `&fm=webp`), lazy loading for off-screen images, shimmer skeleton loaders (`.is-loading` cleared on load), and explicit `width`/`height` attributes on static `<img>` elements to eliminate layout shifts.
+- **Responsive UX & Interactive Controls:** Mobile-first CSS grid layouts, debounced lookbook filtering (`debounce()` on `#gallerySearch` in `index.html`) paired with an empty-state reset view (`#galleryEmpty`), cross-document `@view-transition` + `speculationrules` prerendering, and optimistic UI confirmation across inquiry channels.
+- **Single-Window Lead Dispatch (`assets/site.js`):** Structured brief formatting and routing to **WhatsApp** (`+91 89109 88797`), **Official Email** (`info@devkiinternational.co.in` with clipboard fallback), and **Telegram** (`@devki_international_bot`), alongside background logging to the external Google Apps Script CRM webhook (`no-cors` `fetch` with `sendBeacon` fallback).
+- **SEO & AI Discovery:** `@graph` JSON-LD (`WebSite`, `EventPlanner`, `LocalBusiness`, `OfferCatalog`, `Service`, `BreadcrumbList`), Open Graph metadata, `sitemap.xml`, `robots.txt` (`Content-Signal`), and `llms.txt`.
+- **Automated CI Verification:** GitHub Actions (`.github/workflows/site-checks.yml`) runs `node tests/verify-site.mjs` on every push and pull request to verify JS syntax, JSON-LD / `speculationrules` validity, required assets, image `width`/`height`/`alt` attributes, internal links, and search/WebP hooks.
+
+### Architecture Scope (Static Hosting vs. Backend Services)
+- Because `Devki-International` is a public static website with no user accounts, login sessions, or custom SQL database, server-side backend patterns (Redis caching, SQL injection guards, Argon2id password hashing, RBAC, session cookies, horizontal API load balancing, job queues, OpenTelemetry API tracing, or automated database rollbacks) do not run inside this static repo.
+- GitHub Pages provides immutable Git-backed deployments and stateless edge serving; placing DNS behind Cloudflare Free proxy enables guaranteed edge Brotli compression, WAF rate limiting, and custom response headers without maintaining an origin server.
 
 ---
 
@@ -48,7 +74,7 @@ Official static website for **Devki International** (`devkiinternational.co.in`)
 
 ```text
 Devki-International/
-├── index.html                        # Flagship landing page, lookbook, FAQ & quote form
+├── index.html                        # Flagship landing page, searchable lookbook, FAQ & quote form
 ├── b2b-events.html                   # Corporate MICE & UCPMP-aware Pharma CME desk
 ├── weddings.html                     # Luxury & intimate weddings page
 ├── catering.html                     # Devki Foods & Caterer page
@@ -57,7 +83,7 @@ Devki-International/
 ├── assets/
 │   └── site.js                       # Shared WhatsApp, Email, Telegram, debounce, skeleton & CRM helpers
 ├── tests/
-│   └── verify-site.mjs               # Automated HTML, JS, JSON-LD, image-dimension & link smoke tests
+│   └── verify-site.mjs               # Automated HTML, JS, JSON-LD, CLS image & link smoke checks
 ├── .github/
 │   └── workflows/site-checks.yml     # CI workflow running verify-site.mjs on push/PR
 ├── vendor/
@@ -73,32 +99,34 @@ Devki-International/
 
 ---
 
-## Local Preview, Checks & Deployment
+## Local Verification & Preview
 
-Run the automated smoke/schema/link check locally:
+Run automated smoke, schema, CLS image, and local reference checks:
 
 ```bash
 node tests/verify-site.mjs
 ```
 
-Preview locally with any static server:
+Preview locally with a static server:
 
 ```bash
 python3 -m http.server 8080
 # Open http://localhost:8080
 ```
 
-Pushing commits to `main` publishes automatically via **GitHub Pages** to `https://devkiinternational.co.in/`.
+Pushing commits to `main` deploys automatically via **GitHub Pages** to `https://devkiinternational.co.in/`.
 
-> **Tip for adding proprietary photos:** Place local photos under `/images/` matching the gallery naming pattern in `index.html`, then set `USE_LOCAL_GALLERY = true`.
+> **Tip for switching to proprietary event photos:** Add your photos under `/images/` matching the gallery paths in `index.html`, then set `USE_LOCAL_GALLERY = true`.
 
 ---
 
-## Planning Desk
+## Planning Desk & Direct Contact
 
 - **Legal Entity:** Devki International
-- **Office:** New Town, Kolkata - 700157, West Bengal, India
-- **Hours:** Daily, 09:00 – 21:00 IST
-- **WhatsApp:** [+91 89109 88797](https://wa.me/918910988797)
+- **Culinary Division:** Devki Foods & Caterer
+- **Office Address:** New Town, Kolkata - 700157, West Bengal, India
+- **Operating Hours:** Daily, 09:00 – 21:00 IST
+- **WhatsApp Desk:** [+91 89109 88797](https://wa.me/918910988797)
 - **Landline:** `033-3578-9022`
-- **Email:** [info@devkiinternational.co.in](mailto:info@devkiinternational.co.in)
+- **Official Email:** [info@devkiinternational.co.in](mailto:info@devkiinternational.co.in)
+- **Telegram Desk:** [@devki_international_bot](https://t.me/devki_international_bot)
