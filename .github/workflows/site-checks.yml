@@ -15,4 +15,7 @@ jobs:
         with:
           node-version: 20
       - name: Run site smoke, JSON-LD, CLS & link checks
-        run: node tests/verify-site.mjs
+        run: |
+          node --check assets/stage-studio.js
+          node --check assets/stage.worker.js
+          node tests/verify-site.mjs

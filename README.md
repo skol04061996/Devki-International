@@ -44,12 +44,13 @@ Official static website for **Devki International** (`devkiinternational.co.in`)
 
 ---
 
-## 3D MICE Stage Pre-Visualization & WebGL/GLB Workflow
+## 3D MICE Stage Pre-Visualization & Interactive Studio (`#stage-studio`)
 
-Custom corporate conference stages and plenary setups can be pre-visualized in 3D before on-site fabrication during proposal sign-off:
+Visitors and corporate planners can inspect a live 3D plenary stage directly on the homepage (`index.html#stage-studio`, linked from `b2b-events.html`) before on-site fabrication:
 
-- **Architectural 3D Modeling (Y-Up Metric glTF 2.0 / GLB):** Dual-tier stage decks with LED fascia strips, 4-column box-truss lighting rigs with overhead spotlights, panoramic LED walls, angled walnut acoustic louver wings, keynote lecterns, fireside panel lounges, and VIP audience seating.
-- **Multi-Format Studio Outputs:** Exports `.glb`, `.obj`/`.mtl`, `.stl`, `.usdz`, Blender 4.x/5.x `scene.py` animated camera scripts (`orbit`, `turntable`, `crane`, `dolly`, `isometric`), offline interactive WebGL `preview.html` viewers, hero PNG stills, and 360° turntable GIFs.
+- **Live Three.js GLB Stage (`assets/devki-mice-stage.glb`):** Dual-tier stage deck with LED fascia strips, 4-column box-truss lighting rig, overhead spotlights, panoramic LED wall, angled walnut louver wings, keynote lectern, fireside panel lounge, and VIP audience seating (`5,124` triangles, lazy-loaded via `IntersectionObserver` with an `18 KB` WebP poster fallback).
+- **Off-Thread Web Worker Motion (`assets/stage.worker.js`):** Procedural golden-angle orbital formations (`Rings`, `Fields`, `Grids`, `Trails`) computed off the main UI thread using transferable `Float32Array` buffers.
+- **Interactive Stage Controls (`assets/stage-studio.js`):** Real-time switching across 4 camera angles (`Orbit 360`, `Crane`, `Turntable`, `Hero 3/4`), 4 lighting themes (`Plenary Cyan`, `Gala Gold`, `CME Crisp`, `Wedding Ivory`), 4 optical FX modes (`Off`, `Flare`, `Prism`, `Bend`), and one-click pre-filling of the selected configuration into the `#inquiry` quote brief.
 
 ---
 
@@ -81,7 +82,11 @@ Devki-International/
 ├── PrivacyPolicy.html                # Privacy policy (noindex)
 ├── TermsofService.html               # Terms of service (noindex)
 ├── assets/
-│   └── site.js                       # Shared WhatsApp, Email, Telegram, debounce, skeleton & CRM helpers
+│   ├── site.js                       # Shared WhatsApp, Email, Telegram, debounce, skeleton & CRM helpers
+│   ├── stage-studio.js               # Interactive Three.js 3D Stage Studio, camera/theme switcher & rolling metrics
+│   ├── stage.worker.js               # Off-thread procedural Web Worker generating transferable particle formations
+│   ├── devki-mice-stage.glb          # Y-up metric glTF 2.0 3D Corporate MICE Stage model (5,124 tris)
+│   └── devki-mice-stage-poster.webp  # Optimized WebP fallback poster for 3D Stage viewport
 ├── tests/
 │   └── verify-site.mjs               # Automated HTML, JS, JSON-LD, CLS image & link smoke checks
 ├── .github/

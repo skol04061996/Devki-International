@@ -13,7 +13,7 @@ const pages = [
 ];
 
 // 1. Required files check
-for (const reqFile of [...pages, 'assets/site.js', 'devki-logo.jpg', 'devki-logo.webp', 'favicon.svg', 'robots.txt', 'sitemap.xml', 'llms.txt', 'CNAME']) {
+for (const reqFile of [...pages, 'assets/site.js', 'assets/stage-studio.js', 'assets/stage.worker.js', 'assets/devki-mice-stage.glb', 'assets/devki-mice-stage-poster.webp', 'devki-logo.jpg', 'devki-logo.webp', 'favicon.svg', 'robots.txt', 'sitemap.xml', 'llms.txt', 'CNAME']) {
   assert.ok(fs.existsSync(path.join(root, reqFile)), `Missing required file: ${reqFile}`);
 }
 
@@ -57,6 +57,15 @@ for (const file of pages) {
     }
   });
 
+  const importMaps = [...html.matchAll(/<script type="importmap">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  importMaps.forEach((raw, i) => {
+    try {
+      JSON.parse(raw);
+    } catch (err) {
+      throw new Error(`${file} importmap #${i + 1} invalid: ${err.message}`);
+    }
+  });
+
   const staticHtml = html.replace(/<script[\s\S]*?<\/script>/gi, '');
 
   // Verify static <img> tags include explicit width, height, and alt (CLS & a11y)
@@ -76,10 +85,13 @@ for (const file of pages) {
   }
 }
 
-// 4. Verify index.html interactive search debounce + empty state
+// 4. Verify index.html interactive search debounce, empty state & 3D stage studio
 const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 assert.ok(indexHtml.includes('id="gallerySearch"'), 'index.html missing #gallerySearch');
 assert.ok(indexHtml.includes('id="galleryEmpty"'), 'index.html missing #galleryEmpty');
+assert.ok(indexHtml.includes('id="stage-studio"'), 'index.html missing #stage-studio');
+assert.ok(indexHtml.includes('id="stageStudioCanvas"'), 'index.html missing #stageStudioCanvas');
+assert.ok(indexHtml.includes('assets/stage-studio.js'), 'index.html missing assets/stage-studio.js');
 assert.ok(indexHtml.includes('debounce('), 'index.html missing debounce() usage');
 assert.ok(indexHtml.includes('fm=webp'), 'index.html missing WebP image formatting');
 
